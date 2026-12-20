@@ -1,0 +1,62 @@
+name: Early access request
+description: Ask for an Ears early-access build.
+title: "Early access: "
+labels: ["early-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for wanting to try Ears. This request is a **public** GitHub issue, so don't post anything private. No email address needed: we'll reply here.
+  - type: dropdown
+    id: daw
+    attributes:
+      label: Which DAW(s) do you work in?
+      multiple: true
+      options:
+        - Ableton Live
+        - FL Studio
+        - Pro Tools
+        - Logic Pro
+        - Bitwig Studio
+        - Reaper
+        - Studio One
+        - Cubase / Nuendo
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: What best describes you?
+      options:
+        - Artist / songwriter
+        - Producer / beatmaker
+        - Mix engineer
+        - Mastering engineer
+        - Post-production / sound for picture
+        - Commercial studio
+        - Building agents / developer
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent or MCP client would use Ears?
+      placeholder: e.g. Claude Desktop, Claude Code, Cursor, my own agent
+  - type: textarea
+    id: listen
+    attributes:
+      label: What would you have it listen for?
+      placeholder: e.g. check my low end in mono before I bounce, A/B mix revisions against a reference, tell me if the drop hits

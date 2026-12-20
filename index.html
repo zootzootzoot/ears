@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ears: give your music agent ears</title>
+<meta name="description" content="Ears hands your AI agent the real audio of your DAW session: any bars, any track, before and after every change. No loopback drivers, no feedback, your mic untouched. Ableton Live, FL Studio, Pro Tools, Logic Pro.">
+<meta property="og:title" content="Ears: give your music agent ears">
+<meta property="og:description" content="Your agent can drive the DAW. Now it can hear what it's doing.">
+<meta property="og:image" content="https://zootzootzoot.github.io/ears/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ebe7dc">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="mark" href="#top" aria-label="Ears home"><span class="rec" aria-hidden="true"></span>EARS</a>
+    <nav aria-label="Sections">
+      <a href="#listen">Listen</a>
+      <a href="#routing">How it works</a>
+      <a href="#daws">DAWs</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Get early access</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="tape">MCP server + DAW plugin</p>
+        <h1>Give your agent <span>ears.</span></h1>
+        <p class="lede">Your AI can already drive the DAW. Ears lets it hear what it's doing. It hands your agent the actual audio of your session (any bars, any track, before and after every move), so it judges the mix the way you do: <em>by listening.</em></p>
+        <div class="hero-actions">
+          <a class="btn" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
+          <a class="btn btn-ghost" href="#listen">Hear the demo</a>
+        </div>
+      </div>
+      <figure class="convo" aria-label="What a listen call looks like inside an agent conversation">
+        <p class="msg msg-you"><span>You</span>Listen to bars 1 to 8 on the master. What's wrong with it?</p>
+        <p class="msg-call"><span>tool</span>ears.listen(start_bar=1, end_bar=8)</p>
+        <div class="msg-result">
+          <div class="clip"><span class="clip-play" aria-hidden="true"></span><span class="clip-wave" aria-hidden="true"></span><span class="clip-t">audio/mpeg · 0:16</span></div>
+          <img src="assets/demo/rough.webp" width="1200" height="554" alt="" loading="eager">
+          <p>true peak <b>+4.2 dBTP</b> · <b>8718</b> clipped runs · below 150 Hz correlation <b>0.65</b>, loses <b>5.8 dB</b> in mono</p>
+        </div>
+        <p class="msg msg-agent"><span>Agent</span>The groove sits, but the master is clipping hard and the bass is out of phase below 150 Hz, so it thins out on a phone. Monoing the low end and backing the limiter off 6 dB. I'll snapshot first so we can A/B.</p>
+        <figcaption>Tool result: real Ears output. Agent reply: an example.</figcaption>
+      </figure>
+    </div>
+    <ul class="strip" aria-label="Ears Tap roles you can put on tracks">
+      <li>Master</li><li>Drums</li><li>Kick</li><li>Snare</li><li>Bass</li><li>Sub</li><li>Lead</li><li>Keys</li><li>Pad</li><li>Guitar</li><li>Vocal</li><li>BGVs</li><li>FX</li><li>Ref</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="listen" aria-labelledby="listen-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 01</p>
+      <h2 id="listen-h">Hear exactly what your agent hears.</h2>
+      <p class="sec-lede">One <code>listen</code> call returns three things: the audio itself, a spectrogram it can look at, and engineering measurements it can trust where model hearing falls short. Below is a real call, unedited, on a rough mix and on the same mix after fixes.</p>
+    </div>
+
+    <div class="ab" data-ab>
+      <div class="ab-stage">
+        <div class="ab-bar">
+          <button class="ab-play" type="button" data-play aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+          </button>
+          <div class="ab-switch" role="group" aria-label="Which version">
+            <button type="button" data-side="a" aria-pressed="true"><b>A</b> Rough mix</button>
+            <button type="button" data-side="b" aria-pressed="false"><b>B</b> After fixes</button>
+          </div>
+          <p class="ab-meta"><span data-time>0:00</span> / 0:16 <span class="sep">·</span> loudness-matched</p>
+        </div>
+        <div class="ab-card" data-seek title="Click to jump">
+          <img src="assets/demo/rough.webp" width="1200" height="554" alt="Ears listening card for the rough mix: peak and short-term loudness strip above a spectrogram, bars 1 to 8. The kick and bass glow solid at the bottom, hats smear bright to 20 kHz." data-img="a">
+          <img src="assets/demo/fixed.webp" width="1200" height="554" alt="Ears listening card for the fixed mix: lower, steadier loudness strip; the top end is calmer and the low end is tighter." data-img="b" hidden>
+          <div class="playhead" data-head aria-hidden="true"></div>
+        </div>
+        <p class="ab-hint">Switch A/B while it plays. Both sides stay in sync, the way you'd flip a monitor controller.</p>
+      </div>
+
+      <div class="readout">
+        <p class="call"><span>tool</span>listen(source="master", start_bar=1, end_bar=8)</p>
+<div class="sheet" data-text="a">
+<p class="sheet-head">Listening: master | bars 1-8 | 16.0 s | 120 BPM | 4/4</p><dl>
+<div><dt>Loudness</dt><dd><span>-4.5 LUFS integrated</span> <span>short-term max -4.5</span> <span>LRA 0.2 LU</span> <span>true peak +4.2 dBTP</span> <span>PLR 8.8 dB</span> <span>crest 4.7 dB</span></dd></div>
+<div><dt>Spectrum</dt><dd><span>sub -2.3</span> <span>bass -4.4</span> <span>low-mids -19.7</span> <span>mids -23.8</span> <span>upper-mids -25.5</span> <span>presence -23.0</span> <span>air -16.4 (dB share of energy)</span> <span>tilt -1.8 dB/oct</span> <span>centroid 511 Hz</span></dd></div>
+<div><dt>Stereo</dt><dd><span>correlation 0.61</span> <span>below 150 Hz 0.65 (mono loss -5.8 dB)</span> <span>side vs mid -6.1 dB</span> <span>balance -0.4 dB L/R</span> <span>mono fold-down -0.9 LU</span></dd></div>
+<div><dt>Music</dt><dd><span>120 BPM (host)</span> <span>key estimate G major (tentative)</span></dd></div>
+<div class="sheet-notes"><dt>Notes</dt><dd><ul><li>True peak +4.2 dBTP is above -1 dBTP: likely to clip after lossy encoding on streaming platforms.</li><li>8718 runs of consecutive full-scale samples: digital clipping.</li><li>Playback normalization would change level by: Spotify/YouTube/Tidal -9.5 dB, Apple Music -11.5 dB.</li><li>Low end below 150 Hz is wide or out of phase (correlation 0.65, loses 5.8 dB summed to mono): bass will thin out or cancel in mono, on phones and on club systems. Mono the low end.</li></ul></dd></div>
+</dl></div>
+<div class="sheet" data-text="b" hidden>
+<p class="sheet-head">Listening: master | bars 1-8 | 16.0 s | 120 BPM | 4/4</p><dl>
+<div><dt>Loudness</dt><dd><span>-10.5 LUFS integrated</span> <span>short-term max -10.5</span> <span>LRA 0.1 LU</span> <span>true peak -1.4 dBTP</span> <span>PLR 9.1 dB</span> <span>crest 8.7 dB</span></dd></div>
+<div><dt>Spectrum</dt><dd><span>sub -2.7</span> <span>bass -3.6</span> <span>low-mids -20.3</span> <span>mids -24.5</span> <span>upper-mids -26.0</span> <span>presence -25.6</span> <span>air -21.4 (dB share of energy)</span> <span>tilt -2.5 dB/oct</span> <span>centroid 203 Hz</span></dd></div>
+<div><dt>Stereo</dt><dd><span>correlation 0.98</span> <span>below 150 Hz 1.00 (mono loss -0.1 dB)</span> <span>side vs mid -19.6 dB</span> <span>balance +0.0 dB L/R</span> <span>mono fold-down -0.1 LU</span></dd></div>
+<div><dt>Music</dt><dd><span>120 BPM (host)</span> <span>key estimate C major (tentative)</span></dd></div>
+<div class="sheet-notes"><dt>Notes</dt><dd><ul><li>Playback normalization would change level by: Spotify/YouTube/Tidal -3.5 dB, Apple Music -5.5 dB.</li></ul></dd></div>
+</dl></div>
+        <p class="fineprint">Plus the audio (mp3 or FLAC) and the card on the left, in the same reply. The demo groove is synthesized for testing; its rough mix is broken on purpose: clipped master, out-of-phase bass, harsh hats.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-ink" id="routing" aria-labelledby="routing-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 02</p>
+      <h2 id="routing-h">The routing problem, solved by not routing.</h2>
+      <p class="sec-lede">Getting DAW audio to an agent usually means loopback drivers, virtual cables, and an agent that ends up hearing its own voice, your mic, or a browser tab. Ears never opens an audio device. A tiny pass-through plugin sits last on your master and streams a copy of the signal straight to Ears, over your own machine's loopback network.</p>
+    </div>
+
+    <figure class="flow" aria-label="Signal flow">
+      <div class="flow-row">
+        <div class="node"><small>Your DAW</small><b>Master bus</b></div>
+        <div class="wire" aria-hidden="true"></div>
+        <div class="node node-hot"><small>Plugin, last in chain</small><b>Ears Tap</b><span>Zero latency. Audio passes through untouched.</span></div>
+        <div class="wire wire-label" aria-hidden="true"><i>127.0.0.1</i></div>
+        <div class="node"><small>Runs beside your agent</small><b>ears-mcp</b></div>
+        <div class="wire" aria-hidden="true"></div>
+        <div class="node"><small>Any MCP client</small><b>Your agent</b></div>
+      </div>
+      <div class="flow-row flow-row-quiet">
+        <div class="node node-quiet"><small>Interface</small><b>Mic, monitors</b><span>Never touched by Ears.</span></div>
+        <div class="wire wire-dash" aria-hidden="true"></div>
+        <div class="node node-quiet"><small>As before</small><b>Your agent's voice input</b></div>
+      </div>
+      <figcaption>Two paths that never cross. No feedback loop is possible, because Ears has no output and no input device.</figcaption>
+    </figure>
+
+    <ul class="facts">
+      <li><b>Bit-exact pass-through.</b> Verified in a plugin host: what comes out of the tap is sample-for-sample what went in.</li>
+      <li><b>Bars, not seconds.</b> The tap carries the DAW's transport, so your agent asks for bars 17-24 and gets bars 17-24, from the most recent time they played.</li>
+      <li><b>Stems, too.</b> Put a tap on the kick, the bass, the vocal. 22 roles. Ask what's masking what.</li>
+      <li><b>Stays on your machine.</b> Ears sends nothing to the internet. Your agent gets the clips you ask it to hear, nothing else.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="lenses" aria-labelledby="lenses-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 03</p>
+      <h2 id="lenses-h">Lenses for model ears.</h2>
+      <p class="sec-lede">Most audio models resample what they hear to 16-24 kHz mono. They can't hear width, phase or the top octave, and Ears doesn't pretend otherwise. It re-presents the audio so the model can: isolate the stereo difference, drop the air band into range, slow the groove down. Try them on the same rough and fixed mix.</p>
+    </div>
+    <div class="lenses" data-lenses>
+      <article class="lens">
+        <h3>side</h3>
+        <p>Only what differs between left and right. The rough mix's bass is out of phase, so it booms here; that's the part a phone speaker cancels.</p>
+        <div class="lens-btns"><button type="button" data-src="assets/demo/rough-side.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-side.mp3">Fixed</button></div>
+      </article>
+      <article class="lens">
+        <h3>air</h3>
+        <p>Everything above 9 kHz, shifted down 7 kHz into the range models actually hear. Harsh hats stop being invisible.</p>
+        <div class="lens-btns"><button type="button" data-src="assets/demo/rough-air.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-air.mp3">Fixed</button></div>
+      </article>
+      <article class="lens">
+        <h3>lows</h3>
+        <p>Kick and bass alone, loudness-matched, so the relationship is judged on its own and not buried under the hats.</p>
+        <div class="lens-btns"><button type="button" data-src="assets/demo/rough-lows.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-lows.mp3">Fixed</button></div>
+      </article>
+      <article class="lens">
+        <h3>half-speed</h3>
+        <p>An octave down, twice as long. Flams, late notes and on-beat bass collisions become obvious.</p>
+        <div class="lens-btns"><button type="button" data-src="assets/demo/rough-half-speed.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-half-speed.mp3">Fixed</button></div>
+      </article>
+    </div>
+    <p class="fineprint">Also: mono, left, right, low-mids, mids, high-mids, highs. Isolating lenses are raised to a common listening level, and Ears tells the agent by how much.</p>
+  </div>
+</section>
+
+<section class="sec" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 04</p>
+      <h2 id="who-h">Built for the room you work in.</h2>
+    </div>
+    <div class="who">
+      <article>
+        <p class="who-k">Artists &amp; songwriters</p>
+        <h3>Ask if the chorus lifts. Get an answer from something that heard it.</h3>
+        <p>Snapshot every idea before you change it. A/B any two versions loudness-matched, so "louder" never wins by accident.</p>
+      </article>
+      <article>
+        <p class="who-k">Producers</p>
+        <h3>"Play bars 17 to 24." It plays them, hears them, puts the playhead back.</h3>
+        <p>In Ableton, Ears drives playback through ableton-mcp. Tap the kick and the bass and ask where they fight:</p>
+<pre class="mini">50 Hz (44-56 Hz): collide 38% of the time, bass louder by 9.6 dB
+-&gt; Onsets coincide 51% of the time in the low end: sidechain ducking or offsetting the patterns would separate them.</pre>
+      </article>
+      <article>
+        <p class="who-k">Mix, mastering &amp; post engineers</p>
+        <h3>Measurements you'd sign off on, delivered with the audio itself.</h3>
+        <p>ITU BS.1770 loudness that matches pyloudnorm within 0.1 LU, 4x-oversampled true peak, LRA, PLR, mono fold-down, low-end phase, and what Spotify, YouTube and Apple Music will do to your level. Compare against a reference file, loudness-matched.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="daws" aria-labelledby="daws-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 05</p>
+      <h2 id="daws-h">Your DAW, honestly.</h2>
+      <p class="sec-lede">Here's exactly where each one stands. Early access starts on Windows.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="daws">
+        <thead><tr><th scope="col">DAW</th><th scope="col">How Ears hears it</th><th scope="col">Playback control</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ableton Live</th><td data-label="How Ears hears it">Ears Tap plugin (VST3)</td><td data-label="Playback control">Plays bars by number, then restores the playhead (via ableton-mcp)</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
+          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play; your agent hears the last bars or seconds</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
+          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">You bounce; your agent hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
+          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">You play or bounce; your agent hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
+          <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play</td><td data-label="Status"><span class="st">Should work, untested</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">Any audio file works too: <code>listen("file:C:/refs/reference.wav")</code>. Ears is not affiliated with Ableton, Image-Line, Avid or Apple.</p>
+  </div>
+</section>
+
+<section class="sec sec-ink" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 06</p>
+      <h2 id="tools-h">Eight tools. One file. Any MCP client.</h2>
+      <p class="sec-lede">Claude Desktop, Claude Code, Cursor, or the agent you built yourself. Ears speaks MCP and returns audio and images as native content, so a multimodal model actually listens to the clip and looks at the card. Nobody pastes a file path.</p>
+    </div>
+    <dl class="tools">
+      <div><dt>status</dt><dd>What Ears can hear right now: taps, tempo, which bars are buffered.</dd></div>
+      <div><dt>listen</dt><dd>Audio + spectrogram + measurements, by bars or seconds, through any lens.</dd></div>
+      <div><dt>play_and_listen</dt><dd>Ableton: play bars, capture, stop, restore the playhead.</dd></div>
+      <div><dt>snapshot</dt><dd>Save a passage under a name before changing anything.</dd></div>
+      <div><dt>compare</dt><dd>A then B, loudness-matched, with every measured difference.</dd></div>
+      <div><dt>analyze</dt><dd>Measurements only. Cheap, for quick checks.</dd></div>
+      <div><dt>masking</dt><dd>Where two parts fight for the same frequencies at the same moments.</dd></div>
+      <div><dt>snapshots</dt><dd>List or delete saved snapshots.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 07</p>
+      <h2 id="install-h">No Python. No drivers.<br>Double-click.</h2>
+    </div>
+    <ol class="steps">
+      <li><b>Run <code>ears-mcp.exe</code>.</b> One 10 MB file, written in Rust. It installs the server and the Ears Tap plugin, and adds itself to Claude Desktop. For other clients it prints the config to paste.</li>
+      <li><b>Put Ears Tap last on your master.</b> Rescan plug-ins, drop it in, leave Role on Master. Add more taps on stems whenever you like.</li>
+      <li><b>Ask your agent to listen.</b> "Listen to bars 9-16 and tell me if the drop hits." It hears the drop and tells you.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-wrap">
+    <div class="sec-head">
+      <p class="trk">TRK 08</p>
+      <h2 id="faq-h">Straight answers.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Does Ears record my microphone or my desktop audio?</summary>
+        <p>No. Ears never opens an audio device of any kind. The only audio it hears is what the Ears Tap plugin hands it from inside your DAW, plus files you point it at.</p>
+      </details>
+      <details>
+        <summary>Does my music go to the cloud?</summary>
+        <p>Ears itself sends nothing to the internet. When your agent calls <code>listen</code>, that clip goes to your agent. If your agent runs on a cloud model, the model receives that clip, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
+      </details>
+      <details>
+        <summary>Can a model really hear a mix?</summary>
+        <p>It hears groove, energy, arrangement, sound choice and performance surprisingly well. It does not hear stereo, phase, the top octave or absolute loudness, because most models downsample to mono at 16-24 kHz. That's why every clip comes with measurements, a spectrogram, and lenses that move what the model can't hear into a range it can.</p>
+      </details>
+      <details>
+        <summary>Will the plugin change my sound or add latency?</summary>
+        <p>No. Ears Tap is a pure pass-through with zero latency. Streaming happens on a background thread, never on the audio thread, so a slow agent can't cause a dropout in your session.</p>
+      </details>
+      <details>
+        <summary>Mac?</summary>
+        <p>Logic Pro support (Ears Tap as an Audio Unit, native on Apple silicon) is in development. Windows comes first.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Early access is invite-based while Ears is tested in real sessions. Pricing is announced before 1.0, and early-access members hear it first.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closer" aria-labelledby="closer-h">
+  <div class="wrap">
+    <h2 id="closer-h">Let it listen.</h2>
+    <p>Tell us your DAW, your agent and what you'd have it listen for.</p>
+    <a class="btn btn-big" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
+    <p class="fineprint">Requests are public GitHub issues. No email address needed.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p><span class="mark mark-small"><span class="rec" aria-hidden="true"></span>EARS</span> Built in Rust.</p>
+    <p>ableton-mcp is an independent open-source project. Ableton, FL Studio, Pro Tools and Logic Pro are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
