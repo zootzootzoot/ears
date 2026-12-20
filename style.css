@@ -7,7 +7,7 @@
   --paper-3: #d7d1c0;
   --ink: #17150f;
   --ink-2: #4b473d;
-  --ink-3: #777162;
+  --ink-3: #686254;
   --rule: rgba(23, 21, 15, 0.14);
   --rule-strong: rgba(23, 21, 15, 0.32);
   --tape: #efe3b9;
@@ -147,7 +147,7 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .clip-wave { flex: 1; height: 22px; background: repeating-linear-gradient(90deg, #5d616b 0 2px, transparent 2px 5px); clip-path: polygon(0 40%, 8% 15%, 14% 45%, 22% 5%, 30% 35%, 38% 10%, 46% 40%, 54% 0, 62% 30%, 70% 8%, 78% 38%, 86% 12%, 94% 42%, 100% 20%, 100% 80%, 94% 58%, 86% 88%, 78% 62%, 70% 92%, 62% 70%, 54% 100%, 46% 60%, 38% 90%, 30% 65%, 22% 95%, 14% 55%, 8% 85%, 0 60%); }
 .clip-t { font-family: var(--mono); font-size: 11px; color: var(--console-mute); white-space: nowrap; }
 .msg-agent { margin-top: 18px; color: var(--console-ink); }
-.convo figcaption { margin-top: 16px; padding-top: 12px; border-top: 1px solid #23262d; font-family: var(--mono); font-size: 10.5px; color: #6c695f; letter-spacing: 0.02em; }
+.convo figcaption { margin-top: 16px; padding-top: 12px; border-top: 1px solid #23262d; font-family: var(--mono); font-size: 10.5px; color: var(--console-mute); letter-spacing: 0.02em; }
 
 /* Scribble strip: the channel labels across a console, one per tap role. */
 .strip {
