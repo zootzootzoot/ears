@@ -199,7 +199,7 @@
       <article>
         <p class="who-k">Producers</p>
         <h3>"Play bars 17 to 24."</h3>
-        <p>In Ableton, Ears plays the bars, listens, and puts the playhead back where it was (through ableton-mcp). With taps on the kick and the bass, Ears shows where they clash:</p>
+        <p>Skydive plays them in your DAW and Ears hands back exactly those bars, in FL Studio, Ableton or any DAW with the tap. With taps on the kick and the bass, Ears shows where they clash:</p>
 <pre class="mini">50 Hz (44-56 Hz): collide 38% of the time, bass louder by 9.6 dB
 -&gt; Onsets coincide 51% of the time in the low end: sidechain ducking or offsetting the patterns would separate them.</pre>
       </article>
@@ -222,11 +222,11 @@
       <table class="daws">
         <thead><tr><th scope="col">DAW</th><th scope="col">How Ears hears it</th><th scope="col">Playback control</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Ableton Live</th><td data-label="How Ears hears it">Ears Tap plugin (VST3)</td><td data-label="Playback control">Plays bars by number, then restores the playhead (via ableton-mcp)</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play; Ears picks up the last bars or seconds</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">You bounce; Ears picks it up</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
-          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">You play or bounce; Ears picks it up</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
-          <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play</td><td data-label="Status"><span class="st">Should work, untested</span></td></tr>
+          <tr><th scope="row">Ableton Live</th><td data-label="How Ears hears it">Ears Tap plugin (VST3)</td><td data-label="Playback control">Skydive plays any bars and Ears returns exactly those. With ableton-mcp, one call also stops and restores the playhead.</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
+          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">Skydive plays any bars with FL's own controls and Ears returns exactly those</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
+          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">Skydive bounces; Ears picks up the file</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
+          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">Skydive bounces; Ears picks up the file. Live bars once the AU tap ships.</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
+          <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">Skydive plays any bars and Ears returns exactly those</td><td data-label="Status"><span class="st">Should work, untested</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -242,8 +242,8 @@
     </div>
     <dl class="tools">
       <div><dt>status</dt><dd>What Ears can hear right now: taps, tempo, which bars are buffered.</dd></div>
-      <div><dt>listen</dt><dd>The audio, plus a spectrogram and measurements, by bars or seconds, in any listening mode.</dd></div>
-      <div><dt>play_and_listen</dt><dd>Ableton: play bars, capture, stop, restore the playhead.</dd></div>
+      <div><dt>listen</dt><dd>The audio, plus a spectrogram and measurements, by bars or seconds, in any listening mode. If the bars are still playing, it waits for them.</dd></div>
+      <div><dt>play_and_listen</dt><dd>Ableton shortcut: play bars, capture, stop and restore the playhead in one call.</dd></div>
       <div><dt>snapshot</dt><dd>Save a passage under a name before changing anything.</dd></div>
       <div><dt>compare</dt><dd>A then B, loudness-matched, with every measured difference.</dd></div>
       <div><dt>analyze</dt><dd>Measurements only. Cheap, for quick checks.</dd></div>
