@@ -2,7 +2,7 @@
 
 **One download. No audio routing. Skydive hears your DAW.**
 
-Ears is a small MCP server plus a pass-through plugin, Ears Tap. Put the plugin last on your master and Skydive can
+Ears is an MCP server for Skydive, plus a pass-through DAW plugin, Ears Tap. Put the plugin last on your master and Skydive can
 listen to any bars of your session: the real audio, a spectrogram card it can look at, and engineering measurements
 (loudness, true peak, stereo and low-end phase, spectrum, masking) for what's hard to judge by ear.
 
