@@ -120,7 +120,7 @@ if (CHECKOUT_URL) {
   function choose(k) {
     side = k;
     sideBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === k)));
-    for (const s of ["a", "b"]) { imgs[s].hidden = s !== k; texts[s].hidden = s !== k; }
+    for (const s of ["a", "b"]) { imgs[s].hidden = s !== k; if (texts[s]) texts[s].hidden = s !== k; }
     if (gains) setGains(0.015);
   }
   sideBtns.forEach((b) => b.addEventListener("click", () => choose(b.dataset.side)));

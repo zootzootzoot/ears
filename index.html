@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,8 +25,8 @@
   <div class="wrap nav-row">
     <a class="mark" href="#top" aria-label="Ears home"><span class="rec" aria-hidden="true"></span>EARS</a>
     <nav aria-label="Sections">
-      <a href="#listen">Listen</a>
       <a href="#routing">How it works</a>
+      <a href="#listen">Listen</a>
       <a href="#daws">DAWs</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
@@ -49,16 +49,16 @@
           <a class="btn btn-ghost" href="#listen">Hear the demo</a>
         </div>
       </div>
-      <figure class="convo" aria-label="What a listen call looks like in a Skydive conversation">
-        <p class="msg msg-you"><span>You</span>Listen to bars 1 to 8 on the master. What's wrong with it?</p>
-        <p class="msg-call"><span>tool</span>ears.listen(start_bar=1, end_bar=8)</p>
+      <figure class="convo" aria-label="Example of Skydive using Ears on its own">
+        <p class="msg msg-you"><span>You</span>Make this hold up on a phone speaker.</p>
+        <p class="msg-call"><span>ears</span>listening to the master, bars 1-8</p>
         <div class="msg-result">
-          <div class="clip"><span class="clip-play" aria-hidden="true"></span><span class="clip-wave" aria-hidden="true"></span><span class="clip-t">audio/mpeg · 0:16</span></div>
+          <div class="clip"><span class="clip-play" aria-hidden="true"></span><span class="clip-wave" aria-hidden="true"></span><span class="clip-t">audio · 0:16</span></div>
           <img src="assets/demo/rough.webp" width="1200" height="554" alt="" loading="eager">
-          <p>true peak <b>+4.2 dBTP</b> · <b>8718</b> clipped runs · below 150 Hz correlation <b>0.65</b>, loses <b>5.8 dB</b> in mono</p>
         </div>
-        <p class="msg msg-agent"><span>Skydive</span>The groove sits, but the master is clipping hard and the bass is out of phase below 150 Hz, so it thins out on a phone. Monoing the low end and backing the limiter off 6 dB. I'll snapshot first so we can A/B.</p>
-        <figcaption>Tool result: real Ears output. Skydive's reply: an example.</figcaption>
+        <p class="msg-call"><span>ears</span>listening to the side channel, bars 1-8</p>
+        <p class="msg msg-agent"><span>Skydive</span>The bass is out of phase below 150 Hz, so it cancels on a phone, and the master is clipping. I'll mono the low end, back the limiter off, then play you the before and after.</p>
+        <figcaption>Example conversation. The audio and spectrogram are real Ears output.</figcaption>
       </figure>
     </div>
     <ul class="strip" aria-label="Ears Tap roles you can put on tracks">
@@ -67,58 +67,6 @@
   </div>
 </section>
 
-<section class="sec" id="listen" aria-labelledby="listen-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="listen-h">Skydive hears exactly what you hear.</h2>
-      <p class="sec-lede">A <code>listen</code> call returns the actual audio of the bars you ask for, the same thing coming out of your monitors, and Skydive listens to it the way you would. Hit play below to hear the real clip Ears handed over, on a rough mix and on the same mix after fixes.</p>
-    </div>
-
-    <div class="ab" data-ab>
-      <div class="ab-stage">
-        <div class="ab-bar">
-          <button class="ab-play" type="button" data-play aria-label="Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M7 4.5v15l12.5-7.5z"/></svg>
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
-          </button>
-          <div class="ab-switch" role="group" aria-label="Which version">
-            <button type="button" data-side="a" aria-pressed="true"><b>A</b> Rough mix</button>
-            <button type="button" data-side="b" aria-pressed="false"><b>B</b> After fixes</button>
-          </div>
-          <p class="ab-meta"><span data-time>0:00</span> / 0:16 <span class="sep">·</span> loudness-matched</p>
-        </div>
-        <div class="ab-card" data-seek title="Click to jump">
-          <img src="assets/demo/rough.webp" width="1200" height="554" alt="Ears listening card for the rough mix: peak and short-term loudness strip above a spectrogram, bars 1 to 8. The kick and bass glow solid at the bottom, hats smear bright to 20 kHz." data-img="a">
-          <img src="assets/demo/fixed.webp" width="1200" height="554" alt="Ears listening card for the fixed mix: lower, steadier loudness strip; the top end is calmer and the low end is tighter." data-img="b" hidden>
-          <div class="playhead" data-head aria-hidden="true"></div>
-        </div>
-        <p class="ab-hint">Switch A/B while it plays. Both sides stay in sync, the way you'd flip a monitor controller.</p>
-      </div>
-
-      <div class="readout">
-        <p class="call"><span>tool</span>listen(source="master", start_bar=1, end_bar=8)</p>
-        <p class="readout-note">Along with the audio come the spectrogram card and these measurements, which help with what's hard to judge by ear alone:</p>
-<div class="sheet" data-text="a">
-<p class="sheet-head">Listening: master | bars 1-8 | 16.0 s | 120 BPM | 4/4</p><dl>
-<div><dt>Loudness</dt><dd><span>-4.5 LUFS integrated</span> <span>short-term max -4.5</span> <span>LRA 0.2 LU</span> <span>true peak +4.2 dBTP</span> <span>PLR 8.8 dB</span> <span>crest 4.7 dB</span></dd></div>
-<div><dt>Spectrum</dt><dd><span>sub -2.3</span> <span>bass -4.4</span> <span>low-mids -19.7</span> <span>mids -23.8</span> <span>upper-mids -25.5</span> <span>presence -23.0</span> <span>air -16.4 (dB share of energy)</span> <span>tilt -1.8 dB/oct</span> <span>centroid 511 Hz</span></dd></div>
-<div><dt>Stereo</dt><dd><span>correlation 0.61</span> <span>below 150 Hz 0.65 (mono loss -5.8 dB)</span> <span>side vs mid -6.1 dB</span> <span>balance -0.4 dB L/R</span> <span>mono fold-down -0.9 LU</span></dd></div>
-<div><dt>Music</dt><dd><span>120 BPM (host)</span> <span>key estimate C major (tentative)</span></dd></div>
-<div class="sheet-notes"><dt>Notes</dt><dd><ul><li>True peak +4.2 dBTP is above -1 dBTP: likely to clip after lossy encoding on streaming platforms.</li><li>8718 runs of consecutive full-scale samples: digital clipping.</li><li>Playback normalization would change level by: Spotify/YouTube/Tidal -9.5 dB, Apple Music -11.5 dB.</li><li>Low end below 150 Hz is wide or out of phase (correlation 0.65, loses 5.8 dB summed to mono): bass will thin out or cancel in mono, on phones and on club systems. Mono the low end.</li></ul></dd></div>
-</dl></div>
-<div class="sheet" data-text="b" hidden>
-<p class="sheet-head">Listening: master | bars 1-8 | 16.0 s | 120 BPM | 4/4</p><dl>
-<div><dt>Loudness</dt><dd><span>-10.5 LUFS integrated</span> <span>short-term max -10.5</span> <span>LRA 0.1 LU</span> <span>true peak -1.4 dBTP</span> <span>PLR 9.1 dB</span> <span>crest 8.7 dB</span></dd></div>
-<div><dt>Spectrum</dt><dd><span>sub -2.7</span> <span>bass -3.6</span> <span>low-mids -20.3</span> <span>mids -24.5</span> <span>upper-mids -26.0</span> <span>presence -25.6</span> <span>air -21.4 (dB share of energy)</span> <span>tilt -2.5 dB/oct</span> <span>centroid 203 Hz</span></dd></div>
-<div><dt>Stereo</dt><dd><span>correlation 0.98</span> <span>below 150 Hz 1.00 (mono loss -0.1 dB)</span> <span>side vs mid -19.6 dB</span> <span>balance +0.0 dB L/R</span> <span>mono fold-down -0.1 LU</span></dd></div>
-<div><dt>Music</dt><dd><span>120 BPM (host)</span> <span>key estimate C major (confident)</span></dd></div>
-<div class="sheet-notes"><dt>Notes</dt><dd><ul><li>Playback normalization would change level by: Spotify/YouTube/Tidal -3.5 dB, Apple Music -5.5 dB.</li></ul></dd></div>
-</dl></div>
-        <p class="fineprint">The demo groove is synthesized for testing. Its rough mix is broken on purpose: clipped master, out-of-phase bass, harsh hats.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="sec sec-ink" id="routing" aria-labelledby="routing-h">
   <div class="wrap">
@@ -151,6 +99,38 @@
       <li><b>Stems too.</b> Put a tap on the kick, the bass or the vocal (22 roles to choose from) and ask what's masking what.</li>
       <li><b>Stays on your machine.</b> Ears sends nothing to the internet. Only the clips you ask for leave Ears.</li>
     </ul>
+  </div>
+</section>
+
+<section class="sec" id="listen" aria-labelledby="listen-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="listen-h">Skydive hears exactly what you hear.</h2>
+      <p class="sec-lede">Skydive decides what it needs to hear, any bars on any track, and Ears hands it the actual audio: the same thing coming out of your monitors. Below is a real clip from Ears, a rough mix and the same mix after fixes. Flip between them while it plays.</p>
+    </div>
+
+    <div class="ab ab-solo" data-ab>
+      <div class="ab-stage">
+        <div class="ab-bar">
+          <button class="ab-play" type="button" data-play aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+          </button>
+          <div class="ab-switch" role="group" aria-label="Which version">
+            <button type="button" data-side="a" aria-pressed="true"><b>A</b> Rough mix</button>
+            <button type="button" data-side="b" aria-pressed="false"><b>B</b> After fixes</button>
+          </div>
+          <p class="ab-meta"><span data-time>0:00</span> / 0:16 <span class="sep">·</span> loudness-matched</p>
+        </div>
+        <div class="ab-card" data-seek title="Click to jump">
+          <img src="assets/demo/rough.webp" width="1200" height="554" alt="Ears listening card for the rough mix: peak and short-term loudness strip above a spectrogram, bars 1 to 8. The kick and bass glow solid at the bottom, hats smear bright to 20 kHz." data-img="a">
+          <img src="assets/demo/fixed.webp" width="1200" height="554" alt="Ears listening card for the fixed mix: lower, steadier loudness strip; the top end is calmer and the low end is tighter." data-img="b" hidden>
+          <div class="playhead" data-head aria-hidden="true"></div>
+        </div>
+        <p class="ab-hint">Both sides stay in sync, like flipping a monitor controller. Alongside the audio, Skydive also gets this spectrogram and a set of measurements for things that are hard to judge by ear, like true peak and phase.</p>
+      </div>
+
+          </div>
   </div>
 </section>
 
@@ -189,25 +169,27 @@
 <section class="sec" id="who" aria-labelledby="who-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="who-h">What you can ask it.</h2>
+      <h2 id="who-h">Skydive decides what to listen to.</h2>
+      <p class="sec-lede">You give Skydive the goal. It works out what it needs to hear, sets up the taps, plays the passage and listens, then checks its own changes by ear.</p>
     </div>
-    <div class="who">
+    <div class="who who-4">
       <article>
-        <p class="who-k">Artists &amp; songwriters</p>
-        <h3>Try an idea without losing the old version.</h3>
-        <p>Save a snapshot before changing anything, then hear the before and after at matched loudness, so the louder version doesn't win just for being louder.</p>
+        <h3>It taps what it needs.</h3>
+        <p>To hear the kick and the hats on their own, Skydive drops Ears Tap on those tracks itself. No soloing, no rerouting, and your mix stays as it is.</p>
       </article>
       <article>
-        <p class="who-k">Producers</p>
-        <h3>"Play bars 17 to 24."</h3>
-        <p>Skydive plays them in your DAW and Ears hands back exactly those bars, in FL Studio, Ableton or any DAW with the tap. With taps on the kick and the bass, Ears shows where they clash:</p>
+        <h3>It plays any passage and hears exactly that.</h3>
+        <p>Skydive moves the playhead and presses play in FL Studio, Ableton or any DAW with the tap, and Ears returns exactly the bars it played.</p>
+      </article>
+      <article>
+        <h3>It checks its own work.</h3>
+        <p>Before a change it saves a snapshot. After, it compares the two at matched loudness, so a move that's only louder doesn't fool it.</p>
+      </article>
+      <article>
+        <h3>It finds what's clashing.</h3>
+        <p>With taps on two parts, Ears shows where they fight for the same frequencies. A real result on the demo's kick and bass:</p>
 <pre class="mini">50 Hz (44-56 Hz): collide 38% of the time, bass louder by 9.6 dB
 -&gt; Onsets coincide 51% of the time in the low end: sidechain ducking or offsetting the patterns would separate them.</pre>
-      </article>
-      <article>
-        <p class="who-k">Mix, mastering &amp; post engineers</p>
-        <h3>Numbers you can check, next to the audio.</h3>
-        <p>ITU BS.1770 loudness that matches pyloudnorm within 0.1 LU, 4x-oversampled true peak, LRA, PLR, mono fold-down, low-end phase, and what Spotify, YouTube and Apple Music will do to your level. Compare against a reference file, loudness-matched.</p>
       </article>
     </div>
   </div>
@@ -326,6 +308,6 @@
   </div>
 </footer>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=3" defer></script>
 </body>
 </html>
