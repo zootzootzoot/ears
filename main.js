@@ -2,7 +2,7 @@
 
 // Flip to true once the license server is deployed (see server/license-worker/SETUP.md in the core repo).
 const SALES_OPEN = false;
-const CHECKOUT_URL = SALES_OPEN ? "https://ears-license.zootzootzoot.workers.dev/checkout" : null;
+const CHECKOUT_URL = SALES_OPEN ? "/checkout" : null; // same server as the site
 const CHECKOUT_LABEL = "Buy Ears · $19";
 
 if (CHECKOUT_URL) {
