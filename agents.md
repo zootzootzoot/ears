@@ -19,7 +19,8 @@ and **measurements** (loudness, true peak, spectrum, stereo and low-end phase, t
 A tap is one instance of the **Ears Tap** plugin (VST3 or CLAP, vendor "Ears") on a track. It streams a copy of that
 track's audio and the DAW transport to Ears on the same machine. It never changes the sound and adds no latency.
 
-You set taps up with the DAW's normal controls, the same way you'd add any plugin:
+**You set taps up yourself**, with the DAW's normal controls, the same way you'd add any plugin. Don't ask the user
+to do it: whenever you want to hear a part, add, re-role or pause taps on your own.
 
 | Step | What to do |
 |---|---|
@@ -59,7 +60,7 @@ run out.
 
 ### Example: hear the kick and hats isolated
 
-1. Insert Ears Tap last on the kick track and set Role to Kick. Do the same on the hats track with Role set to Hats.
+1. Insert Ears Tap last on the kick track yourself and set Role to Kick. Do the same on the hats track with Role set to Hats.
    Optionally turn the master tap's Stream off.
 2. `status()` should list `kick` and `hats`.
 3. Put the playhead at bar 9 and start playback with the DAW's own controls.
