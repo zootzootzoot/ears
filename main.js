@@ -1,14 +1,19 @@
 // Ears storefront behaviour: synced A/B player, lens players, CTA config.
 
-// Set this to the pay-what-you-want download page (Gumroad, itch.io, Lemon Squeezy...) when the public
-// download opens; every "early access" button becomes a download link.
-const CHECKOUT_URL = null;
-const CHECKOUT_LABEL = "Download free · pay what you want";
+// Flip to true once the license server is deployed (see server/license-worker/SETUP.md in the core repo).
+const SALES_OPEN = false;
+const CHECKOUT_URL = SALES_OPEN ? "https://ears-license.zootzootzoot.workers.dev/checkout" : null;
+const CHECKOUT_LABEL = "Buy Ears · $19";
 
 if (CHECKOUT_URL) {
+  const line = document.querySelector("[data-price-line]");
+  if (line) line.textContent = "$19 once. Lifetime license, free updates, up to 3 computers. Your key and download appear right after checkout.";
+  const fine = document.querySelector("#buy .fineprint");
+  if (fine) fine.textContent = "Secure checkout by Stripe. Refunds within 14 days.";
   document.querySelectorAll("[data-cta]").forEach((a) => {
     a.href = CHECKOUT_URL;
     a.textContent = CHECKOUT_LABEL;
+    a.removeAttribute("target");
   });
 }
 
