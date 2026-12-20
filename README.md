@@ -1,9 +1,23 @@
 # Ears
 
-Give your music agent ears. Ears hands an AI agent the real audio of your DAW session: any bars, any track, before and after every change.
+**One download. No audio routing. Your AI agent hears your DAW.**
 
-This repository hosts the website: **https://zootzootzoot.github.io/ears/**
+Ears is a small MCP server plus a pass-through plugin, Ears Tap. Put the plugin last on your master and your agent can
+listen to any bars of your session: the real audio, a spectrogram card it can look at, and engineering measurements
+(loudness, true peak, stereo and low-end phase, spectrum, masking) for the things models can't hear.
 
-Want to try it? [Request early access](https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml).
+- **No virtual cables or loopback drivers.** Ears never opens an audio device, so it can't feed back or pick up your mic.
+- **Bars, not seconds.** The tap carries your DAW's transport. Ask for bars 17-24, get bars 17-24.
+- **Stems too.** Tap the kick, the bass, the vocal and ask what's masking what.
+- **One 10 MB file.** Written in Rust. Double-click to install the server and plugin, and to add Ears to Claude Desktop.
+- **Stays on your machine.** Ears sends nothing to the internet.
 
-All demo audio, spectrogram cards and measurements on the site are unedited output from Ears. The demo groove is synthesized for testing.
+Works with any MCP client (Claude Desktop, Claude Code, Cursor, your own agent). Ableton Live and FL Studio via the plugin,
+Pro Tools and Logic Pro via your latest bounce. Windows first, macOS in development.
+
+**Website and live demo:** https://zootzootzoot.github.io/ears/
+
+**Want it now?** [Request early access](https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml).
+Ears is free; when the public download opens it's pay what you want.
+
+All demo audio, spectrogram cards and measurements on the site are unedited Ears output. The demo groove is synthesized for testing.

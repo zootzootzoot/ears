@@ -1,8 +1,9 @@
 // Ears storefront behaviour: synced A/B player, lens players, CTA config.
 
-// Set this when a checkout exists; every "early access" button becomes a buy link.
+// Set this to the pay-what-you-want download page (Gumroad, itch.io, Lemon Squeezy...) when the public
+// download opens; every "early access" button becomes a download link.
 const CHECKOUT_URL = null;
-const CHECKOUT_LABEL = "Buy Ears";
+const CHECKOUT_LABEL = "Download free · pay what you want";
 
 if (CHECKOUT_URL) {
   document.querySelectorAll("[data-cta]").forEach((a) => {
