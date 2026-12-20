@@ -239,7 +239,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="tools-h">Eight tools in one file.</h2>
-      <p class="sec-lede">Ears is an MCP server built for Skydive. Audio and images come back as native content, so Skydive listens to the clip and looks at the card directly instead of being handed a file path. It also works with other MCP clients, like Claude Desktop, Claude Code and Cursor.</p>
+      <p class="sec-lede">Ears is an MCP server built for Skydive. Audio and images come back as native content, so Skydive listens to the clip and looks at the card directly instead of being handed a file path. It also works with any other MCP client.</p>
     </div>
     <dl class="tools">
       <div><dt>status</dt><dd>What Ears can hear right now: taps, tempo, which bars are buffered.</dd></div>
@@ -259,12 +259,14 @@
     <div class="sec-head">
       <h2 id="install-h">Install in a minute.</h2>
     </div>
+    <p class="install-ask">Tell Skydive:</p>
+    <pre class="prompt">Install Ears from zootzootzoot.github.io/ears/agents.md and use it to listen to my session.</pre>
     <ol class="steps">
-      <li><b>Run <code>ears-mcp.exe</code>.</b> One 10 MB file, written in Rust. No Python and no drivers. It installs the server and the Ears Tap plugin and adds itself to Claude Desktop. For other clients, it prints the config to paste.</li>
-      <li><b>Put Ears Tap last on your master.</b> Rescan plug-ins, drop it in, leave Role on Master. Add more taps on stems whenever you like.</li>
-      <li><b>Ask Skydive to listen.</b> "Listen to bars 9 to 16. Is the drop as loud as the intro?"</li>
+      <li><b>Skydive installs Ears.</b> It runs the one 10 MB installer (no Python, no drivers), adds Ears to its MCP servers, and puts the Ears Tap plugin on your master. Windows asks once for permission to add the plugin.</li>
+      <li><b>It taps whatever it needs.</b> Want to hear the kick and hats on their own? It drops a tap on those tracks itself.</li>
+      <li><b>Then just ask.</b> "Listen to bars 9 to 16. Is the drop as loud as the intro?"</li>
     </ol>
-    <p class="fineprint">Setting up Skydive or another agent? Point it at the <a href="agents.md">guide for AI agents</a>: taps and roles, hearing isolated parts, every tool, troubleshooting.</p>
+    <p class="fineprint">Prefer to do it yourself? Double-click <code>ears-mcp.exe</code>, add the config it prints to your agent, and put Ears Tap last on your master. The <a href="agents.md">guide for AI agents</a> covers setup, taps and roles, every tool and troubleshooting.</p>
   </div>
 </section>
 

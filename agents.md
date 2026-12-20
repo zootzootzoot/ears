@@ -7,6 +7,26 @@ server as its MCP instructions and tool descriptions.
 Every `listen` call returns three things: the **real audio** (listen to it), a **spectrogram image** with bar markers,
 and **measurements** (loudness, true peak, spectrum, stereo and low-end phase, tempo and key, plain-language warnings).
 
+## Installing Ears (do this yourself)
+
+When the user asks you to install and use Ears, do the whole setup on your own:
+
+1. **Get `ears-mcp.exe`** (Windows, about 10 MB) from the download link the user has, or from the site's download
+   once it's public. It's a single file, and it embeds the Ears Tap plugin.
+2. **Install it** by running `ears-mcp.exe install` from a terminal. Double-clicking it does the same. This copies the
+   server to `%LOCALAPPDATA%\Ears\ears-mcp.exe` and the plugin to the shared VST3 and CLAP folders. Windows shows one
+   administrator prompt for the plugin folders. If you can't approve it, ask the user to click Yes. If your MCP client
+   keeps its config in a JSON file with an `mcpServers` object, add `--add-to <path to that file>` and Ears registers
+   itself there.
+3. **Register Ears in your own MCP client** as a local stdio server named `ears`, if `--add-to` didn't already. The
+   command is the installed `ears-mcp.exe`, with no arguments. The installer prints ready-to-paste JSON
+   (`mcpServers`) and TOML (`mcp_servers`) snippets, and `ears-mcp config` prints the JSON again. Reload your MCP
+   servers so the `ears` tools appear.
+4. **Set up the DAW.** Rescan plug-ins, then insert **Ears Tap** last on the master track with Role set to Master,
+   plus any other track you want to hear on its own (see Taps below).
+5. **Check it.** Run `ears-mcp doctor` from a terminal, or call `status()`. With the DAW's audio engine on, the
+   master tap shows as LIVE.
+
 ## Start of every session
 
 1. Call `status()`. It lists each tap: its role (which is also its source name), whether it's live or silent,

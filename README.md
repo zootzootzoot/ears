@@ -9,13 +9,15 @@ listen to any bars of your session: the real audio, a spectrogram card it can lo
 - **No virtual cables or loopback drivers.** Ears never opens an audio device, so it can't feed back or pick up your mic.
 - **Bars, not seconds.** The tap carries your DAW's transport. Ask for bars 17-24, get bars 17-24.
 - **Stems too.** Tap the kick, the bass, the vocal and ask what's masking what.
-- **One 10 MB file.** Written in Rust. Double-click to install the server and plugin, and to add Ears to Claude Desktop.
+- **One 10 MB file.** Written in Rust. Tell Skydive to install Ears and it does the rest: server, plugin, taps.
 - **Stays on your machine.** Ears sends nothing to the internet.
 
-Built for Skydive, and it works with any other MCP client too (Claude Desktop, Claude Code, Cursor). Ableton Live and FL Studio via the plugin,
+Built for Skydive, and it works with any other MCP client too. Ableton Live and FL Studio via the plugin,
 Pro Tools and Logic Pro via your latest bounce. Windows first, macOS in development.
 
 **Website and live demo:** https://zootzootzoot.github.io/ears/
+
+**Guide for AI agents:** https://zootzootzoot.github.io/ears/agents.md
 
 **Want it now?** [Request early access](https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml).
 Ears is free; when the public download opens it's pay what you want.

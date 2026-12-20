@@ -396,3 +396,6 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
   .daws tbody th { width: auto; font-size: 20px; }
   .daws td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
 }
+
+.install-ask { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.prompt { margin: 0 0 32px; padding: 18px 20px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 15px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; border-radius: 4px; max-width: 860px; }
