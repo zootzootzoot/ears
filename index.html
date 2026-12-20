@@ -40,9 +40,9 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="tape">MCP server + DAW plugin for Skydive</p>
+        <p class="tape">MCP server + DAW plugin</p>
         <h1>Give Skydive <span>ears.</span></h1>
-        <p class="lede">Skydive can already run your DAW. Ears is an MCP server that lets it hear the session while it works, without virtual cables, loopback drivers or any audio routing. Install one file, put the Ears Tap plugin on your master, and Skydive can listen to any bars of any track, before and after every change.</p>
+        <p class="lede">Skydive can already run your DAW. Ears is an MCP server that lets it hear the session while it works, without virtual cables, loopback drivers or any audio routing. Install one file, put the Ears Tap plugin on your master, and it can listen to any bars of any track, before and after every change.</p>
         <div class="hero-actions">
           <a class="btn" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
           <a class="btn btn-ghost" href="#listen">Hear the demo</a>
@@ -70,7 +70,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="listen-h">Skydive hears exactly what you hear.</h2>
-      <p class="sec-lede">When Skydive calls <code>listen</code>, it gets the actual audio of the bars it asked for, the same thing coming out of your monitors, and it listens to it the way you would. Hit play below to hear the real clip Ears handed over, on a rough mix and on the same mix after fixes.</p>
+      <p class="sec-lede">A <code>listen</code> call returns the actual audio of the bars you ask for, the same thing coming out of your monitors, and Skydive listens to it the way you would. Hit play below to hear the real clip Ears handed over, on a rough mix and on the same mix after fixes.</p>
     </div>
 
     <div class="ab" data-ab>
@@ -96,7 +96,7 @@
 
       <div class="readout">
         <p class="call"><span>tool</span>listen(source="master", start_bar=1, end_bar=8)</p>
-        <p class="readout-note">Along with the audio, Skydive gets the spectrogram card and these measurements, which help with what's hard to judge by ear alone:</p>
+        <p class="readout-note">Along with the audio come the spectrogram card and these measurements, which help with what's hard to judge by ear alone:</p>
 <div class="sheet" data-text="a">
 <p class="sheet-head">Listening: master | bars 1-8 | 16.0 s | 120 BPM | 4/4</p><dl>
 <div><dt>Loudness</dt><dd><span>-4.5 LUFS integrated</span> <span>short-term max -4.5</span> <span>LRA 0.2 LU</span> <span>true peak +4.2 dBTP</span> <span>PLR 8.8 dB</span> <span>crest 4.7 dB</span></dd></div>
@@ -123,7 +123,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="routing-h">No audio routing.</h2>
-      <p class="sec-lede">Ears has two parts: the Ears Tap plugin in your DAW, and the Ears MCP server that Skydive connects to. Getting DAW audio to an agent normally means a virtual cable or loopback driver, rerouting your outputs, and hoping it doesn't pick up your mic or a browser tab instead. Ears doesn't use your audio devices at all. Ears Tap sits last on your master and sends a copy of the signal straight to Ears, on your own machine.</p>
+      <p class="sec-lede">Ears has two parts: the Ears Tap plugin in your DAW, and the Ears MCP server. Getting DAW audio to an agent normally means a virtual cable or loopback driver, rerouting your outputs, and hoping it doesn't pick up your mic or a browser tab instead. Ears doesn't use your audio devices at all. Ears Tap sits last on your master and sends a copy of the signal straight to Ears, on your own machine.</p>
     </div>
 
     <figure class="flow" aria-label="Signal flow">
@@ -132,7 +132,7 @@
         <div class="wire" aria-hidden="true"></div>
         <div class="node node-hot"><small>Plugin, last in chain</small><b>Ears Tap</b><span>Zero latency. Audio passes through untouched.</span></div>
         <div class="wire wire-label" aria-hidden="true"><i>127.0.0.1</i></div>
-        <div class="node"><small>Runs beside Skydive</small><b>ears-mcp</b></div>
+        <div class="node"><small>Runs on your machine</small><b>ears-mcp</b></div>
         <div class="wire" aria-hidden="true"></div>
         <div class="node"><small>Over MCP</small><b>Skydive</b></div>
       </div>
@@ -146,9 +146,9 @@
 
     <ul class="facts">
       <li><b>Bit-exact pass-through.</b> Verified in a plugin host: what comes out of the tap is sample-for-sample what went in.</li>
-      <li><b>Bars, not seconds.</b> The tap carries the DAW's transport, so Skydive asks for bars 17-24 and gets bars 17-24, from the most recent time they played.</li>
+      <li><b>Bars, not seconds.</b> The tap carries the DAW's transport, so asking for bars 17-24 gets you bars 17-24, from the most recent time they played.</li>
       <li><b>Stems too.</b> Put a tap on the kick, the bass or the vocal (22 roles to choose from) and ask what's masking what.</li>
-      <li><b>Stays on your machine.</b> Ears sends nothing to the internet. Skydive only gets the clips it asks for.</li>
+      <li><b>Stays on your machine.</b> Ears sends nothing to the internet. Only the clips you ask for leave Ears.</li>
     </ul>
   </div>
 </section>
@@ -181,7 +181,7 @@
         <div class="lens-btns"><button type="button" data-src="assets/demo/rough-half-speed.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-half-speed.mp3">Fixed</button></div>
       </article>
     </div>
-    <p class="fineprint">Also: mono, left, right, low-mids, mids, high-mids, highs. Quiet modes are turned up to a normal listening level, and Ears tells Skydive by how much.</p>
+    <p class="fineprint">Also: mono, left, right, low-mids, mids, high-mids, highs. Quiet modes are turned up to a normal listening level, and Ears notes by how much.</p>
   </div>
 </section>
 
@@ -194,12 +194,12 @@
       <article>
         <p class="who-k">Artists &amp; songwriters</p>
         <h3>Try an idea without losing the old version.</h3>
-        <p>Skydive saves a snapshot before it changes anything, then plays you the before and after at matched loudness, so the louder version doesn't win just for being louder.</p>
+        <p>Save a snapshot before changing anything, then hear the before and after at matched loudness, so the louder version doesn't win just for being louder.</p>
       </article>
       <article>
         <p class="who-k">Producers</p>
         <h3>"Play bars 17 to 24."</h3>
-        <p>In Ableton, Skydive plays the bars, listens, and puts the playhead back where it was (through ableton-mcp). With taps on the kick and the bass, it can tell you where they clash:</p>
+        <p>In Ableton, Ears plays the bars, listens, and puts the playhead back where it was (through ableton-mcp). With taps on the kick and the bass, Ears shows where they clash:</p>
 <pre class="mini">50 Hz (44-56 Hz): collide 38% of the time, bass louder by 9.6 dB
 -&gt; Onsets coincide 51% of the time in the low end: sidechain ducking or offsetting the patterns would separate them.</pre>
       </article>
@@ -223,9 +223,9 @@
         <thead><tr><th scope="col">DAW</th><th scope="col">How Ears hears it</th><th scope="col">Playback control</th><th scope="col">Status</th></tr></thead>
         <tbody>
           <tr><th scope="row">Ableton Live</th><td data-label="How Ears hears it">Ears Tap plugin (VST3)</td><td data-label="Playback control">Plays bars by number, then restores the playhead (via ableton-mcp)</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play; Skydive hears the last bars or seconds</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">You bounce; Skydive hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
-          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">You play or bounce; Skydive hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
+          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play; Ears picks up the last bars or seconds</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
+          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">You bounce; Ears picks it up</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
+          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">You play or bounce; Ears picks it up</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
           <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play</td><td data-label="Status"><span class="st">Should work, untested</span></td></tr>
         </tbody>
       </table>
@@ -259,7 +259,7 @@
       <h2 id="install-h">Install in a minute.</h2>
     </div>
     <ol class="steps">
-      <li><b>Run <code>ears-mcp.exe</code>.</b> One 10 MB file, written in Rust. No Python and no drivers. It installs the server and the Ears Tap plugin and adds itself to Claude Desktop. For Skydive and other clients, it prints the config to paste.</li>
+      <li><b>Run <code>ears-mcp.exe</code>.</b> One 10 MB file, written in Rust. No Python and no drivers. It installs the server and the Ears Tap plugin and adds itself to Claude Desktop. For other clients, it prints the config to paste.</li>
       <li><b>Put Ears Tap last on your master.</b> Rescan plug-ins, drop it in, leave Role on Master. Add more taps on stems whenever you like.</li>
       <li><b>Ask Skydive to listen.</b> "Listen to bars 9 to 16. Is the drop as loud as the intro?"</li>
     </ol>
@@ -278,7 +278,7 @@
       </details>
       <details>
         <summary>Does my music go to the cloud?</summary>
-        <p>Ears itself sends nothing to the internet. When Skydive calls <code>listen</code>, that clip goes to Skydive, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
+        <p>Ears itself sends nothing to the internet. When <code>listen</code> is called, that clip goes to Skydive, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
       </details>
       <details>
         <summary>Can Skydive really hear a mix?</summary>
@@ -286,11 +286,11 @@
       </details>
       <details>
         <summary>Why not just use a virtual audio cable?</summary>
-        <p>You can, and that's the headache Ears removes. A cable means installing a driver, rerouting your DAW's output, keeping your monitors working, and hoping Skydive doesn't pick up your mic, a browser tab or its own voice. It also hands over seconds, not bars, and only the whole mix. Ears Tap is one plugin on your master: no driver, no rerouting, bar-accurate, and you can tap individual stems.</p>
+        <p>You can, and that's the headache Ears removes. A cable means installing a driver, rerouting your DAW's output, keeping your monitors working, and hoping it doesn't pick up your mic, a browser tab or its own voice. It also hands over seconds, not bars, and only the whole mix. Ears Tap is one plugin on your master: no driver, no rerouting, bar-accurate, and you can tap individual stems.</p>
       </details>
       <details>
         <summary>Will the plugin change my sound or add latency?</summary>
-        <p>No. Ears Tap is a pure pass-through with zero latency. Streaming happens on a background thread, never on the audio thread, so nothing Skydive does can cause a dropout in your session.</p>
+        <p>No. Ears Tap is a pure pass-through with zero latency. Streaming happens on a background thread, never on the audio thread, so nothing on the Ears side can cause a dropout in your session.</p>
       </details>
       <details>
         <summary>Mac?</summary>
@@ -307,7 +307,7 @@
 <section class="closer" aria-labelledby="closer-h">
   <div class="wrap">
     <h2 id="closer-h">Get Ears.</h2>
-    <p>Tell us which DAW you use and what you'd have Skydive listen for.</p>
+    <p>Tell us which DAW you use and what you'd want it to listen for.</p>
     <a class="btn btn-big" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
     <p class="fineprint">Requests are public GitHub issues. No email address needed.</p>
   </div>
