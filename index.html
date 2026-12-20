@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ears: give your music agent ears</title>
-<meta name="description" content="One download, no audio routing: Ears lets your AI agent hear your DAW. Any bars, any track, before and after every change. No virtual cables or loopback drivers, no feedback, your mic untouched. Ableton Live, FL Studio, Pro Tools, Logic Pro.">
-<meta property="og:title" content="Ears: give your music agent ears">
-<meta property="og:description" content="One download. No audio routing. Your agent hears your DAW.">
+<title>Ears: let Skydive hear your DAW</title>
+<meta name="description" content="One download, no audio routing: Ears lets Skydive hear your DAW. Any bars, any track, before and after every change. No virtual cables or loopback drivers, no feedback, your mic untouched. Ableton Live, FL Studio, Pro Tools, Logic Pro.">
+<meta property="og:title" content="Ears: let Skydive hear your DAW">
+<meta property="og:description" content="One download. No audio routing. Skydive hears your DAW.">
 <meta property="og:image" content="https://zootzootzoot.github.io/ears/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,15 +40,15 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="tape">One download · no audio routing</p>
-        <h1>Give your agent <span>ears.</span></h1>
-        <p class="lede">No virtual cables, no loopback drivers, no routing matrix. Install one file, drop Ears Tap on your master, and your AI agent hears your DAW: any bars, any track, before and after every move. It judges the mix the way you do: <em>by listening.</em></p>
+        <p class="tape">For Skydive · one download · no audio routing</p>
+        <h1>Give Skydive <span>ears.</span></h1>
+        <p class="lede">Skydive can already run your DAW. Ears lets it hear the session while it works, without virtual cables, loopback drivers or any audio routing. Install one file, put Ears Tap on your master, and Skydive can listen to any bars of any track, before and after every change.</p>
         <div class="hero-actions">
           <a class="btn" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
           <a class="btn btn-ghost" href="#listen">Hear the demo</a>
         </div>
       </div>
-      <figure class="convo" aria-label="What a listen call looks like inside an agent conversation">
+      <figure class="convo" aria-label="What a listen call looks like in a Skydive conversation">
         <p class="msg msg-you"><span>You</span>Listen to bars 1 to 8 on the master. What's wrong with it?</p>
         <p class="msg-call"><span>tool</span>ears.listen(start_bar=1, end_bar=8)</p>
         <div class="msg-result">
@@ -56,8 +56,8 @@
           <img src="assets/demo/rough.webp" width="1200" height="554" alt="" loading="eager">
           <p>true peak <b>+4.2 dBTP</b> · <b>8718</b> clipped runs · below 150 Hz correlation <b>0.65</b>, loses <b>5.8 dB</b> in mono</p>
         </div>
-        <p class="msg msg-agent"><span>Agent</span>The groove sits, but the master is clipping hard and the bass is out of phase below 150 Hz, so it thins out on a phone. Monoing the low end and backing the limiter off 6 dB. I'll snapshot first so we can A/B.</p>
-        <figcaption>Tool result: real Ears output. Agent reply: an example.</figcaption>
+        <p class="msg msg-agent"><span>Skydive</span>The groove sits, but the master is clipping hard and the bass is out of phase below 150 Hz, so it thins out on a phone. Monoing the low end and backing the limiter off 6 dB. I'll snapshot first so we can A/B.</p>
+        <figcaption>Tool result: real Ears output. Skydive's reply: an example.</figcaption>
       </figure>
     </div>
     <ul class="strip" aria-label="Ears Tap roles you can put on tracks">
@@ -69,9 +69,8 @@
 <section class="sec" id="listen" aria-labelledby="listen-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="trk">TRK 01</p>
-      <h2 id="listen-h">Hear exactly what your agent hears.</h2>
-      <p class="sec-lede">One <code>listen</code> call returns three things: the audio itself, a spectrogram it can look at, and engineering measurements it can trust where model hearing falls short. Below is a real call, unedited, on a rough mix and on the same mix after fixes.</p>
+      <h2 id="listen-h">Skydive hears exactly what you hear.</h2>
+      <p class="sec-lede">When Skydive calls <code>listen</code>, it gets the actual audio of the bars it asked for, the same thing coming out of your monitors, and it listens to it the way you would. Hit play below to hear the real clip Ears handed over, on a rough mix and on the same mix after fixes.</p>
     </div>
 
     <div class="ab" data-ab>
@@ -97,6 +96,7 @@
 
       <div class="readout">
         <p class="call"><span>tool</span>listen(source="master", start_bar=1, end_bar=8)</p>
+        <p class="readout-note">Along with the audio, Skydive gets the spectrogram card and these measurements, which help with what's hard to judge by ear alone:</p>
 <div class="sheet" data-text="a">
 <p class="sheet-head">Listening: master | bars 1-8 | 16.0 s | 120 BPM | 4/4</p><dl>
 <div><dt>Loudness</dt><dd><span>-4.5 LUFS integrated</span> <span>short-term max -4.5</span> <span>LRA 0.2 LU</span> <span>true peak +4.2 dBTP</span> <span>PLR 8.8 dB</span> <span>crest 4.7 dB</span></dd></div>
@@ -113,7 +113,7 @@
 <div><dt>Music</dt><dd><span>120 BPM (host)</span> <span>key estimate C major (confident)</span></dd></div>
 <div class="sheet-notes"><dt>Notes</dt><dd><ul><li>Playback normalization would change level by: Spotify/YouTube/Tidal -3.5 dB, Apple Music -5.5 dB.</li></ul></dd></div>
 </dl></div>
-        <p class="fineprint">Plus the audio (mp3 or FLAC) and the card on the left, in the same reply. The demo groove is synthesized for testing; its rough mix is broken on purpose: clipped master, out-of-phase bass, harsh hats.</p>
+        <p class="fineprint">The demo groove is synthesized for testing. Its rough mix is broken on purpose: clipped master, out-of-phase bass, harsh hats.</p>
       </div>
     </div>
   </div>
@@ -122,9 +122,8 @@
 <section class="sec sec-ink" id="routing" aria-labelledby="routing-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="trk">TRK 02</p>
-      <h2 id="routing-h">The routing problem, solved by not routing.</h2>
-      <p class="sec-lede">Getting DAW audio to an agent usually means loopback drivers, virtual cables, and an agent that ends up hearing its own voice, your mic, or a browser tab. Ears never opens an audio device. A tiny pass-through plugin sits last on your master and streams a copy of the signal straight to Ears, over your own machine's loopback network.</p>
+      <h2 id="routing-h">No audio routing.</h2>
+      <p class="sec-lede">Getting DAW audio to an agent normally means a virtual cable or loopback driver, rerouting your outputs, and hoping it doesn't pick up your mic or a browser tab instead. Ears doesn't use your audio devices at all. Ears Tap sits last on your master and sends a copy of the signal straight to Ears, on your own machine.</p>
     </div>
 
     <figure class="flow" aria-label="Signal flow">
@@ -133,23 +132,23 @@
         <div class="wire" aria-hidden="true"></div>
         <div class="node node-hot"><small>Plugin, last in chain</small><b>Ears Tap</b><span>Zero latency. Audio passes through untouched.</span></div>
         <div class="wire wire-label" aria-hidden="true"><i>127.0.0.1</i></div>
-        <div class="node"><small>Runs beside your agent</small><b>ears-mcp</b></div>
+        <div class="node"><small>Runs beside Skydive</small><b>ears-mcp</b></div>
         <div class="wire" aria-hidden="true"></div>
-        <div class="node"><small>Any MCP client</small><b>Your agent</b></div>
+        <div class="node"><small>Over MCP</small><b>Skydive</b></div>
       </div>
       <div class="flow-row flow-row-quiet">
         <div class="node node-quiet"><small>Interface</small><b>Mic, monitors</b><span>Never touched by Ears.</span></div>
         <div class="wire wire-dash" aria-hidden="true"></div>
-        <div class="node node-quiet"><small>As before</small><b>Your agent's voice input</b></div>
+        <div class="node node-quiet"><small>As before</small><b>Skydive's voice input</b></div>
       </div>
-      <figcaption>Two paths that never cross. No feedback loop is possible, because Ears has no output and no input device.</figcaption>
+      <figcaption>The two paths never meet. Ears has no input or output device, so there's nothing to feed back.</figcaption>
     </figure>
 
     <ul class="facts">
       <li><b>Bit-exact pass-through.</b> Verified in a plugin host: what comes out of the tap is sample-for-sample what went in.</li>
-      <li><b>Bars, not seconds.</b> The tap carries the DAW's transport, so your agent asks for bars 17-24 and gets bars 17-24, from the most recent time they played.</li>
-      <li><b>Stems, too.</b> Put a tap on the kick, the bass, the vocal. 22 roles. Ask what's masking what.</li>
-      <li><b>Stays on your machine.</b> Ears sends nothing to the internet. Your agent gets the clips you ask it to hear, nothing else.</li>
+      <li><b>Bars, not seconds.</b> The tap carries the DAW's transport, so Skydive asks for bars 17-24 and gets bars 17-24, from the most recent time they played.</li>
+      <li><b>Stems too.</b> Put a tap on the kick, the bass or the vocal (22 roles to choose from) and ask what's masking what.</li>
+      <li><b>Stays on your machine.</b> Ears sends nothing to the internet. Skydive only gets the clips it asks for.</li>
     </ul>
   </div>
 </section>
@@ -157,9 +156,8 @@
 <section class="sec" id="lenses" aria-labelledby="lenses-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="trk">TRK 03</p>
-      <h2 id="lenses-h">Lenses for model ears.</h2>
-      <p class="sec-lede">Most audio models resample what they hear to 16-24 kHz mono. They can't hear width, phase or the top octave, and Ears doesn't pretend otherwise. It re-presents the audio so the model can: isolate the stereo difference, drop the air band into range, slow the groove down. Try them on the same rough and fixed mix.</p>
+      <h2 id="lenses-h">Listening modes for stereo, highs and timing.</h2>
+      <p class="sec-lede">AI models usually take audio in at a reduced sample rate and in mono, so stereo width, phase problems and the top octave can get lost. Ears can play the clip back in different ways so those problems become audible: just the stereo difference, the highs shifted down into range, or the groove at half speed. Try each one on the rough and fixed mix.</p>
     </div>
     <div class="lenses" data-lenses>
       <article class="lens">
@@ -169,46 +167,45 @@
       </article>
       <article class="lens">
         <h3>air</h3>
-        <p>Everything above 9 kHz, shifted down 7 kHz into the range models actually hear. Harsh hats stop being invisible.</p>
+        <p>Everything above 9 kHz, shifted down 7 kHz into the range models hear well, so harsh hats show up.</p>
         <div class="lens-btns"><button type="button" data-src="assets/demo/rough-air.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-air.mp3">Fixed</button></div>
       </article>
       <article class="lens">
         <h3>lows</h3>
-        <p>Kick and bass alone, loudness-matched, so the relationship is judged on its own and not buried under the hats.</p>
+        <p>Kick and bass alone, at a normal listening level, so you can judge how they sit together without the hats on top.</p>
         <div class="lens-btns"><button type="button" data-src="assets/demo/rough-lows.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-lows.mp3">Fixed</button></div>
       </article>
       <article class="lens">
         <h3>half-speed</h3>
-        <p>An octave down, twice as long. Flams, late notes and on-beat bass collisions become obvious.</p>
+        <p>An octave down and twice as long. Flams, late notes and kick and bass collisions are easy to hear.</p>
         <div class="lens-btns"><button type="button" data-src="assets/demo/rough-half-speed.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-half-speed.mp3">Fixed</button></div>
       </article>
     </div>
-    <p class="fineprint">Also: mono, left, right, low-mids, mids, high-mids, highs. Isolating lenses are raised to a common listening level, and Ears tells the agent by how much.</p>
+    <p class="fineprint">Also: mono, left, right, low-mids, mids, high-mids, highs. Quiet modes are turned up to a normal listening level, and Ears tells Skydive by how much.</p>
   </div>
 </section>
 
 <section class="sec" id="who" aria-labelledby="who-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="trk">TRK 04</p>
-      <h2 id="who-h">Built for the room you work in.</h2>
+      <h2 id="who-h">What you can ask it.</h2>
     </div>
     <div class="who">
       <article>
         <p class="who-k">Artists &amp; songwriters</p>
-        <h3>Ask if the chorus lifts. Get an answer from something that heard it.</h3>
-        <p>Snapshot every idea before you change it. A/B any two versions loudness-matched, so "louder" never wins by accident.</p>
+        <h3>Try an idea without losing the old version.</h3>
+        <p>Skydive saves a snapshot before it changes anything, then plays you the before and after at matched loudness, so the louder version doesn't win just for being louder.</p>
       </article>
       <article>
         <p class="who-k">Producers</p>
-        <h3>"Play bars 17 to 24." It plays them, hears them, puts the playhead back.</h3>
-        <p>In Ableton, Ears drives playback through ableton-mcp. Tap the kick and the bass and ask where they fight:</p>
+        <h3>"Play bars 17 to 24."</h3>
+        <p>In Ableton, Skydive plays the bars, listens, and puts the playhead back where it was (through ableton-mcp). With taps on the kick and the bass, it can tell you where they clash:</p>
 <pre class="mini">50 Hz (44-56 Hz): collide 38% of the time, bass louder by 9.6 dB
 -&gt; Onsets coincide 51% of the time in the low end: sidechain ducking or offsetting the patterns would separate them.</pre>
       </article>
       <article>
         <p class="who-k">Mix, mastering &amp; post engineers</p>
-        <h3>Measurements you'd sign off on, delivered with the audio itself.</h3>
+        <h3>Numbers you can check, next to the audio.</h3>
         <p>ITU BS.1770 loudness that matches pyloudnorm within 0.1 LU, 4x-oversampled true peak, LRA, PLR, mono fold-down, low-end phase, and what Spotify, YouTube and Apple Music will do to your level. Compare against a reference file, loudness-matched.</p>
       </article>
     </div>
@@ -218,18 +215,17 @@
 <section class="sec" id="daws" aria-labelledby="daws-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="trk">TRK 05</p>
-      <h2 id="daws-h">Your DAW, honestly.</h2>
-      <p class="sec-lede">Here's exactly where each one stands. Early access starts on Windows.</p>
+      <h2 id="daws-h">DAW support</h2>
+      <p class="sec-lede">Where each DAW stands today. Windows comes first.</p>
     </div>
     <div class="table-wrap">
       <table class="daws">
         <thead><tr><th scope="col">DAW</th><th scope="col">How Ears hears it</th><th scope="col">Playback control</th><th scope="col">Status</th></tr></thead>
         <tbody>
           <tr><th scope="row">Ableton Live</th><td data-label="How Ears hears it">Ears Tap plugin (VST3)</td><td data-label="Playback control">Plays bars by number, then restores the playhead (via ableton-mcp)</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play; your agent hears the last bars or seconds</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">You bounce; your agent hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
-          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">You play or bounce; your agent hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
+          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play; Skydive hears the last bars or seconds</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
+          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">You bounce; Skydive hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
+          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">You play or bounce; Skydive hears it</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
           <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">You press play</td><td data-label="Status"><span class="st">Should work, untested</span></td></tr>
         </tbody>
       </table>
@@ -241,13 +237,12 @@
 <section class="sec sec-ink" id="tools" aria-labelledby="tools-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="trk">TRK 06</p>
-      <h2 id="tools-h">Eight tools. One file. Any MCP client.</h2>
-      <p class="sec-lede">Claude Desktop, Claude Code, Cursor, or the agent you built yourself. Ears speaks MCP and returns audio and images as native content, so a multimodal model actually listens to the clip and looks at the card. Nobody pastes a file path.</p>
+      <h2 id="tools-h">Eight tools in one file.</h2>
+      <p class="sec-lede">Ears is an MCP server built for Skydive. Audio and images come back as native content, so Skydive listens to the clip and looks at the card directly instead of being handed a file path. It also works with other MCP clients, like Claude Desktop, Claude Code and Cursor.</p>
     </div>
     <dl class="tools">
       <div><dt>status</dt><dd>What Ears can hear right now: taps, tempo, which bars are buffered.</dd></div>
-      <div><dt>listen</dt><dd>Audio + spectrogram + measurements, by bars or seconds, through any lens.</dd></div>
+      <div><dt>listen</dt><dd>The audio, plus a spectrogram and measurements, by bars or seconds, in any listening mode.</dd></div>
       <div><dt>play_and_listen</dt><dd>Ableton: play bars, capture, stop, restore the playhead.</dd></div>
       <div><dt>snapshot</dt><dd>Save a passage under a name before changing anything.</dd></div>
       <div><dt>compare</dt><dd>A then B, loudness-matched, with every measured difference.</dd></div>
@@ -261,13 +256,12 @@
 <section class="sec" id="install" aria-labelledby="install-h">
   <div class="wrap">
     <div class="sec-head">
-      <p class="trk">TRK 07</p>
-      <h2 id="install-h">No Python. No drivers.<br>Double-click.</h2>
+      <h2 id="install-h">Install in a minute.</h2>
     </div>
     <ol class="steps">
-      <li><b>Run <code>ears-mcp.exe</code>.</b> One 10 MB file, written in Rust. It installs the server and the Ears Tap plugin, and adds itself to Claude Desktop. For other clients it prints the config to paste.</li>
+      <li><b>Run <code>ears-mcp.exe</code>.</b> One 10 MB file, written in Rust. No Python and no drivers. It installs the server and the Ears Tap plugin and adds itself to Claude Desktop. For Skydive and other clients, it prints the config to paste.</li>
       <li><b>Put Ears Tap last on your master.</b> Rescan plug-ins, drop it in, leave Role on Master. Add more taps on stems whenever you like.</li>
-      <li><b>Ask your agent to listen.</b> "Listen to bars 9-16 and tell me if the drop hits." It hears the drop and tells you.</li>
+      <li><b>Ask Skydive to listen.</b> "Listen to bars 9 to 16. Is the drop as loud as the intro?"</li>
     </ol>
   </div>
 </section>
@@ -275,8 +269,7 @@
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq-wrap">
     <div class="sec-head">
-      <p class="trk">TRK 08</p>
-      <h2 id="faq-h">Straight answers.</h2>
+      <h2 id="faq-h">FAQ</h2>
     </div>
     <div class="faq">
       <details>
@@ -285,19 +278,19 @@
       </details>
       <details>
         <summary>Does my music go to the cloud?</summary>
-        <p>Ears itself sends nothing to the internet. When your agent calls <code>listen</code>, that clip goes to your agent. If your agent runs on a cloud model, the model receives that clip, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
+        <p>Ears itself sends nothing to the internet. When Skydive calls <code>listen</code>, that clip goes to Skydive, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
       </details>
       <details>
-        <summary>Can a model really hear a mix?</summary>
-        <p>It hears groove, energy, arrangement, sound choice and performance surprisingly well. It does not hear stereo, phase, the top octave or absolute loudness, because most models downsample to mono at 16-24 kHz. That's why every clip comes with measurements, a spectrogram, and lenses that move what the model can't hear into a range it can.</p>
+        <summary>Can Skydive really hear a mix?</summary>
+        <p>Yes. It hears groove, energy, arrangement, sound choice and performance well. Stereo, phase, the top octave and exact loudness are harder for any AI model to judge, which is why every clip also comes with measurements and a spectrogram, and why Ears has listening modes that make those problems audible.</p>
       </details>
       <details>
         <summary>Why not just use a virtual audio cable?</summary>
-        <p>You can, and that's the headache Ears removes. A cable means installing a driver, rerouting your DAW's output, keeping your monitors working, and hoping the agent doesn't pick up your mic, a browser tab or its own voice. It also hands over seconds, not bars, and only the whole mix. Ears Tap is one plugin on your master: no driver, no rerouting, bar-accurate, and you can tap individual stems.</p>
+        <p>You can, and that's the headache Ears removes. A cable means installing a driver, rerouting your DAW's output, keeping your monitors working, and hoping Skydive doesn't pick up your mic, a browser tab or its own voice. It also hands over seconds, not bars, and only the whole mix. Ears Tap is one plugin on your master: no driver, no rerouting, bar-accurate, and you can tap individual stems.</p>
       </details>
       <details>
         <summary>Will the plugin change my sound or add latency?</summary>
-        <p>No. Ears Tap is a pure pass-through with zero latency. Streaming happens on a background thread, never on the audio thread, so a slow agent can't cause a dropout in your session.</p>
+        <p>No. Ears Tap is a pure pass-through with zero latency. Streaming happens on a background thread, never on the audio thread, so nothing Skydive does can cause a dropout in your session.</p>
       </details>
       <details>
         <summary>Mac?</summary>
@@ -313,8 +306,8 @@
 
 <section class="closer" aria-labelledby="closer-h">
   <div class="wrap">
-    <h2 id="closer-h">Let it listen.</h2>
-    <p>Tell us your DAW, your agent and what you'd have it listen for.</p>
+    <h2 id="closer-h">Get Ears.</h2>
+    <p>Tell us which DAW you use and what you'd have Skydive listen for.</p>
     <a class="btn btn-big" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
     <p class="fineprint">Requests are public GitHub issues. No email address needed.</p>
   </div>

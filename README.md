@@ -1,8 +1,8 @@
 # Ears
 
-**One download. No audio routing. Your AI agent hears your DAW.**
+**One download. No audio routing. Skydive hears your DAW.**
 
-Ears is a small MCP server plus a pass-through plugin, Ears Tap. Put the plugin last on your master and your agent can
+Ears is a small MCP server plus a pass-through plugin, Ears Tap. Put the plugin last on your master and Skydive can
 listen to any bars of your session: the real audio, a spectrogram card it can look at, and engineering measurements
 (loudness, true peak, stereo and low-end phase, spectrum, masking) for the things models can't hear.
 
@@ -12,7 +12,7 @@ listen to any bars of your session: the real audio, a spectrogram card it can lo
 - **One 10 MB file.** Written in Rust. Double-click to install the server and plugin, and to add Ears to Claude Desktop.
 - **Stays on your machine.** Ears sends nothing to the internet.
 
-Works with any MCP client (Claude Desktop, Claude Code, Cursor, your own agent). Ableton Live and FL Studio via the plugin,
+Built for Skydive, and it works with any other MCP client too (Claude Desktop, Claude Code, Cursor). Ableton Live and FL Studio via the plugin,
 Pro Tools and Logic Pro via your latest bounce. Windows first, macOS in development.
 
 **Website and live demo:** https://zootzootzoot.github.io/ears/

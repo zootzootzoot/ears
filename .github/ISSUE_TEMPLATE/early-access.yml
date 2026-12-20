@@ -54,7 +54,7 @@ body:
     id: agent
     attributes:
       label: Which agent or MCP client would use Ears?
-      placeholder: e.g. Claude Desktop, Claude Code, Cursor, my own agent
+      placeholder: e.g. Skydive, Claude Desktop, Claude Code
   - type: textarea
     id: listen
     attributes:
