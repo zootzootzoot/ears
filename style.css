@@ -109,61 +109,18 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 }
 
 /* ---------- Hero ---------- */
-.hero { padding: clamp(36px, 4.6vw, 64px) 0 0; overflow: hidden; }
-.hero-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: end; }
+.hero { padding: clamp(48px, 6.5vw, 96px) 0 0; overflow: hidden; }
 .hero h1 {
-  margin: 26px 0 0;
+  margin: clamp(22px, 2.4vw, 34px) 0 0;
   font-weight: 900; font-variation-settings: "wdth" 125;
-  font-size: clamp(52px, 6vw, 80px); line-height: 0.92; letter-spacing: -0.035em;
+  font-size: clamp(50px, 10.6vw, 146px); line-height: 0.9; letter-spacing: -0.04em;
 }
 .hero h1 span { display: block; color: var(--rec); }
-.lede { margin: 0; font-size: clamp(18px, 1.45vw, 20px); line-height: 1.5; max-width: 42ch; }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 56ch) auto; justify-content: space-between; align-items: end; gap: 28px clamp(28px, 5vw, 72px); margin-top: clamp(32px, 4vw, 56px); }
+.lede { margin: 0; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; }
 .lede em { font-style: normal; font-weight: 700; box-shadow: inset 0 -0.38em 0 var(--tape); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-@media (max-width: 1000px) { .hero-top { grid-template-columns: minmax(0, 1fr); } .hero h1 { font-size: clamp(52px, 12vw, 104px); } }
-
-/* The song: one sentence at the top, the arrangement it became, and the passes that got it there. */
-.song {
-  margin: clamp(36px, 4.5vw, 60px) 0 0; background: var(--console); color: var(--console-ink);
-  border-radius: 6px; padding: clamp(18px, 2.2vw, 28px);
-  box-shadow: 0 40px 70px -45px rgba(23, 21, 15, 0.9);
-}
-.song-ask { margin: 0 0 clamp(18px, 2vw, 26px); font-size: clamp(20px, 2.1vw, 28px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: #fff; text-wrap: balance; }
-.song-ask span { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--console-mute); }
-.song-body { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 32px); align-items: stretch; }
-.song-main { background: var(--console-2); border-radius: 4px; padding: 14px; }
-.song-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.song-now { margin: 0; font-weight: 600; font-size: 16px; }
-.song-time { margin: 0 0 0 auto; font-family: var(--mono); font-size: 12px; color: var(--console-mute); font-variant-numeric: tabular-nums; }
-.arr { --label: 68px; position: relative; cursor: pointer; }
-.arr-ruler { display: flex; margin-left: var(--label); font-family: var(--mono); font-size: 11px; color: var(--console-mute); }
-.arr-ruler i { font-style: normal; padding: 0 0 6px 6px; border-left: 1px solid #353943; }
-.lane { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; border-top: 1px solid #262932; }
-.lane > span { font-family: var(--mono); font-size: 11px; color: var(--console-mute); }
-.lane svg { display: block; width: 100%; height: clamp(38px, 3.9vw, 50px); }
-.lane rect { fill: var(--c); fill-opacity: 0.13; }
-.lane path { fill: var(--c); }
-.l-drums { --c: #ef5a36; } .l-bass { --c: #f2a33a; } .l-chords { --c: #efe3b9; } .l-arp { --c: #86bfae; } .l-lead { --c: #9db4e8; }
-.f1, .f2, .f3 { clip-path: inset(0 0 0 0) view-box; transition: clip-path 900ms cubic-bezier(.3,.7,.2,1); }
-.song[data-v="0"] :is(.f1, .f2, .f3), .song[data-v="1"] :is(.f2, .f3), .song[data-v="2"] .f3 { clip-path: inset(0 100% 0 0) view-box; transition-duration: 200ms; }
-.arr-head { position: absolute; inset: 0 0 0 var(--label); pointer-events: none; overflow: hidden; }
-.arr-head b { position: absolute; top: 18px; bottom: 0; left: 0; width: 100%; border-left: 2px solid #fff; opacity: 0; }
-.song[data-started] .arr-head b { opacity: 1; }
-.passes { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 8px; }
-.passes button {
-  width: 100%; height: 100%; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 3px;
-  background: transparent; color: var(--console-ink); border: 1px solid #2c303a; border-radius: 4px;
-  font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease;
-}
-.passes button:hover { background: var(--console-2); }
-.passes button[aria-pressed="true"] { background: var(--console-2); border-color: var(--signal); }
-.passes i { font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--signal); }
-.passes b { font-size: 16.5px; line-height: 1.3; color: #fff; }
-.passes span { color: #aaa699; }
-.song figcaption { margin-top: 16px; font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--console-mute); }
-@media (max-width: 900px) { .song-body { grid-template-columns: minmax(0, 1fr); } .passes { grid-auto-rows: auto; } }
-@media (max-width: 560px) { .arr { --label: 52px; } .song-main { padding: 12px 10px; } .lane > span, .arr-ruler { font-size: 10px; } }
-@media (prefers-reduced-motion: reduce) { .f1, .f2, .f3 { transition: none; } }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 1000px) { .hero-copy { grid-template-columns: minmax(0, 1fr); } }
 
 /* Scribble strip: the channel labels across a console, one per tap role. */
 .strip {
