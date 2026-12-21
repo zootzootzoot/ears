@@ -17,40 +17,138 @@ if (CHECKOUT_URL) {
   });
 }
 
-// ---------- Hero clips: one at a time, with progress drawn over the waveform.
+// ---------- Hero song: three passes of one song, in sync. Picking a pass switches what you hear and see, mid-play.
 (() => {
-  const clips = document.querySelectorAll("[data-clip]");
-  if (!clips.length) return;
-  const audio = new Audio();
-  audio.preload = "none";
-  let current = null, raf = 0;
-  const wave = (b) => b.querySelector(".wave-on");
-  function stop() {
-    cancelAnimationFrame(raf);
-    audio.pause();
-    if (current) { current.setAttribute("aria-pressed", "false"); wave(current).style.removeProperty("--p"); }
-    current = null;
+  const root = document.querySelector("[data-song]");
+  if (!root) return;
+  const DUR = (16 * 4 * 60) / 104; // 16 bars at 104 BPM
+  const playBtn = root.querySelector("[data-play]");
+  const passes = [...root.querySelectorAll("[data-pass]")];
+  const head = root.querySelector("[data-head]");
+  const lanes = head.parentElement;
+  const timeEl = root.querySelector("[data-time]");
+  const nowEl = root.querySelector("[data-now]");
+  let ctx = null, pass = "3", playing = false, offset = 0, startedAt = 0, raf = 0, demo = [];
+  const tracks = {}; // pass -> { gain, ready, buffer, node }
+
+  const position = () => (playing ? offset + Math.max(0, ctx.currentTime - startedAt) : offset);
+
+  function track(k) {
+    if (tracks[k]) return tracks[k];
+    const t = (tracks[k] = { gain: ctx.createGain(), node: null, buffer: null });
+    t.gain.gain.value = k === pass ? 1 : 0;
+    t.gain.connect(ctx.destination);
+    t.ready = fetch(`assets/demo/song-${k}.mp3`)
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then((d) => new Promise((ok, err) => ctx.decodeAudioData(d, ok, err)))
+      .then((b) => { t.buffer = b; if (playing) attach(t); });
+    t.ready.catch(() => { delete tracks[k]; });
+    return t;
   }
+
+  function attach(t) {
+    if (t.node || !t.buffer) return;
+    const at = Math.max(startedAt, ctx.currentTime + 0.02);
+    t.node = ctx.createBufferSource();
+    t.node.buffer = t.buffer;
+    t.node.connect(t.gain);
+    t.node.start(at, Math.min(DUR, offset + at - startedAt));
+  }
+
+  function detach() {
+    for (const t of Object.values(tracks)) if (t.node) { try { t.node.stop(); } catch (_) {} t.node.disconnect(); t.node = null; }
+  }
+
+  function draw() {
+    const t = Math.min(DUR, position());
+    head.style.transform = `translateX(${(t / DUR) * lanes.clientWidth}px)`;
+    timeEl.textContent = `0:${String(Math.floor(t)).padStart(2, "0")}`;
+  }
+
   function tick() {
-    if (!current) return;
-    wave(current).style.setProperty("--p", `${(audio.currentTime / (audio.duration || 10)) * 100}%`);
+    if (!playing) return;
+    if (position() >= DUR) { pause(); offset = 0; draw(); return; }
+    draw();
     raf = requestAnimationFrame(tick);
   }
-  audio.addEventListener("ended", stop);
-  clips.forEach((b) => b.addEventListener("click", () => {
-    const again = current === b;
-    stop();
-    if (again) return;
+
+  function pause() {
+    if (!playing) return;
+    offset = position();
+    playing = false;
+    detach();
+    cancelAnimationFrame(raf);
+    playBtn.dataset.state = "";
+    playBtn.setAttribute("aria-label", "Play the song");
+  }
+
+  async function play(from) {
+    endDemo();
     document.querySelectorAll("[data-ab] [data-play][data-state='playing'], [data-lenses] [data-playing]").forEach((p) => p.click());
-    current = b;
-    b.setAttribute("aria-pressed", "true");
-    audio.src = b.dataset.clip;
-    audio.play().catch(() => { if (current === b) stop(); });
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+    if (playing) pause();
+    offset = from;
+    playBtn.dataset.state = "loading";
+    try { let k; do { k = pass; await track(k).ready; } while (k !== pass); } catch (_) { playBtn.dataset.state = ""; return; }
+    if (playing) return;
+    root.dataset.started = "";
+    playing = true;
+    startedAt = ctx.currentTime + 0.03;
+    ["1", "2", "3"].forEach((k) => attach(track(k)));
+    playBtn.dataset.state = "playing";
+    playBtn.setAttribute("aria-label", "Pause");
     tick();
-  }));
-  // Any other player on the page stops the hero clip.
-  document.querySelectorAll("[data-ab] [data-play], [data-ab] [data-seek], [data-lenses] [data-src]").forEach((p) =>
-    p.addEventListener("click", () => { if (current) stop(); }));
+  }
+
+  function show(k) {
+    root.dataset.v = k;
+    passes.forEach((b) => {
+      const on = b.dataset.pass === k;
+      b.setAttribute("aria-pressed", String(on));
+      if (on) nowEl.textContent = b.dataset.name;
+    });
+  }
+
+  function choose(k) {
+    pass = k;
+    show(k);
+    if (!ctx) return;
+    for (const [n, t] of Object.entries(tracks)) {
+      const g = t.gain.gain;
+      g.cancelScheduledValues(ctx.currentTime);
+      g.setValueAtTime(g.value, ctx.currentTime);
+      g.linearRampToValueAtTime(n === k ? 1 : 0, ctx.currentTime + 0.02);
+    }
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (playBtn.dataset.state === "loading") return;
+    if (playing) pause(); else play(offset);
+  });
+  passes.forEach((b) => b.addEventListener("click", () => { endDemo(); choose(b.dataset.pass); if (!playing && playBtn.dataset.state !== "loading") play(offset); }));
+  root.querySelector("[data-seek]").addEventListener("click", (e) => {
+    const r = lanes.getBoundingClientRect();
+    const f = (e.clientX - r.left) / r.width;
+    if (f >= 0 && f < 1 && playBtn.dataset.state !== "loading") play(f * DUR);
+  });
+  // Any other player on the page stops the song.
+  document.querySelectorAll("[data-ab] [data-play], [data-ab] [data-seek], [data-lenses] [data-src]").forEach((p) => p.addEventListener("click", pause));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+  window.addEventListener("resize", draw);
+
+  // First time it scrolls into view, the song fills in pass by pass (silent). Any interaction ends that early.
+  function endDemo() { if (demo.length) { demo.forEach(clearTimeout); demo = []; show(pass); } }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      if (playing || playBtn.dataset.state) return;
+      root.dataset.v = "0";
+      demo = [["1", 350], ["2", 2100], ["3", 3900]].map(([k, ms]) => setTimeout(() => { show(k); if (k === "3") demo = []; }, ms));
+    }, { threshold: 0.35 });
+    io.observe(root);
+  }
 })();
 
 // ---------- A/B player: both versions run in lockstep; switching flips a gain, like a monitor controller.

@@ -1,9 +1,9 @@
 # Ears
 
-**One download. No audio routing. Skydive hears your DAW.**
+**Vibe producing: describe a song, and Skydive makes it in your DAW.**
 
-Ears is an MCP server for Skydive, plus a pass-through DAW plugin, Ears Tap. Put the plugin last on your master and Skydive can
-listen to any bars of your session: the real audio, a spectrogram card it can look at, and engineering measurements
+Ears is the part that lets Skydive hear what it's making. It's an MCP server plus a pass-through DAW plugin, Ears Tap, in
+one download with no audio routing. With the plugin last on your master, Skydive can listen to any bars of your session: the real audio, a spectrogram card it can look at, and engineering measurements
 (loudness, true peak, stereo and low-end phase, spectrum, masking) for what's hard to judge by ear.
 
 - **No virtual cables or loopback drivers.** Ears never opens an audio device, so it can't feed back or pick up your mic.
@@ -20,6 +20,6 @@ Pro Tools and Logic Pro via your latest bounce. Windows first, macOS in developm
 **Guide for AI agents:** https://zootzootzoot.github.io/ears/agents.md
 
 **Want it now?** [Request early access](https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml).
-Ears is free; when the public download opens it's pay what you want.
+Ears is $19 once: a lifetime license for up to 3 computers.
 
 All demo audio, spectrogram cards and measurements on the site are unedited Ears output. The demo groove is synthesized for testing.
