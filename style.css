@@ -118,7 +118,7 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .hero h1 span { display: block; color: var(--rec); }
 .hero-copy { display: grid; grid-template-columns: minmax(0, 56ch) auto; justify-content: space-between; align-items: end; gap: 28px clamp(28px, 5vw, 72px); margin-top: clamp(32px, 4vw, 56px); }
 .lede { margin: 0; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; }
-.lede em { font-style: normal; font-weight: 700; box-shadow: inset 0 -0.38em 0 var(--tape); }
+.lede em { display: table; margin-bottom: 0.4em; font-style: normal; font-weight: 800; font-size: 1.65em; line-height: 1.15; letter-spacing: -0.02em; box-shadow: inset 0 -0.34em 0 var(--tape); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 1000px) { .hero-copy { grid-template-columns: minmax(0, 1fr); } }
 

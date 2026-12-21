@@ -1,8 +1,8 @@
 # Ears
 
-**Vibe producing: go back and forth with Skydive in your DAW until the track feels right.**
+**Start vibe producing. You bring the taste. Skydive runs the DAW.**
 
-Ears is the part that lets Skydive hear the track along with you. It's an MCP server plus a pass-through DAW plugin, Ears Tap, in
+Ears is the part that lets Skydive hear the music. It's an MCP server plus a pass-through DAW plugin, Ears Tap, in
 one download with no audio routing. With the plugin last on your master, Skydive can listen to any bars of your session: the real audio, a spectrogram card it can look at, and engineering measurements
 (loudness, true peak, stereo and low-end phase, spectrum, masking) for what's hard to judge by ear.
 
