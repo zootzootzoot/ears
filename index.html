@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ears: let Skydive hear your DAW</title>
-<meta name="description" content="Ears is an MCP server and DAW plugin that lets Skydive hear your DAW, with one download and no audio routing. Any bars, any track, before and after every change. No virtual cables or loopback drivers, no feedback, your mic untouched. Ableton Live, FL Studio, Pro Tools, Logic Pro.">
-<meta property="og:title" content="Ears: let Skydive hear your DAW">
-<meta property="og:description" content="One download. No audio routing. Skydive hears your DAW.">
+<title>Ears: vibe producing with Skydive</title>
+<meta name="description" content="Make music by saying what you want to hear. Ears is an MCP server and DAW plugin that lets Skydive hear your DAW while it records, writes, arranges and mixes with you. One download, no audio routing. Ableton Live, FL Studio, Pro Tools, Logic Pro.">
+<meta property="og:title" content="Ears: vibe producing with Skydive">
+<meta property="og:description" content="Say what you want to hear. Skydive makes it with you, in your own DAW. One download, no audio routing.">
 <meta property="og:image" content="https://zootzootzoot.github.io/ears/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,22 +43,30 @@
       <div class="hero-copy">
         <p class="tape">MCP server + DAW plugin</p>
         <h1>Give Skydive <span>ears.</span></h1>
-        <p class="lede">Skydive can already run your DAW. Ears is an MCP server that lets it hear the session while it works, without virtual cables, loopback drivers or any audio routing. Install one file, put the Ears Tap plugin on your master, and it can listen to any bars of any track, before and after every change.</p>
+        <p class="lede"><em>Start vibe producing.</em> Say what you want to hear, and Skydive records, writes, arranges and mixes it with you in your own DAW. Ears is the MCP server that lets it hear the music as it goes, with one download and no audio routing.</p>
         <div class="hero-actions">
           <a class="btn" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
           <a class="btn btn-ghost" href="#listen">Hear the demo</a>
         </div>
       </div>
-      <figure class="convo" aria-label="Example of Skydive using Ears on its own">
-        <p class="msg msg-you"><span>You</span>Make this hold up on a phone speaker.</p>
-        <p class="msg-call"><span>ears</span>listening to the master, bars 1-8</p>
-        <div class="msg-result">
-          <div class="clip"><span class="clip-play" aria-hidden="true"></span><span class="clip-wave" aria-hidden="true"></span><span class="clip-t">audio · 0:16</span></div>
-          <img src="assets/demo/rough.webp" width="1200" height="554" alt="" loading="eager">
-        </div>
-        <p class="msg-call"><span>ears</span>listening to the side channel, bars 1-8</p>
-        <p class="msg msg-agent"><span>Skydive</span>The bass is out of phase below 150 Hz, so it cancels on a phone, and the master is clipping. I'll mono the low end, back the limiter off, then play you the before and after.</p>
-        <figcaption>Example conversation. The audio and spectrogram are real Ears output.</figcaption>
+      <figure class="convo" aria-label="Example of making a song with Skydive and Ears">
+        <p class="msg msg-you"><span>You</span>I just recorded this riff. Build a track around it.</p>
+        <p class="msg-call"><span>ears</span>hearing your guitar</p>
+        <button class="clip" type="button" data-clip="assets/demo/song-riff.mp3" aria-pressed="false" aria-label="Play the guitar riff on its own">
+          <span class="clip-play" aria-hidden="true"></span><svg class="wave" viewBox="0 0 222 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 3.5V20.5M5 5.0V19.0M9 4.7V19.3M13 4.9V19.1M17 5.0V19.0M21 4.6V19.4M25 5.8V18.2M29 5.9V18.1M33 7.3V16.7M37 6.0V18.0M41 7.0V17.0M45 8.3V15.7M49 6.7V17.3M53 7.8V16.2M57 2.1V21.9M61 3.2V20.8M65 3.3V20.7M69 4.4V19.6M73 4.8V19.2M77 4.2V19.8M81 5.9V18.1M85 5.8V18.2M89 6.7V17.3M93 6.4V17.6M97 7.3V16.7M101 7.8V16.2M105 6.1V17.9M109 7.4V16.6M113 2.8V21.2M117 4.4V19.6M121 4.3V19.7M125 4.6V19.4M129 5.9V18.1M133 5.2V18.8M137 7.3V16.7M141 5.0V19.0M145 5.0V19.0M149 4.6V19.4M153 7.5V16.5M157 9.2V14.8M161 6.7V17.3M165 8.0V16.0M169 1.0V23.0M173 2.0V22.0M177 2.3V21.7M181 2.4V21.6M185 3.8V20.2M189 3.8V20.2M193 5.4V18.6M197 5.3V18.7M201 6.2V17.8M205 7.0V17.0M209 8.2V15.8M213 8.8V15.2M217 6.4V17.6M221 8.4V15.6"/><path class="wave-on" d="M1 3.5V20.5M5 5.0V19.0M9 4.7V19.3M13 4.9V19.1M17 5.0V19.0M21 4.6V19.4M25 5.8V18.2M29 5.9V18.1M33 7.3V16.7M37 6.0V18.0M41 7.0V17.0M45 8.3V15.7M49 6.7V17.3M53 7.8V16.2M57 2.1V21.9M61 3.2V20.8M65 3.3V20.7M69 4.4V19.6M73 4.8V19.2M77 4.2V19.8M81 5.9V18.1M85 5.8V18.2M89 6.7V17.3M93 6.4V17.6M97 7.3V16.7M101 7.8V16.2M105 6.1V17.9M109 7.4V16.6M113 2.8V21.2M117 4.4V19.6M121 4.3V19.7M125 4.6V19.4M129 5.9V18.1M133 5.2V18.8M137 7.3V16.7M141 5.0V19.0M145 5.0V19.0M149 4.6V19.4M153 7.5V16.5M157 9.2V14.8M161 6.7V17.3M165 8.0V16.0M169 1.0V23.0M173 2.0V22.0M177 2.3V21.7M181 2.4V21.6M185 3.8V20.2M189 3.8V20.2M193 5.4V18.6M197 5.3V18.7M201 6.2V17.8M205 7.0V17.0M209 8.2V15.8M213 8.8V15.2M217 6.4V17.6M221 8.4V15.6"/></svg><span class="clip-t">0:10</span>
+        </button>
+        <p class="msg msg-agent"><span>Skydive</span>It's sparse and a little loose, so I kept the drums laid-back and let the bass follow your chords.</p>
+        <p class="msg-call"><span>ears</span>hearing it with drums and bass</p>
+        <button class="clip" type="button" data-clip="assets/demo/song-groove.mp3" aria-pressed="false" aria-label="Play the riff with drums and bass">
+          <span class="clip-play" aria-hidden="true"></span><svg class="wave" viewBox="0 0 222 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.7V22.3M5 6.3V17.7M9 7.3V16.7M13 7.1V16.9M17 8.4V15.6M21 8.8V15.2M25 2.2V21.8M29 5.9V18.1M33 7.0V17.0M37 2.6V21.4M41 5.8V18.2M45 8.0V16.0M49 8.7V15.3M53 9.9V14.1M57 2.1V21.9M61 5.4V18.6M65 7.4V16.6M69 7.1V16.9M73 8.4V15.6M77 8.7V15.3M81 2.3V21.7M85 5.7V18.3M89 6.0V18.0M93 3.6V20.4M97 5.6V18.4M101 8.3V15.7M105 8.5V15.5M109 9.8V14.2M113 1.0V23.0M117 6.2V17.8M121 7.7V16.3M125 7.1V16.9M129 8.9V15.1M133 9.1V14.9M137 1.8V22.2M141 5.6V18.4M145 5.0V19.0M149 2.4V21.6M153 6.1V17.9M157 8.6V15.4M161 8.7V15.3M165 9.7V14.3M169 3.1V20.9M173 7.0V17.0M177 7.2V16.8M181 6.3V17.7M185 8.0V16.0M189 8.6V15.4M193 3.8V20.2M197 7.7V16.3M201 5.6V18.4M205 5.8V18.2M209 7.7V16.3M213 8.7V15.3M217 8.6V15.4M221 10.2V13.8"/><path class="wave-on" d="M1 1.7V22.3M5 6.3V17.7M9 7.3V16.7M13 7.1V16.9M17 8.4V15.6M21 8.8V15.2M25 2.2V21.8M29 5.9V18.1M33 7.0V17.0M37 2.6V21.4M41 5.8V18.2M45 8.0V16.0M49 8.7V15.3M53 9.9V14.1M57 2.1V21.9M61 5.4V18.6M65 7.4V16.6M69 7.1V16.9M73 8.4V15.6M77 8.7V15.3M81 2.3V21.7M85 5.7V18.3M89 6.0V18.0M93 3.6V20.4M97 5.6V18.4M101 8.3V15.7M105 8.5V15.5M109 9.8V14.2M113 1.0V23.0M117 6.2V17.8M121 7.7V16.3M125 7.1V16.9M129 8.9V15.1M133 9.1V14.9M137 1.8V22.2M141 5.6V18.4M145 5.0V19.0M149 2.4V21.6M153 6.1V17.9M157 8.6V15.4M161 8.7V15.3M165 9.7V14.3M169 3.1V20.9M173 7.0V17.0M177 7.2V16.8M181 6.3V17.7M185 8.0V16.0M189 8.6V15.4M193 3.8V20.2M197 7.7V16.3M201 5.6V18.4M205 5.8V18.2M209 7.7V16.3M213 8.7V15.3M217 8.6V15.4M221 10.2V13.8"/></svg><span class="clip-t">0:10</span>
+        </button>
+        <p class="msg msg-you"><span>You</span>Make it feel bigger, then set me up to sing.</p>
+        <p class="msg-call"><span>ears</span>hearing the whole track</p>
+        <button class="clip" type="button" data-clip="assets/demo/song-full.mp3" aria-pressed="false" aria-label="Play the full track">
+          <span class="clip-play" aria-hidden="true"></span><svg class="wave" viewBox="0 0 222 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.8V22.2M5 6.3V17.7M9 6.8V17.2M13 6.3V17.7M17 7.1V16.9M21 6.9V17.1M25 1.6V22.4M29 5.4V18.6M33 6.1V17.9M37 1.8V22.2M41 5.3V18.7M45 7.0V17.0M49 7.7V16.3M53 8.9V15.1M57 2.1V21.9M61 5.3V18.7M65 7.1V16.9M69 6.2V17.8M73 7.6V16.4M77 6.9V17.1M81 1.8V22.2M85 5.0V19.0M89 5.4V18.6M93 2.8V21.2M97 4.6V19.4M101 7.5V16.5M105 7.7V16.3M109 8.8V15.2M113 1.0V23.0M117 6.3V17.7M121 7.2V16.8M125 6.3V17.7M129 6.8V17.2M133 7.6V16.4M137 1.4V22.6M141 5.1V18.9M145 4.6V19.4M149 1.6V22.4M153 5.5V18.5M157 7.8V16.2M161 8.1V15.9M165 9.0V15.0M169 3.2V20.8M173 7.1V16.9M177 7.0V17.0M181 5.9V18.1M185 7.1V16.9M189 6.4V17.6M193 3.1V20.9M197 6.9V17.1M201 4.9V19.1M205 4.8V19.2M209 6.9V17.1M213 7.5V16.5M217 8.0V16.0M221 9.4V14.6"/><path class="wave-on" d="M1 1.8V22.2M5 6.3V17.7M9 6.8V17.2M13 6.3V17.7M17 7.1V16.9M21 6.9V17.1M25 1.6V22.4M29 5.4V18.6M33 6.1V17.9M37 1.8V22.2M41 5.3V18.7M45 7.0V17.0M49 7.7V16.3M53 8.9V15.1M57 2.1V21.9M61 5.3V18.7M65 7.1V16.9M69 6.2V17.8M73 7.6V16.4M77 6.9V17.1M81 1.8V22.2M85 5.0V19.0M89 5.4V18.6M93 2.8V21.2M97 4.6V19.4M101 7.5V16.5M105 7.7V16.3M109 8.8V15.2M113 1.0V23.0M117 6.3V17.7M121 7.2V16.8M125 6.3V17.7M129 6.8V17.2M133 7.6V16.4M137 1.4V22.6M141 5.1V18.9M145 4.6V19.4M149 1.6V22.4M153 5.5V18.5M157 7.8V16.2M161 8.1V15.9M165 9.0V15.0M169 3.2V20.8M173 7.1V16.9M177 7.0V17.0M181 5.9V18.1M185 7.1V16.9M189 6.4V17.6M193 3.1V20.9M197 6.9V17.1M201 4.9V19.1M205 4.8V19.2M209 6.9V17.1M213 7.5V16.5M217 8.0V16.0M221 9.4V14.6"/></svg><span class="clip-t">0:10</span>
+        </button>
+        <p class="msg msg-agent"><span>Skydive</span>I added a wide pad and a bell line, and tucked the guitar to leave room for your voice. Your vocal track is armed.</p>
+        <figcaption>Example session with a synthesized demo song. Press play: Ears captured each clip.</figcaption>
       </figure>
     </div>
     <ul class="strip" aria-label="Ears Tap roles you can put on tracks">
@@ -170,12 +178,12 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="who-h">Skydive decides what to listen to.</h2>
-      <p class="sec-lede">You give Skydive the goal. It works out what it needs to hear, sets up the taps, plays the passage and listens, then checks its own changes by ear.</p>
+      <p class="sec-lede">You give Skydive the goal: a beat under your riff, a bigger chorus, a cleaner vocal. It works out what it needs to hear, sets up the taps, plays the passage and listens, then checks its own changes by ear.</p>
     </div>
     <div class="who who-4">
       <article>
         <h3>It taps what it needs.</h3>
-        <p>To hear the kick and the hats on their own, Skydive drops Ears Tap on those tracks itself. No soloing, no rerouting, and your mix stays as it is.</p>
+        <p>To hear the vocal take you just recorded, or the kick and hats on their own, Skydive drops Ears Tap on those tracks itself. No soloing, no rerouting, and your session sounds the same.</p>
       </article>
       <article>
         <h3>It plays any passage and hears exactly that.</h3>
@@ -183,7 +191,7 @@
       </article>
       <article>
         <h3>It checks its own work.</h3>
-        <p>Before a change it saves a snapshot. After, it compares the two at matched loudness, so a move that's only louder doesn't fool it.</p>
+        <p>New part, new sound or new mix move: it saves a snapshot first, then compares before and after at matched loudness, so a change that's only louder doesn't fool it.</p>
       </article>
       <article>
         <h3>It finds what's clashing.</h3>
@@ -246,7 +254,7 @@
     <ol class="steps">
       <li><b>Skydive installs Ears.</b> It downloads and runs the one 10 MB installer (no Python, no drivers), activates it with your key, adds Ears to its MCP servers, and puts the Ears Tap plugin on your master. Windows asks once for permission to add the plugin.</li>
       <li><b>It taps whatever it needs.</b> Want to hear the kick and hats on their own? It drops a tap on those tracks itself.</li>
-      <li><b>Then just ask.</b> "Listen to bars 9 to 16. Is the drop as loud as the intro?"</li>
+      <li><b>Then start making something.</b> "Here's a riff I just recorded. Build a verse around it."</li>
     </ol>
     <p class="fineprint">You get the key, and that exact sentence to paste, on the page right after checkout. Prefer to do it yourself? Download from that page, double-click <code>ears-mcp.exe</code>, run <code>ears-mcp activate &lt;key&gt;</code>, add the config it prints to your agent, and put Ears Tap last on your master. The <a href="agents.md">guide for AI agents</a> covers setup, taps and roles, every tool and troubleshooting.</p>
   </div>
@@ -259,6 +267,10 @@
     </div>
     <div class="faq">
       <details>
+        <summary>What's vibe producing?</summary>
+        <p>Vibe coding, but for music. You describe what you want to hear, Skydive does the work in your DAW, and you react to what comes back until it's right. It covers the whole job: recording, writing parts, sound design, arranging and mixing. Everything stays an editable session on your computer, so you can take over any part of it yourself.</p>
+      </details>
+      <details>
         <summary>Does Ears record my microphone or my desktop audio?</summary>
         <p>No. Ears never opens an audio device of any kind. The only audio it hears is what the Ears Tap plugin hands it from inside your DAW, plus files you point it at.</p>
       </details>
@@ -267,7 +279,7 @@
         <p>Ears itself sends nothing to the internet. When <code>listen</code> is called, that clip goes to Skydive, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
       </details>
       <details>
-        <summary>Can Skydive really hear a mix?</summary>
+        <summary>Can Skydive really hear music?</summary>
         <p>Yes. It hears groove, energy, arrangement, sound choice and performance well. Stereo, phase, the top octave and exact loudness are harder for any AI model to judge, which is why every clip also comes with measurements and a spectrogram, and why Ears has listening modes that make those problems audible.</p>
       </details>
       <details>
@@ -308,6 +320,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>

@@ -17,6 +17,42 @@ if (CHECKOUT_URL) {
   });
 }
 
+// ---------- Hero clips: one at a time, with progress drawn over the waveform.
+(() => {
+  const clips = document.querySelectorAll("[data-clip]");
+  if (!clips.length) return;
+  const audio = new Audio();
+  audio.preload = "none";
+  let current = null, raf = 0;
+  const wave = (b) => b.querySelector(".wave-on");
+  function stop() {
+    cancelAnimationFrame(raf);
+    audio.pause();
+    if (current) { current.setAttribute("aria-pressed", "false"); wave(current).style.removeProperty("--p"); }
+    current = null;
+  }
+  function tick() {
+    if (!current) return;
+    wave(current).style.setProperty("--p", `${(audio.currentTime / (audio.duration || 10)) * 100}%`);
+    raf = requestAnimationFrame(tick);
+  }
+  audio.addEventListener("ended", stop);
+  clips.forEach((b) => b.addEventListener("click", () => {
+    const again = current === b;
+    stop();
+    if (again) return;
+    document.querySelectorAll("[data-ab] [data-play][data-state='playing'], [data-lenses] [data-playing]").forEach((p) => p.click());
+    current = b;
+    b.setAttribute("aria-pressed", "true");
+    audio.src = b.dataset.clip;
+    audio.play().catch(() => { if (current === b) stop(); });
+    tick();
+  }));
+  // Any other player on the page stops the hero clip.
+  document.querySelectorAll("[data-ab] [data-play], [data-ab] [data-seek], [data-lenses] [data-src]").forEach((p) =>
+    p.addEventListener("click", () => { if (current) stop(); }));
+})();
+
 // ---------- A/B player: both versions run in lockstep; switching flips a gain, like a monitor controller.
 (() => {
   const root = document.querySelector("[data-ab]");
