@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -190,21 +190,18 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="daws-h">DAW support</h2>
-      <p class="sec-lede">Where each DAW stands today. Windows comes first.</p>
     </div>
-    <div class="table-wrap">
-      <table class="daws">
-        <thead><tr><th scope="col">DAW</th><th scope="col">How Ears hears it</th><th scope="col">Playback control</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Ableton Live</th><td data-label="How Ears hears it">Ears Tap plugin (VST3)</td><td data-label="Playback control">Skydive plays any bars and Ears returns exactly those. With ableton-mcp, one call also stops and restores the playhead.</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">FL Studio</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">Skydive plays any bars with FL's own controls and Ears returns exactly those</td><td data-label="Status"><span class="st st-on">Early access</span></td></tr>
-          <tr><th scope="row">Pro Tools</th><td data-label="How Ears hears it">Your latest bounce, picked up from the bounce folder</td><td data-label="Playback control">Skydive bounces; Ears picks up the file</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AAX tap: planned</span></td></tr>
-          <tr><th scope="row">Logic Pro</th><td data-label="How Ears hears it">Your latest bounce today; Ears Tap as an Audio Unit next</td><td data-label="Playback control">Skydive bounces; Ears picks up the file. Live bars once the AU tap ships.</td><td data-label="Status"><span class="st st-on">Bounces: early access</span><span class="st">AU tap: in development</span></td></tr>
-          <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td data-label="How Ears hears it">Ears Tap plugin (VST3 or CLAP)</td><td data-label="Playback control">Skydive plays any bars and Ears returns exactly those</td><td data-label="Status"><span class="st">Should work, untested</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fineprint">Any audio file works too: <code>listen("file:C:/refs/reference.wav")</code>. Ears is not affiliated with Ableton, Image-Line, Avid or Apple.</p>
+    <table class="daws">
+      <thead><tr><td></td><th scope="col">Live audio</th><th scope="col">Exact bars</th><th scope="col">Single tracks</th><th scope="col">Bounced files</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Ableton Live</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">FL Studio</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td><span class="not-yet">Untested</span></td><td><span class="not-yet">Untested</span></td><td><span class="not-yet">Untested</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">Pro Tools</th><td><span class="not-yet">Planned</span></td><td><span class="not-yet">Planned</span></td><td><span class="not-yet">Planned</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">Logic Pro</th><td><span class="not-yet">Soon</span></td><td><span class="not-yet">Soon</span></td><td><span class="not-yet">Soon</span></td><td><span class="not-yet">Soon</span></td></tr>
+      </tbody>
+    </table>
+    <p class="fineprint">Windows today, Mac next. Not affiliated with any DAW maker.</p>
   </div>
 </section>
 
