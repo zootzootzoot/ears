@@ -11,10 +11,10 @@ and **measurements** (loudness, true peak, spectrum, stereo and low-end phase, t
 
 When the user asks you to install and use Ears, do the whole setup on your own:
 
-1. **Get `ears-mcp.exe`** (Windows, about 10 MB). The user's license key starts with `EARS-`; download with it from
-   `https://ears-license.zootzootzoot.workers.dev/download?key=<license key>`. If the user has no key, they need to
-   buy Ears first ($19, lifetime) at https://zootzootzoot.github.io/ears/#buy. It's a single file, and it embeds the
-   Ears Tap plugin.
+1. **Get the installer** (Windows, about 10 MB) and save it as `ears-mcp.exe`:
+   `https://github.com/zootzootzoot/ears/releases/latest/download/ears-mcp-windows-x64.exe`
+   It's a single file, and it embeds the Ears Tap plugin. Ears needs a license key, which starts with `EARS-`. If the
+   user has no key, they need to buy Ears first ($19, lifetime) at https://zootzootzoot.github.io/ears/#buy.
 2. **Install it** by running `ears-mcp.exe install` from a terminal. Double-clicking it does the same. This copies the
    server to `%LOCALAPPDATA%\Ears\ears-mcp.exe` and the plugin to the shared VST3 and CLAP folders. Windows shows one
    administrator prompt for the plugin folders. If you can't approve it, ask the user to click Yes. If your MCP client
@@ -159,5 +159,5 @@ Sources: a tap role (`master`, `kick`, `kick#2`), `snapshot:<name>`, `file:<path
 | `Tap 'kick' has been silent for N s` | Stream is off, the plugin is bypassed or removed, or the DAW isn't processing it. The audio is from earlier. |
 | `ableton-mcp not reachable` | Use the any-DAW flow above. `play_and_listen` is only a shortcut. |
 
-Ears sends nothing to the internet. It never opens an audio device, so it can't hear the microphone and can't cause
+Ears never uploads audio; it only goes online to check its license. It never opens an audio device, so it can't hear the microphone and can't cause
 feedback.

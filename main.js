@@ -1,8 +1,9 @@
 // Ears storefront behaviour: synced A/B player, lens players, CTA config.
 
-// Flip to true once the license server is deployed (see server/license-worker/SETUP.md in the core repo).
+// The checkout and license server; scripts/set-urls.ps1 in the core repo fills in the address.
+const LICENSE_SERVER = "";
 const SALES_OPEN = false;
-const CHECKOUT_URL = SALES_OPEN ? "/checkout" : null; // same server as the site
+const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout` : null;
 const CHECKOUT_LABEL = "Buy Ears · $19";
 
 if (CHECKOUT_URL) {
