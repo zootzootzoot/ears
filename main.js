@@ -2,7 +2,7 @@
 
 // The checkout and license server; scripts/set-urls.ps1 in the core repo fills in the address.
 const LICENSE_SERVER = "https://ears-mcp.pages.dev";
-const SALES_OPEN = false;
+const SALES_OPEN = true;
 const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout` : null;
 const CHECKOUT_LABEL = "Buy Ears · $19";
 
