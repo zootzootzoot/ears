@@ -13,7 +13,7 @@ listen to any bars of your session: the real audio, a spectrogram card it can lo
 - **Stays on your machine.** Ears sends nothing to the internet.
 
 Built for Skydive, and it works with any other MCP client too. Ableton Live and FL Studio via the plugin,
-Pro Tools and Logic Pro via your latest bounce. Windows first, macOS in development.
+Pro Tools via your latest bounce, Logic Pro via either (the Audio Unit is built but not yet tested in Logic). Windows and Mac.
 
 **Website and live demo:** https://zootzootzoot.github.io/ears/
 

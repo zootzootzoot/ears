@@ -11,20 +11,24 @@ and **measurements** (loudness, true peak, spectrum, stereo and low-end phase, t
 
 When the user asks you to install and use Ears, do the whole setup on your own:
 
-1. **Get `ears-mcp.exe`** (Windows, about 10 MB). The user's license key starts with `EARS-`; download with it from
-   `https://ears-license.zootzootzoot.workers.dev/download?key=<license key>`. If the user has no key, they need to
-   buy Ears first ($19, lifetime) at https://zootzootzoot.github.io/ears/#buy. It's a single file, and it embeds the
-   Ears Tap plugin.
-2. **Install it** by running `ears-mcp.exe install` from a terminal. Double-clicking it does the same. This copies the
-   server to `%LOCALAPPDATA%\Ears\ears-mcp.exe` and the plugin to the shared VST3 and CLAP folders. Windows shows one
-   administrator prompt for the plugin folders. If you can't approve it, ask the user to click Yes. If your MCP client
-   keeps its config in a JSON file with an `mcpServers` object, add `--add-to <path to that file>` and Ears registers
-   itself there.
+1. **Get Ears** (one file, about 10 MB, with the Ears Tap plugin inside). The user's license key starts with `EARS-`;
+   download with it. If the user has no key, they need to buy Ears first ($19, lifetime) at https://zootzootzoot.github.io/ears/#buy.
+   - Windows: `https://ears-license.zootzootzoot.workers.dev/download?key=<license key>` is `ears-mcp.exe`.
+   - Mac (Apple silicon or Intel): add `&os=mac` for a zip that holds `ears-mcp`. Download it with `curl`, not a
+     browser, so macOS doesn't block it:
+     `curl -fL -o ears.zip "https://ears-license.zootzootzoot.workers.dev/download?key=<license key>&os=mac" && unzip -o ears.zip`
+2. **Install it** by running `ears-mcp.exe install` (Mac: `./ears-mcp install`) from a terminal. Double-clicking it
+   does the same. If your MCP client keeps its config in a JSON file with an `mcpServers` object, add
+   `--add-to <path to that file>` and Ears registers itself there.
+   - Windows: the server goes to `%LOCALAPPDATA%\Ears\ears-mcp.exe` and the plugin to the shared VST3 and CLAP
+     folders. Windows shows one administrator prompt for those. If you can't approve it, ask the user to click Yes.
+   - Mac: the server goes to `~/.ears/bin/ears-mcp` and the plugin to `~/Library/Audio/Plug-Ins` as an Audio Unit,
+     VST3 and CLAP. No administrator prompt.
 3. **Register Ears in your own MCP client** as a local stdio server named `ears`, if `--add-to` didn't already. The
-   command is the installed `ears-mcp.exe`, with no arguments. The installer prints ready-to-paste JSON
+   command is the installed `ears-mcp`, with no arguments. The installer prints ready-to-paste JSON
    (`mcpServers`) and TOML (`mcp_servers`) snippets, and `ears-mcp config` prints the JSON again. Reload your MCP
    servers so the `ears` tools appear.
-4. **Activate it** with `ears-mcp activate <license key>` (the installed exe, from a terminal; needs internet once).
+4. **Activate it** with `ears-mcp activate <license key>` (the installed one, from a terminal; needs internet once).
    A license covers 3 computers; `ears-mcp deactivate` frees this one. Until it's activated, every tool except
    `status` returns an error that says so.
 5. **Set up the DAW.** Rescan plug-ins, then insert **Ears Tap** last on the master track with Role set to Master,
@@ -41,7 +45,7 @@ When the user asks you to install and use Ears, do the whole setup on your own:
 
 ## Taps
 
-A tap is one instance of the **Ears Tap** plugin (VST3 or CLAP, vendor "Ears") on a track. It streams a copy of that
+A tap is one instance of the **Ears Tap** plugin (VST3, CLAP or, on a Mac, Audio Unit; vendor "Ears") on a track. It streams a copy of that
 track's audio and the DAW transport to Ears on the same machine. It never changes the sound and adds no latency.
 
 **You set taps up yourself**, with the DAW's normal controls, the same way you'd add any plugin. Don't ask the user
@@ -107,9 +111,11 @@ Notes:
 - `listen(seconds=N)` returns the last N seconds without needing bars.
 - **Ableton with ableton-mcp:** `play_and_listen(start_bar, end_bar)` plays, captures, stops and restores the playhead
   in one call.
-- **No tap (Pro Tools, Logic for now):** bounce or export, then `listen(source="latest")`, which picks the newest file
-  in the bounce folder (`EARS_BOUNCE_DIR`), or use `latest:<folder>`.
-- **Any file:** `listen(source="file:C:/refs/reference.wav", start=30, end=45)`.
+- **Logic Pro:** insert the Audio Unit from Audio FX > Audio Units > Ears > Ears Tap, last on the Stereo Out (Role:
+  Master) or on any track. If it isn't listed, restart Logic, or rescan it in Settings > Plug-in Manager.
+- **No tap (Pro Tools):** bounce or export, then `listen(source="latest")`, which picks the newest file in the bounce
+  folder (`EARS_BOUNCE_DIR`), or use `latest:<folder>`. It works for any DAW.
+- **Any file:** `listen(source="file:C:/refs/reference.wav", start=30, end=45)`, or `file:~/Music/reference.wav`.
 
 ## Tools
 
