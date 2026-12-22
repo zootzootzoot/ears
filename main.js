@@ -5,6 +5,7 @@ const LICENSE_SERVER = "https://ears-mcp.pages.dev";
 const SALES_OPEN = true;
 const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout` : null;
 const CHECKOUT_LABEL = "Buy Ears · $19";
+const MAC_SOON = true; // the Mac download is not up yet
 
 if (CHECKOUT_URL) {
   const line = document.querySelector("[data-price-line]");
@@ -16,6 +17,17 @@ if (CHECKOUT_URL) {
     a.textContent = CHECKOUT_LABEL;
     a.removeAttribute("target");
   });
+  if (MAC_SOON) {
+    const note = "Windows is ready now. The Mac download is coming shortly.";
+    if (fine) fine.textContent = `${note} ${fine.textContent}`;
+    const hero = document.querySelector("main [data-cta], .hero [data-cta]");
+    if (hero && !hero.closest("#buy")) {
+      const p = document.createElement("p");
+      p.className = "fineprint";
+      p.textContent = note;
+      hero.parentElement.after(p);
+    }
+  }
 }
 
 // ---------- A/B player: both versions run in lockstep; switching flips a gain, like a monitor controller.
