@@ -198,10 +198,10 @@
           <tr><th scope="row">FL Studio</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
           <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td><span class="not-yet">Untested</span></td><td><span class="not-yet">Untested</span></td><td><span class="not-yet">Untested</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
           <tr><th scope="row">Pro Tools</th><td><span class="not-yet">Planned</span></td><td><span class="not-yet">Planned</span></td><td><span class="not-yet">Planned</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
-          <tr><th scope="row">Logic Pro</th><td><span class="not-yet">Soon</span></td><td><span class="not-yet">Soon</span></td><td><span class="not-yet">Soon</span></td><td><span class="not-yet">Soon</span></td></tr>
+          <tr><th scope="row">Logic Pro</th><td><span class="not-yet">Untested</span></td><td><span class="not-yet">Untested</span></td><td><span class="not-yet">Untested</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
       </tbody>
     </table>
-    <p class="fineprint">Windows today, Mac next. Not affiliated with any DAW maker.</p>
+    <p class="fineprint">Windows and Mac. Not affiliated with any DAW maker.</p>
   </div>
 </section>
 
@@ -229,14 +229,14 @@
     <div class="sec-head">
       <h2 id="install-h">Install in a minute.</h2>
     </div>
-    <p class="install-ask">Tell Skydive:</p>
-    <pre class="prompt">Install Ears from zootzootzoot.github.io/ears/agents.md and use it to listen to my session. My license key is EARS-…</pre>
+    <p class="install-ask">After checkout, turn on Skydive and say:</p>
+    <pre class="prompt">Set up Ears from this page.</pre>
     <ol class="steps">
-      <li><b>Skydive installs Ears.</b> It downloads and runs the one 10 MB installer (no Python, no drivers), activates it with your key, adds Ears to its MCP servers, and puts the Ears Tap plugin on your master. Windows asks once for permission to add the plugin.</li>
+      <li><b>Skydive installs Ears.</b> It downloads and runs the one 10 MB installer (no Python, no drivers), activates it with your key, adds Ears to its MCP servers, and puts the Ears Tap plugin on your master. Windows asks once for permission to add the plugin; a Mac doesn't.</li>
       <li><b>It taps whatever it needs.</b> Want to hear the kick and hats on their own? It drops a tap on those tracks itself.</li>
       <li><b>Then go back and forth.</b> "Darker." "Too busy, lose the hats." "Yes. Now make the second half bigger."</li>
     </ol>
-    <p class="fineprint">You get the key, and that exact sentence to paste, on the page right after checkout. Prefer to do it yourself? Download from that page, double-click it, run <code>ears-mcp activate &lt;key&gt;</code>, add the config it prints to your agent, and put Ears Tap last on your master. The <a href="agents.md">guide for AI agents</a> covers setup, taps and roles, every tool and troubleshooting.</p>
+    <p class="fineprint">The page you land on after checkout has your license key and everything Skydive needs. Prefer to do it yourself? It's one command to paste, on the same page. The <a href="agents.md">guide for AI agents</a> covers taps and roles, every tool and troubleshooting.</p>
   </div>
 </section>
 
@@ -276,7 +276,7 @@
       </details>
       <details>
         <summary>Mac?</summary>
-        <p>Logic Pro support (Ears Tap as an Audio Unit, native on Apple silicon) is in development. Windows comes first.</p>
+        <p>Yes, on Apple silicon and Intel, with Ears Tap as an Audio Unit, VST3 and CLAP. The Audio Unit passes Apple's validation and our tests in a test host; it hasn't been tested inside Logic Pro yet.</p>
       </details>
       <details>
         <summary>What does it cost?</summary>
@@ -304,6 +304,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=8" defer></script>
+<script src="main.js?v=9" defer></script>
 </body>
 </html>

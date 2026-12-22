@@ -1,6 +1,6 @@
 # Ears
 
-> Ears is an MCP server plus a DAW plugin (Ears Tap, VST3/CLAP) that lets an AI agent hear a DAW session: real audio by bar number, a spectrogram and measurements. One download, no audio routing. Built for Skydive; works with any MCP client.
+> Ears is an MCP server plus a DAW plugin (Ears Tap, VST3/CLAP, plus Audio Unit on Mac) that lets an AI agent hear a DAW session: real audio by bar number, a spectrogram and measurements. One download, no audio routing. Built for Skydive; works with any MCP client.
 
 ## Docs
 
