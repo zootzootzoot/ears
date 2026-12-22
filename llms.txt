@@ -4,5 +4,5 @@
 
 ## Docs
 
-- [Guide for AI agents](https://zootzootzoot.github.io/ears/agents.md): setting up taps and roles, hearing isolated parts, hearing bars in any DAW, every tool and argument, listening modes, troubleshooting.
+- [Guide for AI agents](https://zootzootzoot.github.io/ears/agents.md): setting up taps and roles, hearing isolated parts, hearing bars in any DAW, the song map, comparing parts, measuring groove, every tool and argument, listening modes, troubleshooting.
 - [Website](https://zootzootzoot.github.io/ears/): overview, live demo, DAW support, install.
