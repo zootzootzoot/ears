@@ -9,27 +9,14 @@
 <meta property="og:description" content="You bring the taste. Skydive runs the DAW. Ears lets it hear the music.">
 <meta property="og:image" content="https://zootzootzoot.github.io/ears/assets/og.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://zootzootzoot.github.io/ears/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebe7dc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/markdown" href="agents.md" title="Ears guide for AI agents">
-<link rel="canonical" href="https://zootzootzoot.github.io/ears/">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Ears",
-  "description": "An MCP server and DAW plugin that let Skydive hear the music in your DAW.",
-  "url": "https://zootzootzoot.github.io/ears/",
-  "image": "https://zootzootzoot.github.io/ears/assets/og.png",
-  "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Windows, macOS",
-  "offers": { "@type": "Offer", "price": "19.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" }
-}
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,12 +27,11 @@
     <nav aria-label="Sections">
       <a href="#routing">How it works</a>
       <a href="#listen">Listen</a>
-      <a href="#song">The whole song</a>
       <a href="#daws">DAWs</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-small" data-cta href="https://ears-mcp.pages.dev/checkout">Buy Ears · $19</a>
+    <a class="btn btn-small" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Get early access</a>
   </div>
 </header>
 
@@ -61,7 +47,7 @@
       <div class="hero-copy">
         <p class="lede"><em>Start vibe producing.</em> You bring the taste. Skydive runs the DAW. Ears is the MCP server that lets it hear the music. One download, no audio routing.</p>
         <div class="hero-actions">
-          <a class="btn" data-cta href="https://ears-mcp.pages.dev/checkout">Buy Ears · $19</a>
+          <a class="btn" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
           <a class="btn btn-ghost" href="#routing">How it works</a>
         </div>
       </div>
@@ -71,6 +57,7 @@
     </ul>
   </div>
 </section>
+
 
 <section class="sec sec-ink" id="routing" aria-labelledby="routing-h">
   <div class="wrap">
@@ -97,20 +84,11 @@
       <figcaption>The two paths never meet. Ears has no input or output device, so there's nothing to feed back.</figcaption>
     </figure>
 
-    <div class="window">
-      <img src="assets/demo/ears-tap.webp" width="380" height="184" alt="The Ears Tap plugin window: the role name Master on a strip of tape, a Stream switch, a line saying Ears hears this track, last listened to bars 9 to 16 just now, and a grid of 22 roles to click.">
-      <div>
-        <h3>That's the whole plugin.</h3>
-        <p>Click what the track is, and you're done. The light tells you Ears hears it, and next to it is what was listened to last. Close it and forget about it; Skydive can set all of this up without opening it.</p>
-        <p class="aside">On a Mac, the same two controls are in your DAW's own plugin view for now.</p>
-      </div>
-    </div>
-
     <ul class="facts">
       <li><b>Bit-exact pass-through.</b> Verified in a plugin host: what comes out of the tap is sample-for-sample what went in.</li>
       <li><b>Bars, not seconds.</b> The tap carries the DAW's transport, so asking for bars 17-24 gets you bars 17-24, from the most recent time they played.</li>
       <li><b>Stems too.</b> Put a tap on the kick, the bass or the vocal (22 roles to choose from) and ask what's masking what.</li>
-      <li><b>Stays on your machine.</b> Ears never uploads your music. Only the clips you ask for leave Ears.</li>
+      <li><b>Stays on your machine.</b> Ears sends nothing to the internet. Only the clips you ask for leave Ears.</li>
     </ul>
   </div>
 </section>
@@ -142,47 +120,8 @@
         </div>
         <p class="ab-hint">Both sides stay in sync, like flipping a monitor controller. Alongside the audio, Skydive also gets this spectrogram and a set of measurements for things that are hard to judge by ear, like true peak and phase.</p>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="sec" id="song" aria-labelledby="song-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="song-h">It remembers the whole song.</h2>
-      <p class="sec-lede">Play the song through once and Ears keeps track of every bar: where the sections are, how the energy moves, which part plays where. Say "the second half needs to be bigger" and Skydive can look at what the second half is doing before it touches anything.</p>
-    </div>
-
-    <figure class="print">
-      <div class="print-scroll" tabindex="0" role="group" aria-label="Song map, scrolls sideways on small screens">
-        <img src="assets/demo/song-map.webp" width="1200" height="505" loading="lazy" alt="A song map of 48 bars: seven sections in four colors, a loudness bar for every bar of the song, a heat strip for seven frequency bands, and a lane each for bass, hats, keys, kick, lead and snare showing the bars they play in.">
-      </div>
-      <figcaption>Real output for a 48-bar test song with taps on the master and six tracks. Sections that sound alike share a letter.</figcaption>
-    </figure>
-
-    <div class="duo">
-      <div>
-        <h3>It measures the feel.</h3>
-        <p>Ears knows where every beat in your DAW is, so it can tell how far each hit is off the grid, how much swing there is, and how even the hits are. "The bass feels late" becomes something Skydive can check, fix and check again.</p>
-      </div>
-<pre class="mini">Groove of 'bass' | bars 9-16 | 32 hits on 16th notes | 120 BPM
-Timing   12 ms late against the grid on average, single hits scatter by 0.2 ms
-Levels   0.9 dB between the soft and the loud hits
--&gt; Every hit has the same timing and nearly the same level. That's what people hear as stiff or programmed: vary the levels first, then timing or swing.
-Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.2 ms).</pre>
-    </div>
-
-    <div class="duo">
-      <div>
-        <h3>It hears every part at once.</h3>
-      </div>
-      <p>When a mix sounds crowded, Ears puts all the tapped tracks side by side: how loud each one is, who's strongest in which range, and which two keep getting in each other's way.</p>
-    </div>
-    <figure class="print print-parts">
-      <div class="print-scroll" tabindex="0" role="group" aria-label="Parts chart, scrolls sideways on small screens">
-        <img src="assets/demo/parts.webp" width="1200" height="242" loading="lazy" alt="Five parts as rows, from 25 Hz to 12.5 kHz: the kick glows from 40 to 160 Hz, the bass from 63 to 200 Hz, the keys from 125 Hz to 1 kHz, the snare around 200 Hz and above 2 kHz, the hats above 5 kHz.">
-      </div>
-    </figure>
+          </div>
   </div>
 </section>
 
@@ -269,7 +208,7 @@ Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.
 <section class="sec sec-ink" id="tools" aria-labelledby="tools-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="tools-h">Eleven tools in one file.</h2>
+      <h2 id="tools-h">Eight tools in one file.</h2>
       <p class="sec-lede">Ears is an MCP server built for Skydive. Audio and images come back as native content, so Skydive listens to the clip and looks at the card directly instead of being handed a file path. It also works with any other MCP client.</p>
     </div>
     <dl class="tools">
@@ -277,14 +216,10 @@ Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.
       <div><dt>listen</dt><dd>The audio, plus a spectrogram and measurements, by bars or seconds, in any listening mode. If the bars are still playing, it waits for them.</dd></div>
       <div><dt>play_and_listen</dt><dd>Ableton shortcut: play bars, capture, stop and restore the playhead in one call.</dd></div>
       <div><dt>snapshot</dt><dd>Save a passage under a name before changing anything.</dd></div>
-      <div><dt>compare</dt><dd>A then B, loudness-matched, with every measured difference and a picture of it.</dd></div>
-      <div><dt>song_map</dt><dd>The whole song at a glance: sections, energy, which part plays where.</dd></div>
-      <div><dt>groove</dt><dd>Timing, swing and dynamics of a part, against the grid or another part.</dd></div>
-      <div><dt>parts</dt><dd>Every tapped part side by side for the same bars.</dd></div>
+      <div><dt>compare</dt><dd>A then B, loudness-matched, with every measured difference.</dd></div>
       <div><dt>analyze</dt><dd>Measurements only. Cheap, for quick checks.</dd></div>
       <div><dt>masking</dt><dd>Where two parts fight for the same frequencies at the same moments.</dd></div>
       <div><dt>snapshots</dt><dd>List or delete saved snapshots.</dd></div>
-      <div class="tools-more"><dt><a href="agents.md">agents.md</a></dt><dd>The full reference: every tool, argument and listening mode.</dd></div>
     </dl>
   </div>
 </section>
@@ -297,7 +232,7 @@ Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.
     <p class="install-ask">After checkout, turn on Skydive and say:</p>
     <pre class="prompt">Set up Ears from this page.</pre>
     <ol class="steps">
-      <li><b>Skydive installs Ears.</b> It downloads and runs the one 15 MB installer (no Python, no drivers), activates it with your key, adds Ears to its MCP servers, and puts the Ears Tap plugin on your master. Windows asks once for permission to add the plugin; a Mac doesn't.</li>
+      <li><b>Skydive installs Ears.</b> It downloads and runs the one 10 MB installer (no Python, no drivers), activates it with your key, adds Ears to its MCP servers, and puts the Ears Tap plugin on your master. Windows asks once for permission to add the plugin; a Mac doesn't.</li>
       <li><b>It taps whatever it needs.</b> Want to hear the kick and hats on their own? It drops a tap on those tracks itself.</li>
       <li><b>Then go back and forth.</b> "Darker." "Too busy, lose the hats." "Yes. Now make the second half bigger."</li>
     </ol>
@@ -325,7 +260,7 @@ Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.
       </details>
       <details>
         <summary>Does my music go to the cloud?</summary>
-        <p>Ears never uploads your audio. It only goes online to check your license, and to get a new version when you ask for one. When <code>listen</code> is called, that clip goes to Skydive, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
+        <p>Ears never uploads your audio. It only goes online to check your license. When <code>listen</code> is called, that clip goes to Skydive, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
       </details>
       <details>
         <summary>Can Skydive really hear music?</summary>
@@ -344,10 +279,6 @@ Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.
         <p>Yes, on Apple silicon and Intel, with Ears Tap as an Audio Unit, VST3 and CLAP. The Audio Unit passes Apple's validation and our tests in a test host; it hasn't been tested inside Logic Pro yet.</p>
       </details>
       <details>
-        <summary>How do I update?</summary>
-        <p>Tell Skydive "update Ears", or run <code>ears-mcp update</code> yourself. You can leave ChatGPT and your DAW open while it runs; restart them when it's done. Updates are free.</p>
-      </details>
-      <details>
         <summary>What does it cost?</summary>
         <p>$19, once. That's a lifetime license with free updates, on up to 3 of your computers. Move it to a new computer any time with <code>ears-mcp deactivate</code>. Paid through Stripe, refunds within 14 days, no subscription and no account.</p>
       </details>
@@ -358,15 +289,9 @@ Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.
 <section class="closer" id="buy" aria-labelledby="closer-h">
   <div class="wrap">
     <h2 id="closer-h">Get Ears.</h2>
-    <p data-price-line>$19 once. No subscription, no account.</p>
-    <a class="btn btn-big" data-cta href="https://ears-mcp.pages.dev/checkout">Buy Ears · $19</a>
-    <ul class="gets">
-      <li>Windows and Mac</li>
-      <li>Up to 3 of your computers</li>
-      <li>Free updates for life</li>
-      <li>Refunds within 14 days</li>
-    </ul>
-    <p class="fineprint">Secure checkout by Stripe. Your key and download appear right after.</p>
+    <p data-price-line>Tell us which DAW you use and what you'd want it to listen for.</p>
+    <a class="btn btn-big" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
+    <p class="fineprint">Requests are public GitHub issues. No email address needed.</p>
   </div>
 </section>
 
@@ -379,6 +304,6 @@ Against 'kick': where both play (24 hits), 'bass' lands 12 ms late (varies by 0.
   </div>
 </footer>
 
-<script src="main.js?v=13" defer></script>
+<script src="main.js?v=12" defer></script>
 </body>
 </html>

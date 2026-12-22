@@ -13,7 +13,7 @@ When the user asks you to install and use Ears, do the whole setup on your own:
 
 1. **Find the license key.** It looks like `EARS-XXXX-XXXX-XXXX-XXXX` and is on the page shown after purchase. If the
    user has no key, they need to buy Ears first ($19, lifetime) at https://zootzootzoot.github.io/ears/#buy.
-2. **Run one command** with that key. It downloads Ears (one file, about 15 MB), installs the server and the Ears Tap
+2. **Run one command** with that key. It downloads Ears (one file, about 10 MB), installs the server and the Ears Tap
    plugin, and activates this computer. Use the command rather than a browser download, so the system doesn't block it.
    - Windows, in PowerShell:
      `curl.exe -fL -o "$env:TEMP\ears-mcp.exe" https://github.com/zootzootzoot/ears/releases/latest/download/ears-mcp-windows-x64.exe; & "$env:TEMP\ears-mcp.exe" install <license key>`
@@ -34,10 +34,6 @@ When the user asks you to install and use Ears, do the whole setup on your own:
 6. **Check it.** Run `ears-mcp doctor` from a terminal, or call `status()`. With the DAW's audio engine on, the
    master tap shows as LIVE.
 
-**Updating:** run `ears-mcp update` (the installed one). It installs the newest version over the old one, keeps the
-license, and works while ChatGPT and the DAW are open; restart both afterwards. `ears-mcp update --check` only looks.
-If `ears-mcp` has no `update` command (version 0.1), run the install command from step 2 again, without a key.
-
 ## Start of every session
 
 1. Call `status()`. It lists each tap: its role (which is also its source name), whether it's live or silent,
@@ -56,7 +52,7 @@ to do it: whenever you want to hear a part, add, re-role or pause taps on your o
 | Step | What to do |
 |---|---|
 | Insert | Add **Ears Tap** as the **last** effect on the track you want to hear. |
-| Name it | Set the plugin's **Role** parameter, or click the role in the plugin's window (Windows). The role is the `source` name you pass to Ears. |
+| Name it | Set the plugin's **Role** parameter. The role is the `source` name you pass to Ears. |
 | Pause | Turn the **Stream** parameter off, or bypass or remove the plugin. |
 | Check | Call `status()`. The tap appears within a second of the DAW processing audio. |
 
@@ -84,11 +80,10 @@ run out.
   **You don't need to solo anything to hear one part.**
 - Muting a track's output usually doesn't silence its tap, but muted clips or patterns produce no audio to hear.
 - A tap on the master hears the full mix after master effects.
-- Each tap keeps about the last 120 seconds of audio it heard, and a small summary of every bar for `song_map`.
+- Each tap keeps about the last 120 seconds it heard.
 - Some DAWs stop processing plugins while stopped or on silent tracks, so a tap can show as "silent" when nothing is
   playing. That's normal. After 10 minutes of silence a tap drops out of `status()`.
 - When you listen to a tap that has gone silent, Ears says so: the audio is from earlier.
-- Several agent sessions can use Ears at once. They all hear the same taps.
 
 ### Example: hear the kick and hats isolated
 
@@ -120,21 +115,6 @@ Notes:
   folder (`EARS_BOUNCE_DIR`), or use `latest:<folder>`. It works for any DAW.
 - **Any file:** `listen(source="file:C:/refs/reference.wav", start=30, end=45)`, or `file:~/Music/reference.wav`.
 
-## The whole song, all the parts, the groove
-
-- **`song_map()`** after the song has played through once: sections and which of them sound alike, loudness bar by bar,
-  which bands and which tapped parts play where, the biggest lift, and stretches where nothing changes. It comes with a
-  picture. Use it to judge arrangement and energy, and to pick the bars to `listen` to. Bars are remembered as they
-  sounded the last time they played, so replay a part after you edit it. The section letters are Ears' own, not the
-  project's markers.
-- **`parts(start_bar, end_bar)`** puts every tapped part side by side: loudness, peak, main bands, width, who is
-  strongest in each band, and which pairs share a band. Start here when a mix sounds crowded, then `listen` or `masking`.
-  Taps sit before the track fader, so its levels aren't the mix balance.
-- **`groove(source, against)`** measures timing against the DAW's grid: milliseconds early or late, how much the hits
-  scatter, swing in percent, and how much their levels vary. `groove("bass", against="kick")` tells how two parts land
-  together. Use it when something feels stiff, rushed or sloppy, and after you change MIDI timing or velocities. Your ears
-  decide whether it feels good; this tells you why.
-
 ## Tools
 
 | Tool | Use it for | Key arguments |
@@ -143,10 +123,7 @@ Notes:
 | `listen` | The audio, spectrogram and measurements. | `source`, `start_bar`/`end_bar` or `seconds` (taps), `start`/`end` (files, snapshots), `wait_seconds`, `lens`, `format`, `spectrogram`, `measurements` |
 | `play_and_listen` | Ableton with ableton-mcp: play, capture and restore in one call. | `start_bar`, `end_bar`, `source`, `preroll_bars`, `tail_beats`, `snapshot_as` |
 | `snapshot` | Save a passage before you change anything. | `name`, `source`, window, `note` |
-| `song_map` | The whole song at a glance: sections, energy, which part plays where. | `source`, `start_bar`/`end_bar`, `picture` |
-| `parts` | Every tapped part side by side for the same bars. | `start_bar`/`end_bar`, `sources`, `picture` |
-| `groove` | Timing, swing and dynamics of a part against the grid, or against another part. | `source`, `against`, window |
-| `compare` | Hear A, then B, at matched loudness, with every measured difference and a picture of it. | `a`, `b`, `match_loudness`, window, `lens`, `difference_chart` |
+| `compare` | Hear A, then B, at matched loudness, with every measured difference. | `a`, `b`, `match_loudness`, window, `lens` |
 | `analyze` | Measurements only, no audio. Cheap. | `source`, window |
 | `masking` | Where two parts compete for the same frequencies at the same moments. | `a`, `b`, `start_bar`/`end_bar`, `listen_too` |
 | `snapshots` | List saved snapshots, or delete one. | `action` (`list`/`delete`), `name` |
@@ -170,7 +147,7 @@ Sources: a tap role (`master`, `kick`, `kick#2`), `snapshot:<name>`, `file:<path
 
   Quiet modes are turned up to a normal listening level, and Ears reports by how much.
 - **Before changing anything, `snapshot()`. After the change, `compare(before, after)`.** It's loudness-matched, so
-  you judge the change and not the volume. Reusing a snapshot name keeps the earlier one as `<name>.prev`.
+  you judge the change and not the volume.
 - For `masking` between two taps, pass the same bars so they line up.
 
 ## Troubleshooting
@@ -186,5 +163,5 @@ Sources: a tap role (`master`, `kick`, `kick#2`), `snapshot:<name>`, `file:<path
 | `Tap 'kick' has been silent for N s` | Stream is off, the plugin is bypassed or removed, or the DAW isn't processing it. The audio is from earlier. |
 | `ableton-mcp not reachable` | Use the any-DAW flow above. `play_and_listen` is only a shortcut. |
 
-Ears never uploads audio. It only goes online to check its license, and when you run `ears-mcp update`. It never opens an
-audio device, so it can't hear the microphone and can't cause feedback.
+Ears never uploads audio; it only goes online to check its license. It never opens an audio device, so it can't hear the microphone and can't cause
+feedback.

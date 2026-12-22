@@ -1,16 +1,33 @@
 // Ears storefront behaviour: synced A/B player, lens players, CTA config.
 
-// The page is ready to sell as it stands. To pause sales, set this to false: every Buy button then asks for early access.
+// The checkout and license server; scripts/set-urls.ps1 in the core repo fills in the address.
+const LICENSE_SERVER = "https://ears-mcp.pages.dev";
 const SALES_OPEN = true;
+const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout` : null;
+const CHECKOUT_LABEL = "Buy Ears · $19";
+const MAC_SOON = false; // true adds a "Mac download is coming shortly" note
 
-if (!SALES_OPEN) {
+if (CHECKOUT_URL) {
+  const line = document.querySelector("[data-price-line]");
+  if (line) line.textContent = "$19 once. Lifetime license, free updates, up to 3 computers. Your key and download appear right after checkout.";
+  const fine = document.querySelector("#buy .fineprint");
+  if (fine) fine.textContent = "Secure checkout by Stripe. Refunds within 14 days.";
   document.querySelectorAll("[data-cta]").forEach((a) => {
-    a.href = "https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml";
-    a.textContent = "Request early access";
+    a.href = CHECKOUT_URL;
+    a.textContent = CHECKOUT_LABEL;
+    a.removeAttribute("target");
   });
-  document.querySelector("[data-price-line]").textContent = "Tell us which DAW you use and what you'd want it to listen for.";
-  document.querySelector("#buy .gets").hidden = true;
-  document.querySelector("#buy .fineprint").textContent = "Requests are public GitHub issues. No email address needed.";
+  if (MAC_SOON) {
+    const note = "Windows is ready now. The Mac download is coming shortly.";
+    if (fine) fine.textContent = `${note} ${fine.textContent}`;
+    const hero = document.querySelector("main [data-cta], .hero [data-cta]");
+    if (hero && !hero.closest("#buy")) {
+      const p = document.createElement("p");
+      p.className = "fineprint";
+      p.textContent = note;
+      hero.parentElement.after(p);
+    }
+  }
 }
 
 // ---------- A/B player: both versions run in lockstep; switching flips a gain, like a monitor controller.
@@ -24,6 +41,7 @@ if (!SALES_OPEN) {
   const playBtn = root.querySelector("[data-play]");
   const sideBtns = root.querySelectorAll("[data-side]");
   const imgs = { a: root.querySelector('[data-img="a"]'), b: root.querySelector('[data-img="b"]') };
+  const texts = { a: root.querySelector('[data-text="a"]'), b: root.querySelector('[data-text="b"]') };
   const head = root.querySelector("[data-head]");
   const card = root.querySelector("[data-seek]");
   const timeEl = root.querySelector("[data-time]");
@@ -120,7 +138,7 @@ if (!SALES_OPEN) {
   function choose(k) {
     side = k;
     sideBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === k)));
-    for (const s of ["a", "b"]) imgs[s].hidden = s !== k;
+    for (const s of ["a", "b"]) { imgs[s].hidden = s !== k; if (texts[s]) texts[s].hidden = s !== k; }
     if (gains) setGains(0.015);
   }
   sideBtns.forEach((b) => b.addEventListener("click", () => choose(b.dataset.side)));
@@ -153,7 +171,7 @@ if (!SALES_OPEN) {
   btns.forEach((b) => {
     b.setAttribute("aria-pressed", "false");
     const lens = b.closest(".lens").querySelector("h3").textContent;
-    b.setAttribute("aria-label", `Play ${b.textContent.trim().toLowerCase()} mix in ${lens} listening mode`);
+    b.setAttribute("aria-label", `Play ${b.textContent.trim().toLowerCase()} mix through the ${lens} lens`);
     b.addEventListener("click", () => {
       if (current === b) { audio.pause(); reset(); return; }
       reset();
