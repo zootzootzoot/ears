@@ -293,11 +293,7 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 @media (max-width: 520px) { .tools { grid-template-columns: 1fr; } .tools div:nth-child(even) { padding-left: 0; border-left: 0; } }
 
 /* ---------- Install ---------- */
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
-.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 18px; color: var(--ink-2); font-size: 16.5px; }
-.steps li::before { content: counter(s, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 13px; color: var(--rec-ink); font-weight: 600; margin-bottom: 14px; }
-.steps b { display: block; color: var(--ink); font-size: 22px; line-height: 1.2; font-variation-settings: "wdth" 108; margin-bottom: 10px; letter-spacing: -0.01em; }
-@media (max-width: 900px) { .steps { grid-template-columns: 1fr; } }
+.install-then { margin: 0; font-size: 20px; line-height: 1.45; max-width: 60ch; }
 
 /* ---------- FAQ ---------- */
 .faq-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
