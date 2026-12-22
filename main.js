@@ -5,7 +5,7 @@ const LICENSE_SERVER = "https://ears-mcp.pages.dev";
 const SALES_OPEN = true;
 const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout` : null;
 const CHECKOUT_LABEL = "Buy Ears · $19";
-const MAC_SOON = true; // the Mac download is not up yet
+const MAC_SOON = false; // true adds a "Mac download is coming shortly" note
 
 if (CHECKOUT_URL) {
   const line = document.querySelector("[data-price-line]");
