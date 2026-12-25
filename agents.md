@@ -150,7 +150,8 @@ Sources: a tap role (`master`, `kick`, `kick#2`), `snapshot:<name>`, `file:<path
 | `highs`, `high-mids`, `mids`, `low-mids`, `lows` | One band. `lows` is kick and bass. |
 | `half-speed` | An octave down and twice as long, for timing, flams and transients. |
 
-  Quiet modes are turned up to a normal listening level, and Ears reports by how much.
+  Quiet modes are turned up to a normal listening level, and Ears reports by how much. In `compare`, A and B are
+  turned up by the same amount, so a cut or boost in that range stays audible.
 - **Before changing anything, `snapshot()`. After the change, `compare(before, after)`.** It's loudness-matched, so
   you judge the change and not the volume. Reusing a snapshot name keeps the earlier one as `<name>.prev`.
 - For `masking` between two taps, pass the same bars so they line up.
