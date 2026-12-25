@@ -29,20 +29,21 @@ When the user asks you to install and use Ears, do the whole setup on your own:
    paste, or add `--add-to <config file>` for a JSON config with an `mcpServers` object.
 4. **Check the license** if something says it isn't activated: `ears-mcp activate <license key>` (the installed one;
    needs internet once). A license covers 3 computers; `ears-mcp deactivate` frees this one.
-5. **Set up the DAW.** Rescan plug-ins, then insert **Ears Tap** last on the master track with Role set to Master,
-   plus any other track you want to hear on its own (see Taps below).
+5. **Set up the DAW.** Rescan plug-ins, then insert **Ears Tap** last on the master track, plus any other track you
+   want to hear on its own (see Taps below).
 6. **Check it.** Run `ears-mcp doctor` from a terminal, or call `status()`. With the DAW's audio engine on, the
    master tap shows as LIVE.
 
 **Updating:** run `ears-mcp update` (the installed one). It installs the newest version over the old one, keeps the
 license, and works while ChatGPT and the DAW are open; restart both afterwards. `ears-mcp update --check` only looks.
+`status()` says when a newer version is out: tell the user, and offer to install it.
 If `ears-mcp` has no `update` command (version 0.1), run the install command from step 2 again, without a key.
 
 ## Start of every session
 
-1. Call `status()`. It lists each tap: its role (which is also its source name), whether it's live or silent,
-   whether the DAW is playing or stopped, the current bar, the tempo and time signature, and which bars are buffered.
-   It also says whether ableton-mcp is reachable and lists saved snapshots.
+1. Call `status()`. It lists each tap: its name (which you pass as `source`), whether it's live or silent, whether the
+   DAW is playing or stopped, the current bar, the tempo and time signature, and which bars are buffered and how old
+   they are. It also says whether ableton-mcp is reachable and lists saved snapshots.
 2. If it says `Taps: none`, insert Ears Tap on the master (see below) and make sure the DAW's audio engine is running.
 
 ## Taps
@@ -51,16 +52,24 @@ A tap is one instance of the **Ears Tap** plugin (VST3, CLAP or, on a Mac, Audio
 track's audio and the DAW transport to Ears on the same machine. It never changes the sound and adds no latency.
 
 **You set taps up yourself**, with the DAW's normal controls, the same way you'd add any plugin. Don't ask the user
-to do it: whenever you want to hear a part, add, re-role or pause taps on your own.
+to do it: whenever you want to hear a part, add, rename or pause taps on your own.
 
 | Step | What to do |
 |---|---|
 | Insert | Add **Ears Tap** as the **last** effect on the track you want to hear. |
-| Name it | Set the plugin's **Role** parameter, or click the role in the plugin's window (Windows). The role is the `source` name you pass to Ears. |
+| Name | Nothing to do: a tap goes by the name of its track. `status()` shows the names. |
 | Pause | Turn the **Stream** parameter off, or bypass or remove the plugin. |
 | Check | Call `status()`. The tap appears within a second of the DAW processing audio. |
 
-### Roles
+### Names and roles
+
+A tap on the track "Lead Vocal" is `listen(source="Lead Vocal")`. Case doesn't matter, and part of the name will do if
+only one tap has it. Renaming the track renames the tap. `master`, the default source, is the tap on the master track,
+whatever that is called.
+
+Some DAWs don't tell plugins the track's name. Every new tap then shows as `master`, so set its **Role** parameter, or
+click the role in its window (Windows). You can also do that to choose a name yourself. The role is then the source
+name, and `Auto` goes back to the track's name:
 
 | Role in the plugin | `source` name |
 |---|---|
@@ -73,9 +82,8 @@ to do it: whenever you want to hear a part, add, re-role or pause taps on your o
 | FX, Reference | `fx`, `reference` |
 | Bus A, Bus B, Bus C, Bus D | `bus-a`, `bus-b`, `bus-c`, `bus-d` (for anything else) |
 
-Changing a tap's role takes effect immediately and relabels that tap's buffer. If two taps share a role, `kick` picks
-the live one and `kick#2` the second one created. It's better to give each tap its own role, using Bus A to D if you
-run out.
+A change of name or role takes effect immediately. If two taps share a name, `kick` picks the live one and `kick#2` the
+second one created. The short id in `status()` always means that one tap.
 
 ### What a tap hears
 
@@ -84,7 +92,7 @@ run out.
   **You don't need to solo anything to hear one part.**
 - Muting a track's output usually doesn't silence its tap, but muted clips or patterns produce no audio to hear.
 - A tap on the master hears the full mix after master effects.
-- Each tap keeps about the last 120 seconds of audio it heard.
+- Each tap keeps about the last 120 seconds the DAW played. Silence and talking while it's stopped don't push that out.
 - Some DAWs stop processing plugins while stopped or on silent tracks, so a tap can show as "silent" when nothing is
   playing. That's normal. After 10 minutes of silence a tap drops out of `status()`.
 - When you listen to a tap that has gone silent, Ears says so: the audio is from earlier.
@@ -92,9 +100,8 @@ run out.
 
 ### Example: hear the kick and hats isolated
 
-1. Insert Ears Tap last on the kick track yourself and set Role to Kick. Do the same on the hats track with Role set to Hats.
-   Optionally turn the master tap's Stream off.
-2. `status()` should list `kick` and `hats`.
+1. Insert Ears Tap last on the kick track and on the hats track yourself.
+2. `status()` should list both under their tracks' names, here `Kick` and `Hats`.
 3. Put the playhead at bar 9 and start playback with the DAW's own controls.
 4. `listen(source="kick", start_bar=9, end_bar=16)`, then `listen(source="hats", start_bar=9, end_bar=16)`.
    All taps record the same pass, so you only need to play once.
@@ -109,13 +116,18 @@ run out.
 
 Notes:
 - If you call `listen` **before** starting playback, pass `wait_seconds` (for example 30).
-- Bars come from the most recent time they played. Playback that started after `start_bar` can't cover it, so start
-  earlier. Ears tells you if this happened.
-- `listen(seconds=N)` returns the last N seconds without needing bars.
+- While the DAW plays or loops those bars, you get the pass that is playing when you ask. When it's stopped, you get the
+  last one. Every result says when it played.
+- **Just changed something**, or the user did? Pass `after_change=true`. Only audio from after the change counts then,
+  and Ears waits for the next pass if the DAW is looping. If it's stopped, start playback first.
+- Playback that started after `start_bar` can't cover it, so start earlier. Ears tells you if this happened.
+- `listen(seconds=N)` returns the last N seconds it played, without needing bars.
+- **Ableton's Session View:** clips loop while the bar numbers run on, so the same bars don't come back. Use
+  `listen(seconds=N, after_change=true)`, with N the length of the loop.
 - **Ableton with ableton-mcp:** `play_and_listen(start_bar, end_bar)` plays, captures, stops and restores the playhead
   in one call.
-- **Logic Pro:** insert the Audio Unit from Audio FX > Audio Units > Ears > Ears Tap, last on the Stereo Out (Role:
-  Master) or on any track. If it isn't listed, restart Logic, or rescan it in Settings > Plug-in Manager.
+- **Logic Pro:** insert the Audio Unit from Audio FX > Audio Units > Ears > Ears Tap, last on the Stereo Out
+  or on any track. If it isn't listed, restart Logic, or rescan it in Settings > Plug-in Manager.
 - **No tap (Pro Tools):** bounce or export, then `listen(source="latest")`, which picks the newest file in the bounce
   folder (`EARS_BOUNCE_DIR`), or use `latest:<folder>`. It works for any DAW.
 - **Any file:** `listen(source="file:C:/refs/reference.wav", start=30, end=45)`, or `file:~/Music/reference.wav`.
@@ -125,15 +137,16 @@ Notes:
 | Tool | Use it for | Key arguments |
 |---|---|---|
 | `status` | What Ears can hear right now. Call it first, and again after changing taps. | none |
-| `listen` | The audio, spectrogram and measurements. | `source`, `start_bar`/`end_bar` or `seconds` (taps), `start`/`end` (files, snapshots), `wait_seconds`, `lens`, `format`, `spectrogram`, `measurements` |
+| `listen` | The audio, spectrogram and measurements. | `source`, `start_bar`/`end_bar` or `seconds` (taps), `start`/`end` (files, snapshots), `after_change`, `wait_seconds`, `lens`, `format`, `spectrogram`, `measurements` |
 | `play_and_listen` | Ableton with ableton-mcp: play, capture and restore in one call. | `start_bar`, `end_bar`, `source`, `preroll_bars`, `tail_beats`, `snapshot_as` |
-| `snapshot` | Save a passage before you change anything. | `name`, `source`, window, `note` |
-| `compare` | Hear A, then B, at matched loudness, with every measured difference and a picture of it. | `a`, `b`, `match_loudness`, window, `lens`, `difference_chart` |
+| `snapshot` | Save a passage under a name, to come back to later. | `name`, `source`, window, `note` |
+| `compare` | Hear A, then B, at matched loudness, with every measured difference and a picture of it. | `a`, `b`, `match_loudness`, window, `after_change`, `lens`, `difference_chart` |
 | `analyze` | Measurements only, no audio. Cheap. | `source`, window |
 | `masking` | Where two parts compete for the same frequencies at the same moments. | `a`, `b`, `start_bar`/`end_bar`, `listen_too` |
 | `snapshots` | List saved snapshots, or delete one. | `action` (`list`/`delete`), `name` |
 
-Sources: a tap role (`master`, `kick`, `kick#2`), `snapshot:<name>`, `file:<path>`, `latest`, or `latest:<folder>`.
+Sources: a tap (`master`, `Lead Vocal`, `kick#2`), `previous` or `previous:<tap>` (with bars), `snapshot:<name>`,
+`file:<path>`, `latest`, or `latest:<folder>`.
 
 ## Listening well
 
@@ -152,8 +165,12 @@ Sources: a tap role (`master`, `kick`, `kick#2`), `snapshot:<name>`, `file:<path
 
   Quiet modes are turned up to a normal listening level, and Ears reports by how much. In `compare`, A and B are
   turned up by the same amount, so a cut or boost in that range stays audible.
-- **Before changing anything, `snapshot()`. After the change, `compare(before, after)`.** It's loudness-matched, so
-  you judge the change and not the volume. Reusing a snapshot name keeps the earlier one as `<name>.prev`.
+- **Is it better?** After a change, play the bars again and call
+  `compare("previous", "master", start_bar=9, end_bar=16, after_change=true)`. `previous` is the last take of those bars
+  that sounds different, so nothing had to be saved first. It's loudness-matched, so you judge the change and not the
+  volume.
+- `previous` reaches back about 120 seconds of playback. `snapshot()` what you want to keep longer, like the version
+  before a round of changes. Reusing a snapshot name keeps the earlier one as `<name>.prev`.
 - For `masking` between two taps, pass the same bars so they line up.
 
 ## Troubleshooting
@@ -163,11 +180,13 @@ Sources: a tap role (`master`, `kick`, `kick#2`), `snapshot:<name>`, `file:<path
 | `License: NOT ACTIVATED` | Run `ears-mcp activate <license key>`. If the user has no key, point them to https://zootzootzoot.github.io/ears/#buy. |
 | `already active on 3 computers` | Run `ears-mcp deactivate` on a computer they no longer use, or ask the user which one to free. |
 | `Taps: none` | Insert Ears Tap on the master and check the DAW's audio engine is on. |
-| `No tap with role 'snare'` | Insert Ears Tap last on that track, set Role to Snare, play the passage, and listen again. |
+| `No tap called 'snare'` | The message lists the names there are. Or insert Ears Tap last on that track, play the passage, and listen again. |
 | `Bars 9-16 ... are not in the buffer` | Start playback at or before bar 9 and call `listen` again (it waits). |
+| `no take with your change yet` | Play the bars again, then ask again. |
 | `Playback started at bar 11, after bar 9` | Move the playhead earlier and play again. |
 | `Tap 'kick' has been silent for N s` | Stream is off, the plugin is bypassed or removed, or the DAW isn't processing it. The audio is from earlier. |
 | `ableton-mcp not reachable` | Use the any-DAW flow above. `play_and_listen` is only a shortcut. |
 
-Ears never uploads audio. It only goes online to check its license, and when you run `ears-mcp update`. It never opens an
-audio device, so it can't hear the microphone and can't cause feedback.
+Ears never uploads audio. It only goes online to check its license and to look for a newer version, once a day
+(`EARS_UPDATE_CHECK=0` turns that off). It never opens an audio device, so it can't hear the microphone and can't cause
+feedback.
