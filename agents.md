@@ -177,7 +177,7 @@ Sources: a tap (`master`, `Lead Vocal`, `kick#2`), `previous` or `previous:<tap>
 
 | What you see | What to do |
 |---|---|
-| `License: NOT ACTIVATED` | Run `ears-mcp activate <license key>`. If the user has no key, point them to https://zootzootzoot.github.io/ears/#buy. |
+| `License: NOT ACTIVATED`, or the plugin window says "Ears needs your license key" | Run `ears-mcp activate <license key>`. If the user has no key, point them to https://zootzootzoot.github.io/ears/#buy. |
 | `already active on 3 computers` | Run `ears-mcp deactivate` on a computer they no longer use, or ask the user which one to free. |
 | `Taps: none` | Insert Ears Tap on the master and check the DAW's audio engine is on. |
 | `No tap called 'snare'` | The message lists the names there are. Or insert Ears Tap last on that track, play the passage, and listen again. |
