@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ears — The shared studio</title>
+<meta name="description" content="Give your AI collaborator a way to hear your DAW. Audition three takes of an eight-bar chorus and explore the shared studio vision.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="peaks.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M19 6H7a5 5 0 0 0-5 5v2m7 9-4-4 4-4m-4 4h12a5 5 0 0 0 5-5v-2"/></symbol>
+<symbol id="wave" viewBox="0 0 30 24"><path stroke-width="2.6" d="M2 10v4m5-9v14M12 2v20m5-15v10m5-13v16m5-11v6"/></symbol>
+</svg>
+<div class="scene"></div>
+<header class="wrap">
+<a class="logo" href="#top">EARS</a>
+<nav id="nav"><a href="#session">The session</a><a href="#today">How it works</a><a href="#faq">FAQ</a></nav>
+<a class="pill" href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Get early access <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+</header>
+<main>
+<div class="wrap">
+<section class="hero">
+<div class="kicker"><i></i>The shared studio</div>
+<h1>One studio.<br><em>Two listeners.</em></h1>
+<p>Ears lets your AI collaborator hear what you hear, straight from your DAW. You steer the session. You both listen.</p>
+<div class="actions"><button class="pill hot" id="demo"><svg><use href="#play"/></svg><span>Hear the session</span></button><a href="#today">How it works <svg><use href="#down"/></svg></a></div>
+</section>
+<section id="session" aria-label="Chorus lift concept demo">
+<div class="console">
+<div class="row">
+<h2><svg><use href="#wave"/></svg>Chorus lift</h2>
+<div class="meta">8 bars <b>·</b> 120 BPM <b>·</b> A minor</div>
+<div class="takes" role="group" aria-label="Audition a take">
+<button aria-pressed="true">Original</button><button aria-pressed="false">Take A</button><button aria-pressed="false">Take B</button>
+</div>
+</div>
+<div class="transport">
+<button class="round" id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
+<div class="track"><canvas aria-hidden="true"></canvas><input type="range" id="seek" min="0" max="15.99" step=".01" value="0" aria-label="Playback position"></div>
+<div class="time"><div id="bar">Bar 1</div><span>0:00</span> / 0:16</div>
+<button aria-label="Loop session" aria-pressed="true" id="loop" title="Loop session"><svg><use href="#repeat"/></svg></button>
+</div>
+<div class="note"><span class="tag">Concept demo</span><span id="detail" aria-live="polite">Switch takes as the loop plays. Listen for the lift at bar five.</span></div>
+</div>
+<div class="story split">
+<div><div class="kicker"><i></i>The vision</div><h2>“Give the chorus a lift. <em>Keep the same instruments.”</em></h2>
+<p>Imagine giving that direction to an AI in your studio. With Ears, it can hear the same eight bars you just played. Here’s how a session could unfold.</p></div>
+<div class="script">
+<article><h3>The first listen</h3><p>Your collaborator listens through Ears and hears the same four chords come around twice. What if the second pass came in an octave higher?</p></article>
+<article><button data-cue="1"><svg><use href="#play"/></svg>Take A <span>/</span> Leave a gap</button><p>The AI saves the original, drops the drums and bass for bar four, then raises the synth an octave when the beat returns. You play it back together.</p></article>
+<article><h3>“Love the lift. Can we keep dancing?”</h3><p>Your collaborator listens to both takes in context. The higher chords work, but the missing kick breaks the momentum. It tries a new pass over the original beat.</p></article>
+<article><button data-cue="2"><svg><use href="#play"/></svg>Take B <span>/</span> Keep the beat</button><p>This time the drums and bass stay in. The higher chords pulse between kicks. Compare all three at the same spot and choose which feels right.</p></article>
+<small>These are pre-rendered edits of the Ears demo groove. The dialogue illustrates a future workflow.</small>
+</div>
+</div>
+</section>
+</div>
+<section id="today"><div class="wrap split">
+<div><div class="kicker"><i></i>Ears today</div><h2>How your AI <em>hears the track.</em></h2><p>Put Ears Tap on your master or a track. Press play. The plug-in passes the signal through unchanged and sends a copy to the Ears MCP server on your computer.</p>
+<p>An audio-capable AI client can request the bars you played, listen to the clip and compare snapshots. It also gets a spectrogram and measurements to help check a mix.</p><p>Ears provides the listening. Writing parts and making DAW edits require a musician or separate tools.</p>
+<a class="textlink" href="https://zootzootzoot.github.io/ears/agents.md">Read the agent guide <svg><use href="#arrow"/></svg></a></div>
+<figure><img src="assets/fixed.webp" alt="Ears spectrogram for the original groove showing repeated drum hits across eight bars"><figcaption>Original take <span>Master &nbsp; / &nbsp; Bars 1–8</span></figcaption></figure>
+</div></section>
+<section id="faq" class="wrap split"><div><div class="kicker"><i></i>FAQ</div><h2>Studio <em>notes.</em></h2></div>
+<div>
+<details><summary>Can Ears change my arrangement?</summary><p>Ears Tap listens and passes your audio through untouched. The shared studio is our vision for a collaborator that can try an arrangement, shape a synth sound or adjust a mix, then listen back with you. The demo switches between prepared files in your browser.</p></details>
+<details><summary>What do I need in my DAW?</summary><p>Ears Tap comes in VST3, CLAP and Mac Audio Unit formats. Insert it last on the master for the full mix, or on individual tracks for parts. You can also use a bounced audio file. Connect the Ears MCP server to a client that supports audio.</p></details>
+<details><summary>Does Ears listen to my microphone?</summary><p>Ears Tap only receives the sound on the channel where you place it. It doesn’t open your microphone or capture desktop audio. A vocal routed through a tapped channel will be heard.</p></details>
+<details><summary>Where does the audio go?</summary><p>The plug-in sends audio to the server on your computer. When an AI client requests a clip, it receives that audio. A cloud-based client may send it to its provider.</p></details>
+<details><summary>How do I get early access?</summary><p>Use the early access link to open a public GitHub issue. Keep private session details and personal information out of the request.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#top">EARS</a><a class="pill hot" href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Get early access <svg><use href="#arrow"/></svg></a></footer>
+</body></html>
