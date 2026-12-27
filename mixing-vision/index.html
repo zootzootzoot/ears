@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ears — Let AI hear your music</title><link rel="stylesheet" href="style.css"><body>
+<header class="wrap"><a class="brand" href="index.html"><i class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>Ears</a><nav><a href="#how">How it works</a><a href="mixing.html" >Mixing <small>Vision</small></a></nav><a class="setup" href="#setup">Setup <span>↘</span></a></header>
+<main><section class="hero wrap split"><div><div class="tag">DAW plug-in + MCP server</div>
+<h1>Let AI hear<br>your <i>music.</i></h1>
+<p>Ears gives your AI assistant the actual sound of your session. Pick a passage, ask a question, and listen together.</p>
+<div class="actions"><button class="pill play"><i></i><span>Play demo</span></button><a href="#how">How it works &nbsp;↓</a></div></div>
+<div class="unit"><div class="deck" role="group" aria-label="Demo audio player">
+<div class="plate"><b><i class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>Ears</b><strong>SESSION MONITOR</strong><i class="vents"></i></div>
+<div class="screen"><div class="meta"><b id="name">● MASTER &nbsp; / &nbsp; ROUGH MIX</b><span id="time">00:00 / 00:16</span></div>
+<div class="wave"><canvas></canvas><input aria-label="Seek in demo" type="range" min="0" max="16" step=".01" value="0"></div>
+<div class="bars"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span></div>
+<div class="meter">L <i></i></div><div class="meter">R <i></i></div></div>
+<div class="controls"><button class="play" aria-label="Play example"><i></i></button><div class="switch"><button aria-pressed="true">A <span>Rough</span></button><button aria-pressed="false">B <span>Revised</span></button></div>
+<label class="dial" title="Volume"><i></i><input type="range" min="0" max="100" value="70" aria-label="Volume"></label></div>
+</div><p id="caption" aria-live="polite">8-bar demo · Synthesized groove · Loudness-matched A/B</p></div></section>
+<section class="dark"><div class="wrap split feature"><div><div class="tag">Mixing &nbsp; / &nbsp; The vision</div>
+<h2>“Why is the vocal<br><i>buried?”</i></h2>
+<p>Imagine an AI mixing engineer that hears the chorus, makes the edits, then listens again until the vocal sits where you want it.</p>
+<a class="link" href="mixing.html">Explore autonomous mixing &nbsp;→</a></div><div class="tracks" aria-label="Illustrative chorus tracks"><div class="ruler">CHORUS <span>17</span><span>18</span><span>19</span><span>20</span></div><div class="lane"><b>Lead vox<em></em></b><canvas></canvas></div><div class="lane"><b>Guitars<em></em></b><canvas></canvas></div><div class="lane"><b>Bass<em></em></b><canvas></canvas></div><div class="lane"><b>Drums<em></em></b><canvas></canvas></div></div></div></section>
+<section class="wrap block" id="how"><div class="tag">How it works today</div><h2>One passage. <i>Shared ears.</i></h2>
+<div class="steps"><article><small>01 / YOU</small><h3>Set the brief</h3><p>“I want the kick to cut through without losing the weight of the bass.” Put Ears Tap last on the master and on each part you want to check. Play the section.</p></article>
+<article><small>02 / EARS</small><h3>Share the sound</h3><p>Your assistant can request the captured passage by bar when the host provides timing. Ears returns audio, a spectrogram and measurements including loudness and true peak.</p></article>
+<article><small>03 / TOGETHER</small><h3>Try a change</h3><p>Ask your assistant for a suggestion. Make the change in your DAW, play it again and compare. You decide what stays. Ears itself never moves a fader.</p></article></div>
+<details><summary>See the demo’s real spectrograms</summary><p>The same eight bars as the player above. Compare the low end along the bottom of each image.</p><div class="images"><figure> A / Rough<img src="assets/demo/rough.webp" alt="Rough mix spectrogram"></figure><figure>B / Revised<img src="assets/demo/fixed.webp" alt="Revised mix spectrogram"></figure></div></details></section>
+<section class="wrap block split" id="setup"><div><div class="tag">Setup</div><h2>What you’ll need</h2></div><div><h3>In your studio</h3><p>A licensed copy of Ears, a DAW that loads Ears Tap (VST3, CLAP or AU on Mac), and the local Ears MCP server. Check the plug-in format your host supports.</p><h3>In your assistant</h3><p>Connect the server to a client that supports local MCP tools and passes audio to a model that can hear it. MCP support alone doesn’t guarantee listening.</p><details><summary>Where does my audio go?</summary><p>The tap streams to the server locally. Requested clips go to your AI client and may be sent to its provider. Check its data settings before sharing a session.</p></details></div></section></main><footer class="wrap"><a class="brand" href="index.html"><i class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i>Ears</a><a href="mixing.html">Mixing vision</a><a href="#top">Back to top ↑</a></footer>
+<script src="wave.js"></script><script src="main.js"></script></body></html>
