@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ears: vibe producing with Skydive</title>
-<meta name="description" content="Start vibe producing. You bring the taste, Skydive runs the DAW, and Ears is the MCP server that lets it hear the music. One download, no audio routing. Ableton Live, FL Studio, Pro Tools, Logic Pro.">
-<meta property="og:title" content="Ears: vibe producing with Skydive">
-<meta property="og:description" content="You bring the taste. Skydive runs the DAW. Ears lets it hear the music.">
+<title>Ears: DAW listening for AI agents with MCP</title>
+<meta name="description" content="Give an audio-capable AI client with Ears tools access to clips from your DAW. No audio rerouting for MCP listening. Windows x64 and macOS. Pro Tools via bounced files.">
+<meta property="og:title" content="Ears: DAW listening for AI agents with MCP">
+<meta property="og:description" content="Ears Tap copies audio from your mix or individual tracks. A compatible AI client can request clips, spectrograms and measurements over MCP.">
 <meta property="og:image" content="https://zootzootzoot.github.io/ears/assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,10 +42,10 @@
     <div>
       <div>
         <p class="tape">MCP server + DAW plugin</p>
-        <h1>Give Skydive <span>ears.</span></h1>
+        <h1>Give your AI <span>ears.</span></h1>
       </div>
       <div class="hero-copy">
-        <p class="lede"><em>Start vibe producing.</em> You bring the taste. Skydive runs the DAW. Ears is the MCP server that lets it hear the music. One download, no audio routing.</p>
+        <p class="lede"><em>Start vibe producing.</em> You bring the taste. Ears lets an audio-capable AI agent with Ears tools listen to the mix, check a single track or compare two takes. One download includes the plugin and MCP server.</p>
         <div class="hero-actions">
           <a class="btn" data-cta href="https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml">Request early access</a>
           <a class="btn btn-ghost" href="#routing">How it works</a>
@@ -62,33 +62,33 @@
 <section class="sec sec-ink" id="routing" aria-labelledby="routing-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="routing-h">No audio routing.</h2>
-      <p class="sec-lede">Ears has two parts: the Ears Tap plugin in your DAW, and the Ears MCP server. Getting DAW audio to an agent normally means a virtual cable or loopback driver, rerouting your outputs, and hoping it doesn't pick up your mic or a browser tab instead. Ears doesn't use your audio devices at all. Ears Tap sits last on your master and sends a copy of the signal straight to Ears, on your own machine.</p>
+      <h2 id="routing-h">No audio routing for MCP listening.</h2>
+      <p class="sec-lede">Put Ears Tap last on your master for the mix, or on a track for one part. Your signal continues to the usual DAW output unchanged. While Stream is on, the plugin sends a copy and the DAW’s timing data to the Ears server on your computer. You can leave your audio settings alone.</p>
     </div>
 
-    <figure class="flow" aria-label="Signal flow">
+    <figure class="flow" aria-label="Ears Tap sends a copy to the local buffer and passes the original signal through to the DAW output">
       <div class="flow-row">
-        <div class="node"><small>Your DAW</small><b>Master bus</b></div>
+        <div class="node"><small>Your DAW</small><b>Master or track</b></div>
         <div class="wire" aria-hidden="true"></div>
-        <div class="node node-hot"><small>Plugin, last in chain</small><b>Ears Tap</b><span>Zero latency. Audio passes through untouched.</span></div>
-        <div class="wire wire-label" aria-hidden="true"><i>127.0.0.1</i></div>
-        <div class="node"><small>Runs on your machine</small><b>ears-mcp</b></div>
+        <div class="node node-hot"><small>Last effect</small><b>Ears Tap</b><span>Copies the signal for Ears.</span></div>
+        <div class="wire wire-label" aria-hidden="true"><i>Local UDP</i></div>
+        <div class="node"><small>ears-mcp</small><b>Local buffer</b><span>127.0.0.1:47800 by default</span></div>
         <div class="wire" aria-hidden="true"></div>
-        <div class="node"><small>Over MCP</small><b>Skydive</b></div>
+        <div class="node"><small>Over MCP</small><b>AI client</b><span>With Ears tools and audio support. Clips on request.</span></div>
       </div>
       <div class="flow-row flow-row-quiet">
-        <div class="node node-quiet"><small>Interface</small><b>Mic, monitors</b><span>Never touched by Ears.</span></div>
-        <div class="wire wire-dash" aria-hidden="true"></div>
-        <div class="node node-quiet"><small>As before</small><b>Skydive's voice input</b></div>
+        <div class="node node-quiet"><small>Original signal</small><b>Ears Tap</b></div>
+        <div class="wire wire-dash wire-label" aria-hidden="true"><i>Unchanged</i></div>
+        <div class="node node-quiet"><small>As before</small><b>DAW output</b></div>
       </div>
-      <figcaption>The two paths never meet. Ears has no input or output device, so there's nothing to feed back.</figcaption>
+      <figcaption>Ears Tap adds zero latency to the DAW signal path. The server buffers the copy locally. A compatible AI client receives a clip when it requests one through Ears tools.</figcaption>
     </figure>
 
     <ul class="facts">
       <li><b>Bit-exact pass-through.</b> Verified in a plugin host: what comes out of the tap is sample-for-sample what went in.</li>
-      <li><b>Bars, not seconds.</b> The tap carries the DAW's transport, so asking for bars 17-24 gets you bars 17-24, from the most recent time they played.</li>
+      <li><b>Listen by bar.</b> When your DAW sends bar positions, ask for bars 17–24 as they play or while they're still in the server's buffer for that tap (about two minutes by default).</li>
       <li><b>Stems too.</b> Put a tap on the kick, the bass or the vocal (22 roles to choose from) and ask what's masking what.</li>
-      <li><b>Stays on your machine.</b> Ears never uploads your audio. Only the clips you ask for leave Ears.</li>
+      <li><b>Local capture.</b> Ears v0.3.1 needs no virtual cable or microphone input for MCP listening. Your client may send requested clips to a cloud model.</li>
     </ul>
   </div>
 </section>
@@ -96,8 +96,8 @@
 <section class="sec" id="listen" aria-labelledby="listen-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="listen-h">Skydive hears exactly what you hear.</h2>
-      <p class="sec-lede">Skydive decides what it needs to hear, any bars on any track, and Ears hands it the actual audio: the same thing coming out of your monitors. Below is a real clip from Ears, a rough mix and the same mix after fixes. Flip between them while it plays.</p>
+      <h2 id="listen-h">Hear the mix at the tap.</h2>
+      <p class="sec-lede">A tap last on the master captures the mix after your effects. A track tap usually hears that part before its fader and pan. Compare a rough mix with the same mix after fixes. Flip between them while it plays.</p>
     </div>
 
     <div class="ab ab-solo" data-ab>
@@ -118,7 +118,7 @@
           <img src="assets/demo/fixed.webp" width="1200" height="554" alt="Ears listening card for the fixed mix: lower, steadier loudness strip; the top end is calmer and the low end is tighter." data-img="b" hidden>
           <div class="playhead" data-head aria-hidden="true"></div>
         </div>
-        <p class="ab-hint">Both sides stay in sync, like flipping a monitor controller. Alongside the audio, Skydive also gets this spectrogram and a set of measurements for things that are hard to judge by ear, like true peak and phase.</p>
+        <p class="ab-hint">Both sides stay in sync, like flipping a monitor controller. By default, <code>listen</code> returns a clip, a spectrogram like this one and measurements such as true peak and stereo correlation.</p>
       </div>
 
           </div>
@@ -129,22 +129,22 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="lenses-h">Listening modes for stereo, highs and timing.</h2>
-      <p class="sec-lede">AI models usually take audio in at a reduced sample rate and in mono, so stereo width, phase problems and the top octave can get lost. Ears can play the clip back in different ways so those problems become audible: just the stereo difference, the highs shifted down into range, or the groove at half speed. Try each one on the rough and fixed mix.</p>
+      <p class="sec-lede">Some models resample audio or sum it to mono, which can hide stereo differences and high frequencies. Ears can isolate the difference between channels, shift the highs down or slow the groove to half speed. Try each mode on the rough and fixed mix.</p>
     </div>
     <div class="lenses" data-lenses>
       <article class="lens">
         <h3>side</h3>
-        <p>Only what differs between left and right. The rough mix's bass is out of phase, so it booms here; that's the part a phone speaker cancels.</p>
+        <p>Only what differs between left and right. The rough mix's bass is out of phase, so it booms here; that difference cancels when the channels are summed to mono.</p>
         <div class="lens-btns"><button type="button" data-src="assets/demo/rough-side.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-side.mp3">Fixed</button></div>
       </article>
       <article class="lens">
         <h3>air</h3>
-        <p>Everything above 9 kHz, shifted down 7 kHz into the range models hear well, so harsh hats show up.</p>
+        <p>Frequencies above 9 kHz shifted down by 7 kHz, making harsh hats easier to hear.</p>
         <div class="lens-btns"><button type="button" data-src="assets/demo/rough-air.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-air.mp3">Fixed</button></div>
       </article>
       <article class="lens">
         <h3>lows</h3>
-        <p>Kick and bass alone, at a normal listening level, so you can judge how they sit together without the hats on top.</p>
+        <p>Everything below 150 Hz, so you can hear how the kick and bass sit together.</p>
         <div class="lens-btns"><button type="button" data-src="assets/demo/rough-lows.mp3">Rough</button><button type="button" data-src="assets/demo/fixed-lows.mp3">Fixed</button></div>
       </article>
       <article class="lens">
@@ -160,28 +160,35 @@
 <section class="sec" id="who" aria-labelledby="who-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="who-h">Skydive decides what to listen to.</h2>
-      <p class="sec-lede">You say how it feels: "the drums are stiff," "too busy," "yes, more of that." Skydive works out what it needs to hear, sets up the taps, plays the passage and listens, then checks its own changes by ear.</p>
+      <h2 id="who-h">Choose what to listen to.</h2>
+      <p class="sec-lede">“Are the drums too stiff?” An agent with Ears tools can request a few bars and compare takes. Adding plugins or editing the session requires separate access to your DAW’s controls.</p>
     </div>
     <div class="who who-4">
       <article>
-        <h3>It taps what it needs.</h3>
-        <p>To hear the bass, or the kick and hats, on their own, Skydive drops Ears Tap on those tracks itself. No soloing, no rerouting, and your session sounds the same.</p>
+        <h3>Hear one part at a time.</h3>
+        <p>Put Ears Tap on individual tracks to hear the bass, kick or hats on their own. Your agent can request each track through MCP without soloing it or changing your outputs.</p>
       </article>
       <article>
-        <h3>It plays any passage and hears exactly that.</h3>
-        <p>Skydive moves the playhead and presses play in FL Studio, Ableton or any DAW with the tap, and Ears returns exactly the bars it played.</p>
+        <h3>Listen to a passage.</h3>
+        <p>Start playback at or before the first bar you want to hear. Your agent can request those bars from the tap, or ask for the last few seconds if bar positions aren't available.</p>
       </article>
       <article>
-        <h3>It checks its own work.</h3>
-        <p>New part, new sound or new mix move: it saves a snapshot first, then compares before and after at matched loudness, so a change that's only louder doesn't fool it.</p>
+        <h3>Compare before and after.</h3>
+        <p>Your agent can save a snapshot before a change, then compare both versions at matched loudness so you can hear what changed.</p>
       </article>
       <article>
-        <h3>It finds what's clashing.</h3>
-        <p>With taps on two parts, Ears shows where they fight for the same frequencies. A real result on the demo's kick and bass:</p>
+        <h3>Check for possible clashes.</h3>
+        <p>With taps on two parts, Ears shows where their frequencies overlap. Listen to decide whether that matters. A real result on the demo's kick and bass:</p>
 <pre class="mini">50 Hz (44-56 Hz): collide 38% of the time, bass louder by 9.6 dB
 -&gt; Onsets coincide 51% of the time in the low end: sidechain ducking or offsetting the patterns would separate them.</pre>
       </article>
+    </div>
+    <div class="fineprint">
+      <p class="install-ask" id="concepts-label">Explore concepts</p>
+      <div class="hero-actions" role="group" aria-labelledby="concepts-label">
+        <a class="btn btn-ghost" href="https://zootzootzoot.github.io/ears/mixing-vision/">Mixing vision</a>
+        <a class="btn btn-ghost" href="https://zootzootzoot.github.io/ears/shared-studio-vision/">Shared-studio concept</a>
+      </div>
     </div>
   </div>
 </section>
@@ -192,16 +199,17 @@
       <h2 id="daws-h">DAW support</h2>
     </div>
     <table class="daws">
-      <thead><tr><td></td><th scope="col">Live audio</th><th scope="col">Exact bars</th><th scope="col">Single tracks</th><th scope="col">Bounced files</th></tr></thead>
+      <thead><tr><td></td><th scope="col">Live audio</th><th scope="col">By bar</th><th scope="col">Single tracks</th><th scope="col">Bounced files</th></tr></thead>
       <tbody>
           <tr><th scope="row">Ableton Live</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
-          <tr><th scope="row">FL Studio</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
-          <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
-          <tr><th scope="row">Pro Tools</th><td><span class="not-yet">Planned</span></td><td><span class="not-yet">Planned</span></td><td><span class="not-yet">Planned</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
-          <tr><th scope="row">Logic Pro</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">FL Studio*</th><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">Bitwig, Reaper, Studio One, Cubase*</th><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">Pro Tools</th><td><span class="not-yet">No</span></td><td><span class="not-yet">No</span></td><td><span class="not-yet">No</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">Logic Pro (AU)*</th><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
       </tbody>
     </table>
-    <p class="fineprint">Windows and Mac. Not affiliated with any DAW maker.</p>
+    <p class="fineprint">* A question mark means the feature is unverified in that DAW. We verified live capture in Ableton Live on Mac. Ears Tap passed Audio Unit validation and test-host checks. Testing in Logic Pro is unconfirmed.</p>
+    <p class="fineprint">Windows x64 (VST3, CLAP) and macOS on Apple silicon or Intel (Audio Unit, VST3, CLAP). Live capture requires Ears Tap. Bar selection depends on the host's transport data. In Pro Tools, export a mix or stem and ask Ears to listen to the file. Not affiliated with any DAW maker.</p>
   </div>
 </section>
 
@@ -209,17 +217,17 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="tools-h">Eight tools in one file.</h2>
-      <p class="sec-lede">Ears is an MCP server built for Skydive. Audio and images come back as native content, so Skydive listens to the clip and looks at the card directly instead of being handed a file path.</p>
-      <p class="sec-lede">Any agent that understands music natively will work, including Astra, but we recommend Skydive. It's what Ears was designed around.</p>
+      <p class="sec-lede">Use an MCP client that can run <code>ears-mcp</code> locally over stdio and make its tools available in your session. To hear clips, the client must pass audio to a model that accepts it. Viewing spectrograms also requires image support.</p>
+      <p class="sec-lede">By default, <code>listen</code> returns audio directly in the tool response and saves a local copy. You can configure Ears to deliver just a file or just the inline audio.</p>
     </div>
     <dl class="tools">
       <div><dt>status</dt><dd>What Ears can hear right now: taps, tempo, which bars are buffered.</dd></div>
-      <div><dt>listen</dt><dd>The audio, plus a spectrogram and measurements, by bars or seconds, in any listening mode. If the bars are still playing, it waits for them.</dd></div>
-      <div><dt>play_and_listen</dt><dd>Ableton shortcut: play bars, capture, stop and restore the playhead in one call.</dd></div>
+      <div><dt>listen</dt><dd>Audio by bars or seconds, with a spectrogram and measurements by default. If the bars are still playing, it waits for them.</dd></div>
+      <div><dt>play_and_listen</dt><dd>Ableton shortcut with the separate ableton-mcp server running: play bars, capture, stop and restore the playhead in one call.</dd></div>
       <div><dt>snapshot</dt><dd>Save a passage under a name before changing anything.</dd></div>
-      <div><dt>compare</dt><dd>A then B, loudness-matched, with every measured difference.</dd></div>
+      <div><dt>compare</dt><dd>A then B, loudness-matched by default, with a comparison of measurements.</dd></div>
       <div><dt>analyze</dt><dd>Measurements only. Cheap, for quick checks.</dd></div>
-      <div><dt>masking</dt><dd>Where two parts fight for the same frequencies at the same moments.</dd></div>
+      <div><dt>masking</dt><dd>Where two parts overlap in frequency and time.</dd></div>
       <div><dt>snapshots</dt><dd>List or delete saved snapshots.</dd></div>
     </dl>
   </div>
@@ -228,12 +236,13 @@
 <section class="sec" id="install" aria-labelledby="install-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="install-h">Install in a minute.</h2>
+      <h2 id="install-h">Install Ears.</h2>
     </div>
-    <p class="install-ask">After checkout, turn on Skydive and say:</p>
-    <pre class="prompt">Set up Ears from this page.</pre>
-    <p class="install-then">It installs Ears and puts the plugin on your master track.</p>
-    <p class="fineprint">Rather do it yourself? It's one command, on the same page.</p>
+    <p class="install-ask">After checkout, give this prompt to an agent with setup permissions</p>
+    <pre class="prompt">Set up Ears from my confirmation page and check that the Ears tools are available.</pre>
+    <p class="install-then">Prefer to install it yourself? Run the command on that page in PowerShell on Windows or Terminal on Mac. It installs the server and plugins and activates your license. Windows may ask for administrator permission.</p>
+    <p class="fineprint">If the installer finds <code>~/.codex</code>, it adds Ears to <code>~/.codex/config.toml</code>. Restart the client and check for Ears tools in your session. For manual setup, register the installed <code>ears-mcp</code> as a local stdio server named <code>ears</code> with no arguments.</p>
+    <p class="fineprint">For live audio, rescan plugins in your DAW, put Ears Tap last on the master and call <code>status()</code> with the audio engine on. For Pro Tools, use a bounce instead. <a href="agents.md">Full setup guide</a></p>
   </div>
 </section>
 
@@ -245,35 +254,35 @@
     <div class="faq">
       <details>
         <summary>What's vibe producing?</summary>
-        <p>Vibe coding, but for music. You say how it should feel, Skydive changes something in your DAW, you listen and react, and you keep going until it sounds right to you. Skydive does the hands-on work, from writing parts and shaping sounds to arranging, recording and mixing. You steer by taste.</p>
+        <p>Vibe coding, but for music. You say how it should feel, try a change in your DAW, listen and react. An agent with Ears tools can compare the result with an earlier snapshot.</p>
       </details>
       <details>
         <summary>Do I need to know how to make music?</summary>
-        <p>No. You need Skydive (or Astra) and a DAW, and you need to know what you like. What you get is a real session with every part on its own track, so you can keep it as it is, ask for changes, or open it up and play with it yourself.</p>
+        <p>You can start with what you like. Bring a DAW session or an exported file and an audio-capable agent with Ears tools. Ears lets the agent listen and measure. You or an agent with DAW access make the changes.</p>
       </details>
       <details>
-        <summary>Does Ears record my microphone or my desktop audio?</summary>
-        <p>No. Ears never opens an audio device of any kind. The only audio it hears is what the Ears Tap plugin hands it from inside your DAW, plus files you point it at.</p>
+        <summary>Can Ears hear my microphone or browser?</summary>
+        <p>Ears v0.3.1 doesn’t open a microphone or capture desktop audio directly. It can capture any sound that reaches a tapped DAW channel, including a monitored microphone or browser audio routed there. It can also read audio files you select.</p>
       </details>
       <details>
         <summary>Does my music go to the cloud?</summary>
-        <p>Ears never uploads your audio. It only goes online to check your license and to look for updates. When <code>listen</code> is called, that clip goes to Skydive, the same as any file you'd attach to a chat. Clips are short, and you can see every call.</p>
+        <p>Ears captures and analyzes audio locally. An enabled tap streams to the local server even when no agent is listening. Tools such as <code>listen</code> and <code>compare</code> can return clips to your client, which may send them to a cloud model. Check your client’s data settings. Ears also goes online for licensing and updates.</p>
       </details>
       <details>
-        <summary>Can Skydive really hear music?</summary>
-        <p>Yes. It hears groove, energy, arrangement, sound choice and performance well. Stereo, phase, the top octave and exact loudness are harder for any AI model to judge, which is why every clip also comes with measurements and a spectrogram, and why Ears has listening modes that make those problems audible.</p>
+        <summary>Can Skydive hear my session through Ears?</summary>
+        <p>The Skydive voice session assessed on 27 December 2026 didn’t expose Ears tools. It heard the speakers through the room microphone. Other sessions may differ. In a compatible MCP client with Ears tools and a model that accepts audio, call <code>status()</code> to check the taps, then <code>listen</code> to request a clip.</p>
       </details>
       <details>
-        <summary>Why not just use a virtual audio cable?</summary>
-        <p>You can, and that's the headache Ears removes. A cable means installing a driver, rerouting your DAW's output, keeping your monitors working, and hoping it doesn't pick up your mic, a browser tab or its own voice. It also hands over seconds, not bars, and only the whole mix. Ears Tap is one plugin on your master: no driver, no rerouting, bar-accurate, and you can tap individual stems.</p>
+        <summary>Do I need a virtual audio cable or Voice Bridge?</summary>
+        <p>No. MCP listening in v0.3.1 uses the local copy from Ears Tap. The public Mac beta (v0.4.0-beta.1) includes an optional Voice Bridge for voice apps. It uses a virtual audio device and can mix in your microphone. The beta release notes flag real-device testing as outstanding. Voice Bridge isn’t part of the regular v0.3.1 release.</p>
       </details>
       <details>
         <summary>Will the plugin change my sound or add latency?</summary>
-        <p>No. Ears Tap is a pure pass-through with zero latency. Streaming happens on a background thread, never on the audio thread, so nothing on the Ears side can cause a dropout in your session.</p>
+        <p>Ears Tap passes samples through unchanged and adds no latency to your DAW signal. A background thread sends the copy to Ears. If the queue fills during playback, the copy can have gaps. Capturing and delivering a requested clip takes time.</p>
       </details>
       <details>
         <summary>Mac?</summary>
-        <p>Yes, on Apple silicon and Intel, with Ears Tap as an Audio Unit, VST3 and CLAP. The Audio Unit passes Apple's validation and our tests in a test host; it hasn't been tested inside Logic Pro yet.</p>
+        <p>Yes, on Apple silicon and Intel, with Ears Tap as an Audio Unit, VST3 and CLAP. The Audio Unit passes Apple's validation and our tests in a test host; we haven't confirmed it inside Logic Pro.</p>
       </details>
       <details>
         <summary>What does it cost?</summary>
