@@ -13,7 +13,7 @@ When the user asks you to install and use Ears, do the whole setup on your own:
 
 1. **Find the license key.** It looks like `EARS-XXXX-XXXX-XXXX-XXXX` and is on the page shown after purchase. If the
    user has no key, they need to get Ears first, at https://zootzootzoot.github.io/ears/#buy.
-2. **Run one command** with that key, in both places it appears. The key also opens the download. It downloads Ears (one file, about 15 MB), installs the server and the Ears Tap
+2. **Run one command** with that key, in both places it appears. The key also opens the download. It downloads Ears, installs the server and the Ears Tap
    plugin, and activates this computer. Use the command rather than a browser download, so the system doesn't block it.
    - Windows, in PowerShell:
      `curl.exe -fL -H "Authorization: Bearer <license key>" -o "$env:TEMP\ears-mcp.exe" https://ears-mcp.pages.dev/download/windows; if ($LASTEXITCODE -eq 0) { & "$env:TEMP\ears-mcp.exe" install <license key> }`
