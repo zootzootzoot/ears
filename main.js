@@ -189,18 +189,24 @@ if (CHECKOUT_URL) {
   if (ab) ab.addEventListener("click", () => { if (current) { audio.pause(); reset(); } });
 })();
 
-// Keep each word selectable and expose only the original text to screen readers.
-document.querySelectorAll("#listen-h, .lens h3").forEach((heading) => {
+// Only the fixed lower half contains text. The other faces are decorative
+// so screen readers, selection and the lens players get each word once.
+document.querySelectorAll(".hero h1 > span, #listen-h, .lens h3, #closer-h").forEach((heading) => {
   const words = heading.textContent.split(/(\s+)/).map((word) => {
     if (!word.trim()) return word;
     const wrapper = document.createElement("span");
-    wrapper.className = "demo-word";
+    wrapper.className = "flap";
     const original = document.createElement("span");
+    original.className = "flap-bottom";
     original.textContent = word;
-    const alternate = document.createElement("span");
-    alternate.setAttribute("aria-hidden", "true");
-    alternate.dataset.word = word;
-    wrapper.append(original, alternate);
+    wrapper.append(original);
+    for (const classes of ["flap-top flap-alt", "flap-top flap-moving", "flap-bottom flap-moving flap-alt"]) {
+      const face = document.createElement("span");
+      face.className = classes;
+      face.setAttribute("aria-hidden", "true");
+      face.dataset.word = word;
+      wrapper.append(face);
+    }
     return wrapper;
   });
   heading.replaceChildren(...words);

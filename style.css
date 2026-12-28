@@ -122,13 +122,13 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
   font-weight: 900; font-variation-settings: "wdth" 125;
   font-size: min(10.6vw, 146px); line-height: 0.9; letter-spacing: -0.04em;
 }
-.hero h1 span {
+.hero h1 > span {
   display: block;
   color: var(--rec);
   font-size: 1.32em;
   line-height: 0.95;
 }
-.hero h1 span, .closer h2, #listen-h, .lens h3 {
+.hero h1 > span, .closer h2, #listen-h, .lens h3 {
   font-family: "Magnode", var(--sans);
   font-weight: 400;
   letter-spacing: 0.015em;
@@ -264,22 +264,43 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .lens h3 { margin: 0; font-size: clamp(32px, 3vw, 42px); }
 #listen-h, .lens h3 { line-height: 1.1; }
 
-/* Both faces share a grid cell so switching a word never moves its neighbors. */
+/* Fixed halves sit behind a two-sided flap hinged at the word's midline. */
+:where(.flap) [aria-hidden] { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .demo-word { display: inline-grid; vertical-align: top; white-space: nowrap; }
-  .demo-word > span { grid-area: 1 / 1; text-align: center; }
-  .demo-word > [aria-hidden] {
+  .hero h1 > span { margin-top: 0.1em; }
+  .hero .flap > span, .lens .flap > span { text-align: left; }
+  .closer { --flap-paper: var(--rec); }
+  .flap {
+    display: inline-grid;
+    vertical-align: top;
+    white-space: nowrap;
+    perspective: 6em;
+  }
+  .flap > span {
+    display: block;
+    grid-area: 1 / 1;
+    text-align: center;
+    pointer-events: none;
+    background: var(--flap-paper, var(--paper));
+  }
+  .flap [aria-hidden]::before { content: attr(data-word); }
+  .flap-alt {
     font-family: var(--sans);
     font-weight: 850;
     font-variation-settings: "wdth" 98;
-    transform: translateY(-0.08em);
-    pointer-events: none;
     letter-spacing: -0.035em;
-    opacity: 0;
   }
-  .demo-word > [aria-hidden]::before { content: attr(data-word); }
-  .demo-word:hover > :first-child { opacity: 0; }
-  .demo-word:hover > [aria-hidden] { opacity: 1; }
+  .flap-alt::before { position: relative; top: -0.08em; }
+  .flap-top { clip-path: inset(0 0 50%); }
+  .flap-bottom { clip-path: inset(50% 0 0); }
+  .flap-moving {
+    backface-visibility: hidden;
+    transform: rotateX(0deg);
+    transition: transform 420ms cubic-bezier(.42, 0, .18, 1), filter 420ms ease;
+  }
+  .flap .flap-moving.flap-bottom { transform: rotateX(180deg); filter: brightness(.7); }
+  .flap:hover .flap-moving.flap-top { transform: rotateX(-180deg); filter: brightness(.7); }
+  .flap:hover .flap-moving.flap-bottom { transform: rotateX(0deg); filter: brightness(1); }
 }
 .lens p { margin: 10px 0 20px; font-size: 15.5px; color: var(--ink-2); flex: 1; }
 .lens-btns { display: flex; gap: 8px; }
