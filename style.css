@@ -291,6 +291,19 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
     letter-spacing: -0.025em;
   }
   .flap-alt::before { position: relative; top: -0.08em; }
+  /* The primary checkout button starts in Archivo. Match its changing red. */
+  .hero [data-cta] .flap { pointer-events: none; line-height: 1.4; }
+  .hero [data-cta] .flap, .hero [data-cta] .flap-strip,
+  .hero [data-cta] .flap-cell, .hero [data-cta] .flap-cell > span {
+    background-color: inherit;
+    white-space: pre;
+  }
+  .hero [data-cta] .flap-alt {
+    font-family: "Magnode", var(--sans);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  .hero [data-cta] .flap-alt::before { top: 0.06em; }
   .flap-top { clip-path: inset(0 0 50%); }
   .flap-bottom { clip-path: inset(50% 0 0); }
   .flap-moving {
@@ -302,8 +315,8 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
     transition-delay: var(--delay);
   }
   .flap-moving.flap-bottom { transform: rotateX(180deg); filter: brightness(.67); }
-  .flap:hover .flap-moving.flap-top { transform: rotateX(-180deg); filter: brightness(.67); }
-  .flap:hover .flap-moving.flap-bottom { transform: rotateX(0deg); filter: brightness(1); }
+  :is(.flap:hover, .hero [data-cta]:is(:hover, :focus-visible)) .flap-moving.flap-top { transform: rotateX(-180deg); filter: brightness(.67); }
+  :is(.flap:hover, .hero [data-cta]:is(:hover, :focus-visible)) .flap-moving.flap-bottom { transform: rotateX(0deg); filter: brightness(1); }
 
   /* A recessed hinge casts a narrow shadow as the panel lifts. */
   .flap-cell::after {
@@ -317,7 +330,7 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
     opacity: sin(var(--hinge-angle));
     transition: --hinge-angle 440ms var(--swing) var(--delay);
   }
-  .flap:hover .flap-cell::after { --hinge-angle: 180deg; }
+  :is(.flap:hover, .hero [data-cta]:is(:hover, :focus-visible)) .flap-cell::after { --hinge-angle: 180deg; }
 }
 .lens p { margin: 10px 0 20px; font-size: 15.5px; color: var(--ink-2); flex: 1; }
 .lens-btns { display: flex; gap: 8px; }

@@ -193,7 +193,7 @@ if (TRIAL_OPEN && LICENSE_SERVER) document.querySelectorAll("[data-trial]").forE
 })();
 
 // Keep one real, selectable label. Decorative glyphs never enter the accessible name.
-document.querySelectorAll(".hero h1 > span, .lens h3").forEach((heading) => {
+document.querySelectorAll(".hero h1 > span, .lens h3, .hero [data-cta]").forEach((heading) => {
   const word = document.createElement("span");
   word.className = "flap";
   const label = document.createElement("span");
