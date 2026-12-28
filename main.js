@@ -189,25 +189,31 @@ if (CHECKOUT_URL) {
   if (ab) ab.addEventListener("click", () => { if (current) { audio.pause(); reset(); } });
 })();
 
-// Only the fixed lower half contains text. The other faces are decorative
-// so screen readers, selection and the lens players get each word once.
-document.querySelectorAll(".hero h1 > span, #listen-h, .lens h3, #closer-h").forEach((heading) => {
-  const words = heading.textContent.split(/(\s+)/).map((word) => {
-    if (!word.trim()) return word;
-    const wrapper = document.createElement("span");
-    wrapper.className = "flap";
-    const original = document.createElement("span");
-    original.className = "flap-bottom";
-    original.textContent = word;
-    wrapper.append(original);
-    for (const classes of ["flap-top flap-alt", "flap-top flap-moving", "flap-bottom flap-moving flap-alt"]) {
+// Keep one real, selectable label. Decorative glyphs never enter the accessible name.
+document.querySelectorAll(".hero h1 > span, .lens h3").forEach((heading) => {
+  const word = document.createElement("span");
+  word.className = "flap";
+  const label = document.createElement("span");
+  label.className = "flap-label";
+  label.textContent = heading.textContent;
+  const strip = document.createElement("span");
+  strip.className = "flap-strip";
+  strip.setAttribute("aria-hidden", "true");
+
+  const letters = Array.from(label.textContent);
+  const step = Math.min(38, 190 / (letters.length - 1));
+  letters.forEach((letter, index) => {
+    const cell = document.createElement("span");
+    cell.className = "flap-cell";
+    cell.style.setProperty("--delay", Math.round(index * step) + "ms");
+    for (const classes of ["flap-bottom", "flap-top flap-alt", "flap-top flap-moving", "flap-bottom flap-moving flap-alt"]) {
       const face = document.createElement("span");
       face.className = classes;
-      face.setAttribute("aria-hidden", "true");
-      face.dataset.word = word;
-      wrapper.append(face);
+      face.dataset.letter = letter;
+      cell.append(face);
     }
-    return wrapper;
+    strip.append(cell);
   });
-  heading.replaceChildren(...words);
+  word.append(label, strip);
+  heading.replaceChildren(word);
 });

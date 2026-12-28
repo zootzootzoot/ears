@@ -264,31 +264,41 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .lens h3 { margin: 0; font-size: clamp(32px, 3vw, 42px); }
 #listen-h, .lens h3 { line-height: 1.1; }
 
-/* Fixed halves sit behind a two-sided flap hinged at the word's midline. */
-:where(.flap) [aria-hidden] { display: none; }
+/* Each split-flap cell reserves the wider of its two glyphs. */
+@property --hinge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.flap-strip { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero h1 > span { margin-top: 0.1em; }
-  .hero .flap > span, .lens .flap > span { text-align: left; }
-  .closer { --flap-paper: var(--rec); }
-  .flap {
-    display: inline-grid;
-    vertical-align: top;
+  .flap { display: inline-block; position: relative; vertical-align: top; }
+  .flap-label {
+    position: absolute;
+    inset: 0;
+    color: transparent;
     white-space: nowrap;
-    perspective: 6em;
   }
-  .flap > span {
-    display: block;
+  .flap-strip { display: flex; pointer-events: none; user-select: none; }
+  .flap-cell {
+    display: grid;
+    position: relative;
+    perspective: 3.5em;
+    isolation: isolate;
+    --swing: linear(0, .016 8%, .08 17%, .24 29%, .52 42%, .83 54%, 1 62%, .965 73%, .974 80%, 1 90%, .996 95%, 1);
+  }
+  .flap-cell > span {
     grid-area: 1 / 1;
     text-align: center;
-    pointer-events: none;
-    background: var(--flap-paper, var(--paper));
+    background: var(--paper);
   }
-  .flap [aria-hidden]::before { content: attr(data-word); }
+  .flap-cell > span::before { content: attr(data-letter); }
   .flap-alt {
     font-family: var(--sans);
     font-weight: 850;
-    font-variation-settings: "wdth" 98;
-    letter-spacing: -0.035em;
+    font-variation-settings: "wdth" 89;
+    letter-spacing: -0.025em;
   }
   .flap-alt::before { position: relative; top: -0.08em; }
   .flap-top { clip-path: inset(0 0 50%); }
@@ -296,11 +306,28 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
   .flap-moving {
     backface-visibility: hidden;
     transform: rotateX(0deg);
-    transition: transform 420ms cubic-bezier(.42, 0, .18, 1), filter 420ms ease;
+    transition: transform 440ms ease-in-out, filter 440ms ease;
+    /* Accelerate into the stop, rebound six degrees, then settle. */
+    transition-timing-function: var(--swing);
+    transition-delay: var(--delay);
   }
-  .flap .flap-moving.flap-bottom { transform: rotateX(180deg); filter: brightness(.7); }
-  .flap:hover .flap-moving.flap-top { transform: rotateX(-180deg); filter: brightness(.7); }
+  .flap-moving.flap-bottom { transform: rotateX(180deg); filter: brightness(.67); }
+  .flap:hover .flap-moving.flap-top { transform: rotateX(-180deg); filter: brightness(.67); }
   .flap:hover .flap-moving.flap-bottom { transform: rotateX(0deg); filter: brightness(1); }
+
+  /* A recessed hinge casts a narrow shadow as the panel lifts. */
+  .flap-cell::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: .085em;
+    border-top: 1px solid rgb(23 21 15 / 30%);
+    background: linear-gradient(rgb(23 21 15 / 24%), transparent);
+    opacity: 0;
+    opacity: sin(var(--hinge-angle));
+    transition: --hinge-angle 440ms var(--swing) var(--delay);
+  }
+  .flap:hover .flap-cell::after { --hinge-angle: 180deg; }
 }
 .lens p { margin: 10px 0 20px; font-size: 15.5px; color: var(--ink-2); flex: 1; }
 .lens-btns { display: flex; gap: 8px; }
