@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/magnode.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -318,6 +318,10 @@
         <p>Not by itself. The Ears tools never open a microphone or capture desktop audio. They can capture any sound that reaches a tapped DAW channel, including a monitored microphone or browser audio routed there. They can also read audio files you select. The only part that can open your microphone is the optional Voice Bridge, and only if you switch it on.</p>
       </details>
       <details>
+        <summary>What does this website count?</summary>
+        <p>Visits, plays of the demo and which link or site sent you here. It sets no cookies and keeps nothing that identifies you. If you buy, the name of that link is saved with your order.</p>
+      </details>
+      <details>
         <summary>Does my music go to the cloud?</summary>
         <p>Ears captures and analyzes audio locally. An enabled tap streams to the local server even when no agent is listening. Tools such as <code>listen</code> and <code>compare</code> can return clips to your client, which may send them to a cloud model. Check your client’s data settings. Ears also goes online for licensing, updates and feedback you choose to send.</p>
       </details>
@@ -363,6 +367,15 @@
     <p data-price-line>$19 once for early access. Includes the full release and every update, on up to 3 computers. Your key and download appear right after checkout.</p>
     <a class="btn btn-big" data-cta href="https://ears-mcp.pages.dev/checkout">Get early access</a>
     <p class="fineprint">Secure checkout by Stripe. Refunds within 14 days.</p>
+    <form class="later" method="post" action="https://ears-mcp.pages.dev/updates">
+      <label for="later-email">Not ready yet? We'll email you when the demo videos are out, and about big Ears updates.</label>
+      <div class="later-row">
+        <input id="later-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+        <button type="submit">Keep me posted</button>
+      </div>
+      <input class="later-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input name="from" type="hidden" data-from>
+    </form>
   </div>
 </section>
 
@@ -375,6 +388,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=18" defer></script>
+<script src="main.js?v=19" defer></script>
 </body>
 </html>

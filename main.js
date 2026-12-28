@@ -3,7 +3,25 @@
 // The checkout and license server; scripts/set-urls.ps1 in the core repo fills in the address.
 const LICENSE_SERVER = "https://ears-mcp.pages.dev";
 const SALES_OPEN = true;
-const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout` : null;
+// Where this visit came from: ?from=name on a link we handed out, else the site that linked here. It is only counted and
+// passed to the checkout, never stored in the browser.
+const FROM = (() => {
+  const q = new URLSearchParams(location.search);
+  const tag = q.get("from") || q.get("utm_source");
+  if (tag) return tag.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+  try {
+    const u = new URL(document.referrer);
+    return u.host === location.host ? "" : `site-${u.hostname.replace(/^www\./, "").replace(/[^a-z0-9]+/g, "-")}`.slice(0, 40);
+  } catch { return ""; }
+})();
+const count = (e) => {
+  if (location.protocol !== "https:" || navigator.globalPrivacyControl || !navigator.sendBeacon) return;
+  navigator.sendBeacon(`${LICENSE_SERVER}/hit`, new URLSearchParams({ e, from: FROM }));
+};
+count("visit");
+document.querySelectorAll("[data-from]").forEach((i) => { i.value = FROM; });
+
+const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout${FROM ? `?from=${FROM}` : ""}` : null;
 const CHECKOUT_LABEL = "Get early access";
 const TRIAL_OPEN = false; // switch on together with TRIAL_OPEN on the license server
 const MAC_SOON = false; // true adds a "Mac download is coming shortly" note
@@ -133,6 +151,7 @@ if (TRIAL_OPEN && LICENSE_SERVER) document.querySelectorAll("[data-trial]").forE
   playBtn.addEventListener("click", async () => {
     if (playBtn.dataset.state === "loading") return;
     await load();
+    if (!root.dataset.started) count("demo");
     if (ctx.state === "suspended") await ctx.resume();
     if (sources) pause();
     else start(offset);
