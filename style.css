@@ -8,12 +8,6 @@
   font-display: swap;
 }
 
-h1, h2 {
-  font-family: "Magnode", var(--sans);
-  letter-spacing: 0.015em;
-  font-weight: 400;
-}
-
 :root {
   --paper: #ebe7dc;
   --paper-2: #e2ddcf;
@@ -125,9 +119,20 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .hero { padding: clamp(48px, 6.5vw, 96px) 0 0; overflow: hidden; }
 .hero h1 {
   margin: clamp(22px, 2.4vw, 34px) 0 0;
-  font-size: min(15vw, 194px); line-height: 0.96;
+  font-weight: 900; font-variation-settings: "wdth" 125;
+  font-size: min(10.6vw, 146px); line-height: 0.9; letter-spacing: -0.04em;
 }
-.hero h1 span { display: block; color: var(--rec); }
+.hero h1 span {
+  display: block;
+  color: var(--rec);
+  font-size: 1.32em;
+  line-height: 0.95;
+}
+.hero h1 span, .closer h2, #listen-h, .lens h3 {
+  font-family: "Magnode", var(--sans);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
 .hero-copy { display: grid; grid-template-columns: minmax(0, 56ch) auto; justify-content: space-between; align-items: end; gap: 28px clamp(28px, 5vw, 72px); margin-top: clamp(32px, 4vw, 56px); }
 .lede { margin: 0; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; }
 .lede em { display: table; margin-bottom: 0.4em; font-style: normal; font-weight: 800; font-size: 1.65em; line-height: 1.15; letter-spacing: -0.02em; box-shadow: inset 0 -0.34em 0 var(--tape); }
@@ -153,7 +158,8 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .sec-head { max-width: 860px; margin-bottom: clamp(40px, 5vw, 64px); }
 .sec h2 {
   margin: 22px 0 0;
-  font-size: clamp(30px, 5vw + 12px, 68px); line-height: 1.1;
+  font-weight: 800; font-variation-settings: "wdth" 115;
+  font-size: clamp(36px, 5vw, 66px); line-height: 0.98; letter-spacing: -0.028em;
   text-wrap: balance;
 }
 .sec-lede { margin: 22px 0 0; font-size: clamp(18px, 1.4vw, 20px); color: var(--ink-2); max-width: 64ch; text-wrap: pretty; }
@@ -255,7 +261,26 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .lenses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
 .lens { padding: 22px 22px 26px 0; display: flex; flex-direction: column; }
 .lens + .lens { padding-left: 22px; border-left: 1px solid var(--rule); }
-.lens h3 { margin: 0; font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.lens h3 { margin: 0; font-size: clamp(32px, 3vw, 42px); }
+#listen-h, .lens h3 { line-height: 1.1; }
+
+/* Both faces share a grid cell so switching a word never moves its neighbors. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .demo-word { display: inline-grid; vertical-align: top; white-space: nowrap; }
+  .demo-word > span { grid-area: 1 / 1; text-align: center; }
+  .demo-word > [aria-hidden] {
+    font-family: var(--sans);
+    font-weight: 850;
+    font-variation-settings: "wdth" 98;
+    transform: translateY(-0.08em);
+    pointer-events: none;
+    letter-spacing: -0.035em;
+    opacity: 0;
+  }
+  .demo-word > [aria-hidden]::before { content: attr(data-word); }
+  .demo-word:hover > :first-child { opacity: 0; }
+  .demo-word:hover > [aria-hidden] { opacity: 1; }
+}
 .lens p { margin: 10px 0 20px; font-size: 15.5px; color: var(--ink-2); flex: 1; }
 .lens-btns { display: flex; gap: 8px; }
 .lens-btns button {

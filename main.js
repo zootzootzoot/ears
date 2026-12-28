@@ -188,3 +188,20 @@ if (CHECKOUT_URL) {
   const ab = document.querySelector("[data-ab] [data-play]");
   if (ab) ab.addEventListener("click", () => { if (current) { audio.pause(); reset(); } });
 })();
+
+// Keep each word selectable and expose only the original text to screen readers.
+document.querySelectorAll("#listen-h, .lens h3").forEach((heading) => {
+  const words = heading.textContent.split(/(\s+)/).map((word) => {
+    if (!word.trim()) return word;
+    const wrapper = document.createElement("span");
+    wrapper.className = "demo-word";
+    const original = document.createElement("span");
+    original.textContent = word;
+    const alternate = document.createElement("span");
+    alternate.setAttribute("aria-hidden", "true");
+    alternate.dataset.word = word;
+    wrapper.append(original, alternate);
+    return wrapper;
+  });
+  heading.replaceChildren(...words);
+});
