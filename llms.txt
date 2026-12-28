@@ -6,3 +6,5 @@
 
 - [Guide for AI agents](https://zootzootzoot.github.io/ears/agents.md): setting up taps and roles, hearing isolated parts, hearing bars in any DAW, every tool and argument, listening modes, troubleshooting.
 - [Website](https://zootzootzoot.github.io/ears/): overview, live demo, DAW support, install.
+
+Claude and Claude Code don't support audio at the moment: they get Ears' measurements and spectrograms, not sound. Hearing clips is tested in the ChatGPT desktop app with Codex.

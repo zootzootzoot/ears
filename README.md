@@ -16,6 +16,9 @@ Built for Skydive, and it works with other local MCP clients too. Ears Tap suppo
 Logic Pro (AU), Bitwig, Reaper, Studio One and Cubase. Bar selection depends on the DAW’s transport data.
 In Pro Tools, export a mix or stem and ask Ears to listen to the file. Windows and Mac.
 
+**Claude and Claude Code don't support audio at the moment.** They can read Ears' measurements and spectrograms, but they can't hear clips.
+Hearing is tested in the ChatGPT desktop app with Codex.
+
 **Website and live demo:** https://zootzootzoot.github.io/ears/
 
 **Guide for AI agents:** https://zootzootzoot.github.io/ears/agents.md

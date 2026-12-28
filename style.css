@@ -358,6 +358,7 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 @media (max-width: 900px) { .who { grid-template-columns: 1fr; } }
 
 /* ---------- DAW table ---------- */
+.sec h2.ai-apps-h { margin: 96px 0 40px; scroll-margin-top: 110px; }
 .daws { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 2px solid var(--ink); }
 .daws th, .daws td { padding: 20px 8px; border-bottom: 1px solid var(--rule); text-align: center; vertical-align: middle; }
 .daws thead > tr > * { padding-block: 14px; font-family: var(--mono); font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--ink-3); }

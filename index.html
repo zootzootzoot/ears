@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/magnode.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,6 +64,7 @@
           <a class="btn btn-ghost" href="#routing">How it works</a>
         </div>
           <p class="fineprint">Pay once. Use it on 3 computers. Refunds within 14 days. <a href="#beta">What beta means</a></p>
+          <p class="fineprint"><b>Using Claude or Claude Code?</b> They don't support audio at the moment. They can read Ears' measurements and spectrograms, but not hear your session. <a href="#ai-apps">See which AI apps can</a></p>
         </div>
       </div>
     </div>
@@ -226,6 +227,15 @@
       </tbody>
     </table>
     <p class="fineprint">Windows x64 (VST3, CLAP) and macOS on Apple silicon or Intel (Audio Unit, VST3, CLAP). Live capture requires Ears Tap. Bar selection depends on the host's transport data. In Pro Tools, export a mix or stem and ask Ears to listen to the file. Not affiliated with any DAW maker.</p>
+    <h2 class="ai-apps-h" id="ai-apps">AI app support</h2>
+    <table class="daws">
+      <thead><tr><td></td><th scope="col">Hears audio</th><th scope="col">Reads numbers</th><th scope="col">Sees charts</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">ChatGPT desktop app with Codex</th><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+          <tr><th scope="row">Claude, Claude Code</th><td><span class="not-yet">No</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
+      </tbody>
+    </table>
+    <p class="fineprint">Claude models currently take text and images, not audio. With Claude, Ears can still find clipping, gaps and phase problems by measuring them, but Claude can't tell you how something sounds. Gemini CLI, Cherry Studio and opencode should hear clips with a model that accepts audio; we haven't tested them with Ears. Checked on 28 December 2026.</p>
   </div>
 </section>
 
@@ -353,7 +363,7 @@
         <summary>Which AI apps can hear it?</summary>
         <p><b>Hears clips, tested with Ears:</b> the ChatGPT desktop app with Codex.</p>
         <p><b>Should hear clips, not tested with Ears yet:</b> Gemini CLI, Cherry Studio and opencode. Their code passes audio on. Pick a model that accepts audio, which may need your own paid API key.</p>
-        <p><b>Can't hear clips:</b> Claude and Claude Code. Current Claude models take text and images, so Claude reads the measurements and the spectrogram. Zed leaves audio out too.</p>
+        <p><b>Don't support audio at the moment:</b> Claude and Claude Code. Current Claude models take text and images, so Claude reads the measurements and the spectrogram. If Claude says it listened to your music, it didn't. Zed leaves audio out too.</p>
         <p>Checked on 28 December 2026. Apps change, so check yours before you buy.</p>
       </details>
       <details>
@@ -374,6 +384,7 @@
     <p data-price-line>$19 once for early access. Includes the full release and every update, on up to 3 computers. Your key and download appear right after checkout.</p>
     <a class="btn btn-big" data-cta href="https://ears-mcp.pages.dev/checkout">Get early access</a>
     <p class="fineprint">Secure checkout by Stripe. Refunds within 14 days.</p>
+    <p class="fineprint">Claude and Claude Code don't support audio at the moment. With them, Ears gives measurements and spectrograms only.</p>
     <form class="later" method="post" action="https://ears-mcp.pages.dev/updates">
       <label for="later-email">Not ready yet? We'll email you when the demo videos are out, and about big Ears updates.</label>
       <div class="later-row">

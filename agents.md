@@ -29,7 +29,7 @@ When the user asks you to install and use Ears, do the whole setup on your own:
    paste, or add `--add-to <config file>` for a JSON config with an `mcpServers` object.
    **Can you hear?** Some apps don't pass audio to their model. If a `listen` reply reaches you as text, pictures or a note
    that a file was saved, you haven't heard the clip. Tell the user, and judge from the measurements and the spectrogram.
-   Claude and Claude Code work this way.
+   Claude and Claude Code don't support audio at the moment and work this way.
 4. **Check the license** if something says it isn't activated: `ears-mcp activate <license key>` (the installed one;
    needs internet once). A license covers 3 computers; `ears-mcp deactivate` frees this one.
 5. **Set up the DAW.** Rescan plug-ins, then insert **Ears Tap** last on the master track, plus any other track you
