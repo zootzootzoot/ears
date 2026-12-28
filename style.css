@@ -1,6 +1,13 @@
 /* Ears storefront. World: a studio track sheet. Paper, ink, console tape, one record-arm red.
    The product's own output (dark listening cards) sits on the paper like prints clipped to a session sheet. */
 
+@font-face {
+  font-family: "Magnode";
+  src: url("assets/fonts/magnode.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --paper: #ebe7dc;
   --paper-2: #e2ddcf;
@@ -25,7 +32,7 @@
 
   --wrap: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
-  --sec-y: clamp(80px, 11vw, 150px);
+  --sec-y: clamp(56px, 10vw, 144px);
   --radius: 3px;
 }
 
@@ -113,9 +120,19 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .hero h1 {
   margin: clamp(22px, 2.4vw, 34px) 0 0;
   font-weight: 900; font-variation-settings: "wdth" 125;
-  font-size: clamp(50px, 10.6vw, 146px); line-height: 0.9; letter-spacing: -0.04em;
+  font-size: min(10.6vw, 146px); line-height: 0.9; letter-spacing: -0.04em;
 }
-.hero h1 span { display: block; color: var(--rec); }
+.hero h1 > span {
+  display: block;
+  color: var(--rec);
+  font-size: 1.32em;
+  line-height: 0.95;
+}
+.hero h1 > span, .closer h2, #listen-h, .lens h3 {
+  font-family: "Magnode", var(--sans);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
 .hero-copy { display: grid; grid-template-columns: minmax(0, 56ch) auto; justify-content: space-between; align-items: end; gap: 28px clamp(28px, 5vw, 72px); margin-top: clamp(32px, 4vw, 56px); }
 .lede { margin: 0; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; }
 .lede em { display: table; margin-bottom: 0.4em; font-style: normal; font-weight: 800; font-size: 1.65em; line-height: 1.15; letter-spacing: -0.02em; box-shadow: inset 0 -0.34em 0 var(--tape); }
@@ -234,7 +251,74 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .lenses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
 .lens { padding: 22px 22px 26px 0; display: flex; flex-direction: column; }
 .lens + .lens { padding-left: 22px; border-left: 1px solid var(--rule); }
-.lens h3 { margin: 0; font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.lens h3 { margin: 0; font-size: clamp(32px, 3vw, 42px); }
+#listen-h, .lens h3 { line-height: 1.1; }
+
+/* Each split-flap cell reserves the wider of its two glyphs. */
+@property --hinge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.flap-strip { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero h1 > span { margin-top: 0.1em; }
+  .flap { display: inline-block; position: relative; vertical-align: top; }
+  .flap-label {
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    white-space: nowrap;
+  }
+  .flap-strip { display: flex; pointer-events: none; user-select: none; }
+  .flap-cell {
+    display: grid;
+    position: relative;
+    perspective: 3.5em;
+    isolation: isolate;
+    --swing: linear(0, .016 8%, .08 17%, .24 29%, .52 42%, .83 54%, 1 62%, .965 73%, .974 80%, 1 90%, .996 95%, 1);
+  }
+  .flap-cell > span {
+    grid-area: 1 / 1;
+    text-align: center;
+    background: var(--paper);
+  }
+  .flap-cell > span::before { content: attr(data-letter); }
+  .flap-alt {
+    font-family: var(--sans);
+    font-weight: 850;
+    font-variation-settings: "wdth" 89;
+    letter-spacing: -0.025em;
+  }
+  .flap-alt::before { position: relative; top: -0.08em; }
+  .flap-top { clip-path: inset(0 0 50%); }
+  .flap-bottom { clip-path: inset(50% 0 0); }
+  .flap-moving {
+    backface-visibility: hidden;
+    transform: rotateX(0deg);
+    transition: transform 440ms ease-in-out, filter 440ms ease;
+    /* Accelerate into the stop, rebound six degrees, then settle. */
+    transition-timing-function: var(--swing);
+    transition-delay: var(--delay);
+  }
+  .flap-moving.flap-bottom { transform: rotateX(180deg); filter: brightness(.67); }
+  .flap:hover .flap-moving.flap-top { transform: rotateX(-180deg); filter: brightness(.67); }
+  .flap:hover .flap-moving.flap-bottom { transform: rotateX(0deg); filter: brightness(1); }
+
+  /* A recessed hinge casts a narrow shadow as the panel lifts. */
+  .flap-cell::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: .085em;
+    border-top: 1px solid rgb(23 21 15 / 30%);
+    background: linear-gradient(rgb(23 21 15 / 24%), transparent);
+    opacity: 0;
+    opacity: sin(var(--hinge-angle));
+    transition: --hinge-angle 440ms var(--swing) var(--delay);
+  }
+  .flap:hover .flap-cell::after { --hinge-angle: 180deg; }
+}
 .lens p { margin: 10px 0 20px; font-size: 15.5px; color: var(--ink-2); flex: 1; }
 .lens-btns { display: flex; gap: 8px; }
 .lens-btns button {
@@ -303,7 +387,7 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 
 /* ---------- Closer ---------- */
 .closer { padding: clamp(96px, 13vw, 180px) 0; background: var(--rec); color: #fff; text-align: center; }
-.closer h2 { margin: 0; font-weight: 900; font-variation-settings: "wdth" 125; font-size: clamp(54px, 10vw, 150px); line-height: 0.9; letter-spacing: -0.035em; }
+.closer h2 { margin: 0; font-size: min(16vw, 156px); line-height: 1; }
 .closer > .wrap > p { margin: 26px auto 34px; font-size: 20px; max-width: 40ch; }
 .closer .btn { background: var(--ink); }
 .closer .btn:hover { background: #000; }

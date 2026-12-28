@@ -191,3 +191,32 @@ if (TRIAL_OPEN && LICENSE_SERVER) document.querySelectorAll("[data-trial]").forE
   const ab = document.querySelector("[data-ab] [data-play]");
   if (ab) ab.addEventListener("click", () => { if (current) { audio.pause(); reset(); } });
 })();
+
+// Keep one real, selectable label. Decorative glyphs never enter the accessible name.
+document.querySelectorAll(".hero h1 > span, .lens h3").forEach((heading) => {
+  const word = document.createElement("span");
+  word.className = "flap";
+  const label = document.createElement("span");
+  label.className = "flap-label";
+  label.textContent = heading.textContent;
+  const strip = document.createElement("span");
+  strip.className = "flap-strip";
+  strip.setAttribute("aria-hidden", "true");
+
+  const letters = Array.from(label.textContent);
+  const step = Math.min(38, 190 / (letters.length - 1));
+  letters.forEach((letter, index) => {
+    const cell = document.createElement("span");
+    cell.className = "flap-cell";
+    cell.style.setProperty("--delay", Math.round(index * step) + "ms");
+    for (const classes of ["flap-bottom", "flap-top flap-alt", "flap-top flap-moving", "flap-bottom flap-moving flap-alt"]) {
+      const face = document.createElement("span");
+      face.className = classes;
+      face.dataset.letter = letter;
+      cell.append(face);
+    }
+    strip.append(cell);
+  });
+  word.append(label, strip);
+  heading.replaceChildren(word);
+});

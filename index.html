@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wdth,wght@87.5,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="preload" href="assets/fonts/magnode.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -271,7 +272,7 @@
     </div>
     <h3 class="log-h">Latest updates</h3>
     <dl class="log">
-      <div><dt>0.5.0</dt><dd>Your license key now unlocks private downloads. If you have 0.4.0 or earlier, run the install command from your purchase page once to switch. You can also send feedback from your AI after reviewing the message.</dd></div>
+      <div><dt><a href="https://github.com/zootzootzoot/ears/releases/tag/v0.5.0">0.5.0</a> <time datetime="2026-12-28">28 December 2026</time></dt><dd>Review and send feedback from your AI. If you’re on 0.4.0, close your DAW and run <code>ears-mcp update</code>. Your existing key still works.</dd></div>
       <div><dt>0.4.0 <time datetime="2026-12-28">28 December 2026</time></dt><dd>Checks takes for gaps and clipping. Says when part of a passage comes from an older take. Notices punched-in lines when comparing.</dd></div>
       <div><dt>0.3.0 <time datetime="2026-12-25">25 December 2026</time></dt><dd>Taps take the name of their track. Compares with the take before a change, with nothing to save first.</dd></div>
       <div><dt>0.2.0 <time datetime="2026-12-22">22 December 2026</time></dt><dd>First version for Mac, and a window for the plugin.</dd></div>
@@ -288,6 +289,7 @@
     <div class="sec-head">
       <h2 id="install-h">Install Ears.</h2>
     </div>
+    <p class="fineprint"><a href="https://github.com/zootzootzoot/ears/releases/latest">Download Ears for Windows or Mac</a>. The installers are public. You need a license key to listen and analyze audio.</p>
     <p class="install-ask">After checkout, give this prompt to an agent with setup permissions</p>
     <pre class="prompt">Set up Ears from my confirmation page and check that the Ears tools are available.</pre>
     <p class="install-then">Prefer to install it yourself? Run the command on that page in PowerShell on Windows or Terminal on Mac. It installs the server and plugins and activates your license. Windows may ask for administrator permission.</p>
@@ -372,6 +374,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=16" defer></script>
+<script src="main.js?v=17" defer></script>
 </body>
 </html>

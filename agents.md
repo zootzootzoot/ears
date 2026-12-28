@@ -13,12 +13,12 @@ When the user asks you to install and use Ears, do the whole setup on your own:
 
 1. **Find the license key.** It looks like `EARS-XXXX-XXXX-XXXX-XXXX` and is on the page shown after purchase. If the
    user has no key, they need to get Ears first, at https://zootzootzoot.github.io/ears/#buy.
-2. **Run one command** with that key, in both places it appears. The key also opens the download. It downloads Ears, installs the server and the Ears Tap
+2. **Run one command** using the key only for activation. The installers are public. It downloads Ears, installs the server and the Ears Tap
    plugin, and activates this computer. Use the command rather than a browser download, so the system doesn't block it.
    - Windows, in PowerShell:
-     `curl.exe -fL -H "Authorization: Bearer <license key>" -o "$env:TEMP\ears-mcp.exe" https://ears-mcp.pages.dev/download/windows; if ($LASTEXITCODE -eq 0) { & "$env:TEMP\ears-mcp.exe" install <license key> }`
+     `curl.exe -fL -o "$env:TEMP\ears-mcp.exe" https://github.com/zootzootzoot/ears/releases/latest/download/ears-mcp-windows-x64.exe; if ($LASTEXITCODE -eq 0) { & "$env:TEMP\ears-mcp.exe" install <license key> }`
    - Mac (Apple silicon or Intel), in Terminal:
-     `cd "$(mktemp -d)" && curl -fL -H "Authorization: Bearer <license key>" -o ears.zip https://ears-mcp.pages.dev/download/mac && unzip -q ears.zip && ./ears-mcp install <license key>`
+     `cd "$(mktemp -d)" && curl -fL -o ears.zip https://github.com/zootzootzoot/ears/releases/latest/download/ears-mcp-macos-universal.zip && unzip -q ears.zip && ./ears-mcp install <license key>`
 
    Windows shows one administrator prompt for the plugin folders; if you can't approve it, ask the user to click Yes.
    The server ends up in `%LOCALAPPDATA%\Ears\ears-mcp.exe` (Mac: `~/.ears/bin/ears-mcp`), and the plugin in the shared
@@ -34,8 +34,8 @@ When the user asks you to install and use Ears, do the whole setup on your own:
 6. **Check it.** Run `ears-mcp doctor` from a terminal, or call `status()`. With the DAW's audio engine on, the
    master tap shows as LIVE.
 
-**Updating:** run `ears-mcp update` (the installed one). It installs the newest version over the old one, keeps the
-license, and works while ChatGPT and the DAW are open; restart both afterwards. `ears-mcp update --check` only looks.
+**Updating:** save your project, close your DAW and run `ears-mcp update` (the installed one). It installs the newest version over the old one, keeps the
+license and preserves your settings. Restart the DAW and AI client afterwards. `ears-mcp update --check` only looks.
 `status()` says when a newer version is out: tell the user, and offer to install it.
 If `ears-mcp` has no `update` command (version 0.1), run the install command from step 2 again, without a key.
 
