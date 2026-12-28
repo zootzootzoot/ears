@@ -10,16 +10,17 @@ one download with no audio routing. With the plugin last on your master, Skydive
 - **Bars, not seconds.** The tap carries your DAW's transport. Ask for bars 17-24, get bars 17-24.
 - **Stems too.** Tap the kick, the bass, the vocal and ask what's masking what.
 - **One 15 MB file.** Written in Rust. Tell Skydive to install Ears and it does the rest: server, plugin, taps.
-- **Stays on your machine.** Ears sends nothing to the internet.
+- **Local audio buffer.** Your AI client receives clips when it requests them. Licensing, updates and feedback use the internet.
 
-Built for Skydive, and it works with any other MCP client too. Ableton Live, FL Studio, Logic Pro, Bitwig,
-Reaper, Studio One and Cubase via the plugin, Pro Tools via your latest bounce. Windows and Mac.
+Built for Skydive, and it works with other local MCP clients too. Ears Tap supports live audio in Ableton Live, FL Studio,
+Logic Pro (AU), Bitwig, Reaper, Studio One and Cubase. Bar selection depends on the DAW’s transport data.
+In Pro Tools, export a mix or stem and ask Ears to listen to the file. Windows and Mac.
 
 **Website and live demo:** https://zootzootzoot.github.io/ears/
 
 **Guide for AI agents:** https://zootzootzoot.github.io/ears/agents.md
 
-**Want it now?** [Buy Ears, $19 once](https://zootzootzoot.github.io/ears/#buy).
-Ears is $19 once: a lifetime license for up to 3 computers.
+**Ears is in beta.** [Get early access, $19 once](https://zootzootzoot.github.io/ears/#buy).
+Early access includes the full release ($199) and every update, on up to 3 computers. Found a problem? [Tell us](https://ears-mcp.pages.dev/feedback).
 
 All demo audio, spectrogram cards and measurements on the site are unedited Ears output. The demo groove is synthesized for testing.

@@ -4,12 +4,13 @@
 const LICENSE_SERVER = "https://ears-mcp.pages.dev";
 const SALES_OPEN = true;
 const CHECKOUT_URL = SALES_OPEN && LICENSE_SERVER ? `${LICENSE_SERVER}/checkout` : null;
-const CHECKOUT_LABEL = "Buy Ears · $19";
+const CHECKOUT_LABEL = "Get early access";
+const TRIAL_OPEN = false; // switch on together with TRIAL_OPEN on the license server
 const MAC_SOON = false; // true adds a "Mac download is coming shortly" note
 
 if (CHECKOUT_URL) {
   const line = document.querySelector("[data-price-line]");
-  if (line) line.textContent = "$19 once. Lifetime license, free updates, up to 3 computers. Your key and download appear right after checkout.";
+  if (line) line.textContent = "$19 once for early access. Includes the full release and every update, on up to 3 computers. Your key and download appear right after checkout.";
   const fine = document.querySelector("#buy .fineprint");
   if (fine) fine.textContent = "Secure checkout by Stripe. Refunds within 14 days.";
   document.querySelectorAll("[data-cta]").forEach((a) => {
@@ -29,6 +30,8 @@ if (CHECKOUT_URL) {
     }
   }
 }
+
+if (TRIAL_OPEN && LICENSE_SERVER) document.querySelectorAll("[data-trial]").forEach((a) => { a.href = `${LICENSE_SERVER}/trial`; a.hidden = false; });
 
 // ---------- A/B player: both versions run in lockstep; switching flips a gain, like a monitor controller.
 (() => {

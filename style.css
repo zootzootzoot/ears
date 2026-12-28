@@ -122,19 +122,9 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 1000px) { .hero-copy { grid-template-columns: minmax(0, 1fr); } }
 
-/* Scribble strip: the channel labels across a console, one per tap role. */
-.strip {
-  list-style: none; margin: clamp(56px, 7vw, 88px) 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(14, minmax(0, 1fr));
-  border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-strong);
-}
-.strip li {
-  padding: 14px 2px 13px; white-space: nowrap; overflow: hidden; text-align: center;
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
-  border-left: 1px solid var(--rule);
-}
-.strip li:first-child { border-left: 0; color: var(--rec-ink); font-weight: 700; }
-@media (max-width: 860px) { .strip { grid-template-columns: repeat(7, minmax(0, 1fr)); } .strip li:nth-child(8) { border-left: 0; } .strip li:nth-child(n+8) { border-top: 1px solid var(--rule); } }
+/* One plain line under the hero. It used to be a row of track labels, which people tried to click. */
+.hears { margin: clamp(48px, 6vw, 80px) 0 0; padding: 22px 0 26px; border-top: 2px solid var(--ink); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.45; color: var(--ink-2); }
+.hears b { color: var(--ink); }
 
 /* ---------- Sections ---------- */
 .sec { padding: var(--sec-y) 0; border-top: 1px solid var(--rule); }
@@ -343,8 +333,6 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 @media (max-width: 600px) {
   .sheet dl > div { grid-template-columns: 1fr; gap: 4px; }
   .sheet dd span { white-space: normal; }
-  .strip { display: flex; flex-wrap: wrap; border-bottom: 0; }
-  .strip li, .strip li:nth-child(8), .strip li:nth-child(n+8) { flex: 1 0 auto; border: 0; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); padding: 10px 10px; }
   .ab-meta { width: 100%; margin: 0; }
   .ab-switch button { padding: 9px 10px; font-size: 14px; }
   .call { font-size: 11.5px; }
@@ -368,3 +356,29 @@ code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-2); 
 .ab-solo .ab-stage { position: static; }
 .who-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(36px, 4vw, 56px); }
 @media (max-width: 900px) { .who-4 { grid-template-columns: 1fr; } }
+
+/* ---------- beta */
+[hidden] { display: none !important; }
+.log-h { margin: clamp(40px, 5vw, 64px) 0 14px; font-size: 24px; font-variation-settings: "wdth" 110; }
+.log { margin: 0 0 32px; border-top: 2px solid var(--ink); }
+.log > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.log dt { font-weight: 800; }
+.log time { display: block; font-weight: 400; font-size: 14px; color: var(--ink-3); }
+.log dd { margin: 0; max-width: 62ch; color: var(--ink-2); }
+@media (max-width: 640px) { .log > div { grid-template-columns: 1fr; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.early { margin-top: 8px; }
+.early h2 { margin: 0 0 18px; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; }
+.early ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.early li { position: relative; padding-left: 26px; font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+.early li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 11px; height: 11px; border-radius: 50%; background: var(--rec); }
+.early li b { color: var(--ink); }
+.early .price { margin: 26px 0 22px; }
+.early .hero-actions { margin-top: 0; }
+.hero-copy { align-items: start; }
+.price p { margin: 0; }
+.price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.price-row strong { font-size: clamp(56px, 6vw, 72px); font-weight: 850; line-height: 0.95; letter-spacing: -0.03em; }
+.price-row s { font-size: clamp(28px, 3vw, 34px); font-weight: 700; color: var(--ink-3); text-decoration-color: var(--rec); text-decoration-thickness: 3px; }
+.save { padding: 9px 14px; background: var(--signal); color: #17150f; border-radius: 4px; font-size: 20px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.price .price-note { margin-top: 10px; font-size: 15px; color: var(--ink-2); }

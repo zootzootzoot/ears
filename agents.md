@@ -12,13 +12,13 @@ and **measurements** (loudness, true peak, spectrum, stereo and low-end phase, t
 When the user asks you to install and use Ears, do the whole setup on your own:
 
 1. **Find the license key.** It looks like `EARS-XXXX-XXXX-XXXX-XXXX` and is on the page shown after purchase. If the
-   user has no key, they need to buy Ears first ($19, lifetime) at https://zootzootzoot.github.io/ears/#buy.
-2. **Run one command** with that key. It downloads Ears (one file, about 15 MB), installs the server and the Ears Tap
+   user has no key, they need to get Ears first, at https://zootzootzoot.github.io/ears/#buy.
+2. **Run one command** with that key, in both places it appears. The key also opens the download. It downloads Ears (one file, about 15 MB), installs the server and the Ears Tap
    plugin, and activates this computer. Use the command rather than a browser download, so the system doesn't block it.
    - Windows, in PowerShell:
-     `curl.exe -fL -o "$env:TEMP\ears-mcp.exe" https://github.com/zootzootzoot/ears/releases/latest/download/ears-mcp-windows-x64.exe; & "$env:TEMP\ears-mcp.exe" install <license key>`
+     `curl.exe -fL -H "Authorization: Bearer <license key>" -o "$env:TEMP\ears-mcp.exe" https://ears-mcp.pages.dev/download/windows; if ($LASTEXITCODE -eq 0) { & "$env:TEMP\ears-mcp.exe" install <license key> }`
    - Mac (Apple silicon or Intel), in Terminal:
-     `cd "$(mktemp -d)" && curl -fL -o ears.zip https://github.com/zootzootzoot/ears/releases/latest/download/ears-mcp-macos-universal.zip && unzip -q ears.zip && ./ears-mcp install <license key>`
+     `cd "$(mktemp -d)" && curl -fL -H "Authorization: Bearer <license key>" -o ears.zip https://ears-mcp.pages.dev/download/mac && unzip -q ears.zip && ./ears-mcp install <license key>`
 
    Windows shows one administrator prompt for the plugin folders; if you can't approve it, ask the user to click Yes.
    The server ends up in `%LOCALAPPDATA%\Ears\ears-mcp.exe` (Mac: `~/.ears/bin/ears-mcp`), and the plugin in the shared
@@ -145,6 +145,7 @@ Notes:
 | `analyze` | Measurements only, no audio. Cheap. | `source`, window |
 | `masking` | Where two parts compete for the same frequencies at the same moments. | `a`, `b`, `start_bar`/`end_bar`, `listen_too` |
 | `chords` | Experimental. Which chords a reference recording seems to play and when they change, and whether a draft in the DAW plays the same. For covers. Says when it can't tell. It can be wrong. | `reference` (you name it), `reference_start`/`reference_end`, `draft`, `start_bar`/`end_bar`, `draft_begins_at`, `listen_too` |
+| `send_feedback` | Tell the makers of Ears about a bug, a wrong result or a wish. Show the user the exact message and send it only after they say yes. | `message`, `kind`, `include_setup`, `user_approved` |
 | `snapshots` | List saved snapshots, or delete one. | `action` (`list`/`delete`), `name` |
 
 Sources: a tap (`master`, `Lead Vocal`, `kick#2`), `previous` or `previous:<tap>` (with bars), `snapshot:<name>`,
@@ -201,6 +202,6 @@ Sources: a tap (`master`, `Lead Vocal`, `kick#2`), `previous` or `previous:<tap>
 | `Tap 'kick' has been silent for N s` | Stream is off, the plugin is bypassed or removed, or the DAW isn't processing it. The audio is from earlier. |
 | `ableton-mcp not reachable` | Use the any-DAW flow above. `play_and_listen` is only a shortcut. |
 
-Ears never uploads audio. It only goes online to check its license and to look for a newer version, once a day
+Ears never uploads audio. It only goes online for its license, for feedback the user approved, and to look for a newer version, once a day
 (`EARS_UPDATE_CHECK=0` turns that off). It never opens an audio device, so it can't hear the microphone and can't cause
 feedback.
