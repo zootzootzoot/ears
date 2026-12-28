@@ -19,7 +19,7 @@ Reaper, Studio One and Cubase via the plugin, Pro Tools via your latest bounce. 
 
 **Guide for AI agents:** https://zootzootzoot.github.io/ears/agents.md
 
-**Want it now?** [Request early access](https://github.com/zootzootzoot/ears/issues/new?template=early-access.yml).
+**Want it now?** [Buy Ears, $19 once](https://zootzootzoot.github.io/ears/#buy).
 Ears is $19 once: a lifetime license for up to 3 computers.
 
 All demo audio, spectrogram cards and measurements on the site are unedited Ears output. The demo groove is synthesized for testing.
