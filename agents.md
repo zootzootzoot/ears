@@ -138,15 +138,29 @@ Notes:
 |---|---|---|
 | `status` | What Ears can hear right now. Call it first, and again after changing taps. | none |
 | `listen` | The audio, spectrogram and measurements. | `source`, `start_bar`/`end_bar` or `seconds` (taps), `start`/`end` (files, snapshots), `after_change`, `wait_seconds`, `lens`, `format`, `spectrogram`, `measurements` |
+| `pulse` | Experimental. For a singer who sang without a beat: their beats (seconds and DAW position), tempo, key, chords, and whether a part made for them is on, early, late or sliding, and with `song` which low notes don't suit. Or any two parts against each other. Says when it can't tell. | `vocal`, `playing`, `start_bar`, `end_bar`, `song`, `about_bpm`, `bar_begins` |
 | `play_and_listen` | Ableton with ableton-mcp: play, capture and restore in one call. | `start_bar`, `end_bar`, `source`, `preroll_bars`, `tail_beats`, `snapshot_as` |
 | `snapshot` | Save a passage under a name, to come back to later. | `name`, `source`, window, `note` |
 | `compare` | Hear A, then B, at matched loudness, with every measured difference and a picture of it. | `a`, `b`, `match_loudness`, window, `after_change`, `lens`, `difference_chart` |
 | `analyze` | Measurements only, no audio. Cheap. | `source`, window |
 | `masking` | Where two parts compete for the same frequencies at the same moments. | `a`, `b`, `start_bar`/`end_bar`, `listen_too` |
+| `chords` | Experimental. Which chords a reference recording seems to play and when they change, and whether a draft in the DAW plays the same. For covers. Says when it can't tell. It can be wrong. | `reference` (you name it), `reference_start`/`reference_end`, `draft`, `start_bar`/`end_bar`, `draft_begins_at`, `listen_too` |
 | `snapshots` | List saved snapshots, or delete one. | `action` (`list`/`delete`), `name` |
 
 Sources: a tap (`master`, `Lead Vocal`, `kick#2`), `previous` or `previous:<tap>` (with bars), `snapshot:<name>`,
 `file:<path>`, `latest`, or `latest:<folder>`.
+
+### Example: does my guitar draft play the song's chords?
+
+1. The user gives you the recording: a file on this computer, or a DAW track it plays on with an Ears Tap (Role: Reference). Ears
+   doesn't fetch anything from the web and doesn't record a browser.
+2. Put a tap on the guitar's own track, not only on the master, and play bars 1 to 8 once.
+3. `chords(reference="file:~/Music/song.wav", reference_start=12.0, reference_end=25.0, draft="Guitar", start_bar=1, end_bar=8)`.
+   Both windows have to be the same passage and begin within a second of each other.
+4. If it says WEAK or NO COMPARISON, listen for the second of the reference clip at which the draft's bar 1 falls and pass it as
+   `draft_begins_at`. That also shows a draft that is late all along.
+5. Listen to both clips it returns. Pass on the percentages, every CAN'T TELL and where the reference came from. Don't turn "likely"
+   into "is", and don't take the listed notes for the guitar's voicing.
 
 ## Listening well
 
@@ -181,7 +195,7 @@ Sources: a tap (`master`, `Lead Vocal`, `kick#2`), `previous` or `previous:<tap>
 | `already active on 3 computers` | Run `ears-mcp deactivate` on a computer they no longer use, or ask the user which one to free. |
 | `Taps: none` | Insert Ears Tap on the master and check the DAW's audio engine is on. |
 | `No tap called 'snare'` | The message lists the names there are. Or insert Ears Tap last on that track, play the passage, and listen again. |
-| `Bars 9-16 ... are not in the buffer` | Start playback at or before bar 9 and call `listen` again (it waits). |
+| `Bars 9-16 ... are NOT COMPLETE in what Ears has` | Start playback at or before bar 9 and call `listen` again (it waits). |
 | `no take with your change yet` | Play the bars again, then ask again. |
 | `Playback started at bar 11, after bar 9` | Move the playhead earlier and play again. |
 | `Tap 'kick' has been silent for N s` | Stream is off, the plugin is bypassed or removed, or the DAW isn't processing it. The audio is from earlier. |

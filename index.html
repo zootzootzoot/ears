@@ -45,7 +45,7 @@
         <h1>Give your AI <span>ears.</span></h1>
       </div>
       <div class="hero-copy">
-        <p class="lede"><em>Start vibe producing.</em> You bring the taste. Ears lets an audio-capable AI agent with Ears tools listen to the mix, check a single track or compare two takes. One download includes the plugin and MCP server.</p>
+        <p class="lede"><em>Start vibe producing.</em> You bring the taste. Ears lets your AI hear what you play in your DAW: the mix, a single track, or two takes side by side. It also checks a take for gaps and clipping. One download includes the plugin and MCP server.</p>
         <div class="hero-actions">
           <a class="btn" data-cta href="https://ears-mcp.pages.dev/checkout">Buy Ears · $19</a>
           <a class="btn btn-ghost" href="#routing">How it works</a>
@@ -86,9 +86,9 @@
 
     <ul class="facts">
       <li><b>Bit-exact pass-through.</b> Verified in a plugin host: what comes out of the tap is sample-for-sample what went in.</li>
-      <li><b>Listen by bar.</b> When your DAW sends bar positions, ask for bars 17–24 as they play or while they're still in the server's buffer for that tap (about two minutes by default).</li>
+      <li><b>Listen by bar.</b> When your DAW sends bar positions, ask for bars 17–24 as they play or while they're still in the server's buffer for that tap (about two minutes by default). A track that has been silent for ten minutes gives its audio back.</li>
       <li><b>Stems too.</b> Put a tap on the kick, the bass or the vocal (22 roles to choose from) and ask what's masking what.</li>
-      <li><b>Local capture.</b> Ears v0.3.1 needs no virtual cable or microphone input for MCP listening. Your client may send requested clips to a cloud model.</li>
+      <li><b>Local capture.</b> Ears needs no virtual cable or microphone input for this. Your client may send requested clips to a cloud model.</li>
     </ul>
   </div>
 </section>
@@ -170,15 +170,19 @@
       </article>
       <article>
         <h3>Listen to a passage.</h3>
-        <p>Start playback at or before the first bar you want to hear. Your agent can request those bars from the tap, or ask for the last few seconds if bar positions aren't available.</p>
+        <p>Start playback at or before the first bar you want to hear. Your agent can request those bars, or the last few seconds if bar positions aren't available. If you stopped a new take early, Ears says that the rest is from an older take. Bars you didn't play are refused.</p>
       </article>
       <article>
         <h3>Compare before and after.</h3>
-        <p>Your agent can save a snapshot before a change, then compare both versions at matched loudness so you can hear what changed.</p>
+        <p>Compare with the take before, or with a saved snapshot, at matched loudness. Ears usually notices when a part or a single line was sung differently.</p>
+      </article>
+      <article>
+        <h3>Check a take.</h3>
+        <p>Ears looks for gaps in the audio and for clipping, and says where they are. It also names clicks and hum it notices, but it misses many of those. It doesn't judge the performance.</p>
       </article>
       <article>
         <h3>Check for possible clashes.</h3>
-        <p>With taps on two parts, Ears shows where their frequencies overlap. Listen to decide whether that matters. A real result on the demo's kick and bass:</p>
+        <p>Experimental. With taps on two parts, Ears shows where their frequencies overlap. Listen to decide whether that matters. A real result on the demo's kick and bass:</p>
 <pre class="mini">50 Hz (44-56 Hz): collide 38% of the time, bass louder by 9.6 dB
 -&gt; Onsets coincide 51% of the time in the low end: sidechain ducking or offsetting the patterns would separate them.</pre>
       </article>
@@ -208,7 +212,7 @@
           <tr><th scope="row">Logic Pro (AU)*</th><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><span class="not-yet" title="Unverified in this DAW">?</span></td><td><svg class="yes" viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M4.5 12.5l5 5L19.5 7"/></svg></td></tr>
       </tbody>
     </table>
-    <p class="fineprint">* A question mark means the feature is unverified in that DAW. We verified live capture in Ableton Live on Mac. Ears Tap passed Audio Unit validation and test-host checks. Testing in Logic Pro is unconfirmed.</p>
+    <p class="fineprint">* A question mark means the feature is unverified in that DAW. We verified live capture in Ableton Live 11 on Mac. Ears Tap passed Audio Unit validation and test-host checks. Testing in Logic Pro is unconfirmed.</p>
     <p class="fineprint">Windows x64 (VST3, CLAP) and macOS on Apple silicon or Intel (Audio Unit, VST3, CLAP). Live capture requires Ears Tap. Bar selection depends on the host's transport data. In Pro Tools, export a mix or stem and ask Ears to listen to the file. Not affiliated with any DAW maker.</p>
   </div>
 </section>
@@ -216,20 +220,21 @@
 <section class="sec sec-ink" id="tools" aria-labelledby="tools-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="tools-h">Eight tools in one file.</h2>
+      <h2 id="tools-h">Eight main tools in one file.</h2>
       <p class="sec-lede">Use an MCP client that can run <code>ears-mcp</code> locally over stdio and make its tools available in your session. To hear clips, the client must pass audio to a model that accepts it. Viewing spectrograms also requires image support.</p>
       <p class="sec-lede">By default, <code>listen</code> returns audio directly in the tool response and saves a local copy. You can configure Ears to deliver just a file or just the inline audio.</p>
     </div>
     <dl class="tools">
       <div><dt>status</dt><dd>What Ears can hear right now: taps, tempo, which bars are buffered.</dd></div>
-      <div><dt>listen</dt><dd>Audio by bars or seconds, with a spectrogram and measurements by default. If the bars are still playing, it waits for them.</dd></div>
+      <div><dt>listen</dt><dd>Audio by bars or seconds, with a spectrogram, measurements and a take check by default. If the bars are still playing, it waits for them.</dd></div>
       <div><dt>play_and_listen</dt><dd>Ableton shortcut with the separate ableton-mcp server running: play bars, capture, stop and restore the playhead in one call.</dd></div>
       <div><dt>snapshot</dt><dd>Save a passage under a name before changing anything.</dd></div>
       <div><dt>compare</dt><dd>A then B, loudness-matched by default, with a comparison of measurements.</dd></div>
       <div><dt>analyze</dt><dd>Measurements only. Cheap, for quick checks.</dd></div>
-      <div><dt>masking</dt><dd>Where two parts overlap in frequency and time.</dd></div>
+      <div><dt>masking</dt><dd>Experimental. Where two parts overlap in frequency and time.</dd></div>
       <div><dt>snapshots</dt><dd>List or delete saved snapshots.</dd></div>
     </dl>
+    <p class="fineprint">Also included, and experimental: <code>pulse</code> estimates a singer's beats, tempo and key, <code>chords</code> estimates the chords of a recording, and <code>ears-mcp band</code> makes a simple beat for a vocal. They can be wrong. Treat them as a first guess and use your ears.</p>
   </div>
 </section>
 
@@ -262,7 +267,7 @@
       </details>
       <details>
         <summary>Can Ears hear my microphone or browser?</summary>
-        <p>Ears v0.3.1 doesn’t open a microphone or capture desktop audio directly. It can capture any sound that reaches a tapped DAW channel, including a monitored microphone or browser audio routed there. It can also read audio files you select.</p>
+        <p>Not by itself. The Ears tools never open a microphone or capture desktop audio. They can capture any sound that reaches a tapped DAW channel, including a monitored microphone or browser audio routed there. They can also read audio files you select. The only part that can open your microphone is the optional Voice Bridge, and only if you switch it on.</p>
       </details>
       <details>
         <summary>Does my music go to the cloud?</summary>
@@ -274,7 +279,7 @@
       </details>
       <details>
         <summary>Do I need a virtual audio cable or Voice Bridge?</summary>
-        <p>No. MCP listening in v0.3.1 uses the local copy from Ears Tap. The public Mac beta (v0.4.0-beta.1) includes an optional Voice Bridge for voice apps. It uses a virtual audio device and can mix in your microphone. The beta release notes flag real-device testing as outstanding. Voice Bridge isn’t part of the regular v0.3.1 release.</p>
+        <p>No. Leave the Voice Bridge switch at the bottom of the plugin window off. It's an unfinished experiment for voice apps that can only hear a microphone. It needs a virtual audio device and hasn't been tested with a real one.</p>
       </details>
       <details>
         <summary>Will the plugin change my sound or add latency?</summary>
@@ -283,6 +288,10 @@
       <details>
         <summary>Mac?</summary>
         <p>Yes, on Apple silicon and Intel, with Ears Tap as an Audio Unit, VST3 and CLAP. The Audio Unit passes Apple's validation and our tests in a test host; we haven't confirmed it inside Logic Pro.</p>
+      </details>
+      <details>
+        <summary>Can Ears be wrong?</summary>
+        <p>Yes. Gaps and clipping are what it finds most reliably. It misses many clicks and some hum. The key is an estimate, so Ears says “probably” or “perhaps”. Your AI's opinion of a mix is an opinion.</p>
       </details>
       <details>
         <summary>What does it cost?</summary>
